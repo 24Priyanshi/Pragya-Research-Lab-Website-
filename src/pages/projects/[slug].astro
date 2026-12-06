@@ -1,0 +1,154 @@
+---
+import { render } from 'astro:content';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Avatar from '../../components/Avatar.astro';
+import SiteImage from '../../components/SiteImage.astro';
+import PublicationCard from '../../components/PublicationCard.astro';
+import CiteDialog from '../../components/CiteDialog.astro';
+import { getPeople, getProjects, getPublications } from '../../lib/content';
+
+export async function getStaticPaths() {
+  const projects = await getProjects();
+  return projects.map((project) => ({ params: { slug: project.slug }, props: { project } }));
+}
+
+const { project } = Astro.props;
+const { Content } = await render(project.entry);
+
+const people = await getPeople();
+const team = project.team
+  .map((slug) => people.find((p) => p.slug === slug))
+  .filter((p): p is NonNullable<typeof p> => Boolean(p));
+const refs = people.map(({ slug, name, aliases }) => ({ slug, name, aliases }));
+
+const pubs = await getPublications();
+const related = pubs.filter(
+  (p) => project.publications.includes(p.id) || (project.topic ? p.topics.includes(project.topic) : false),
+);
+
+const links = [
+  project.links.code && { label: 'Code', href: project.links.code },
+  project.links.dataset && { label: 'Dataset', href: project.links.dataset },
+  project.links.demo && { label: 'Demo', href: project.links.demo },
+].filter((l): l is { label: string; href: string } => Boolean(l));
+---
+
+<BaseLayout title={project.title} description={project.summary} indexed>
+  <article class="container-page page">
+    <p class="crumb"><a href="/projects">← All projects</a></p>
+    <SiteImage
+      kind="projects"
+      slug={project.slug}
+      file={project.image}
+      alt=""
+      label={project.imageLabel ?? `Image: ${project.title}`}
+      sizes="(min-width: 1200px) 1120px, 100vw"
+      eager
+      class="hero"
+    />
+    <header class="head">
+      <h1 class="page-title">{project.title}</h1>
+      <span class="chip">{project.status === 'active' ? 'Active' : 'Completed'}</span>
+    </header>
+
+    <div class="prose">
+      <Content />
+    </div>
+
+    {
+      links.length > 0 && (
+        <ul class="links" aria-label="Project links">
+          {links.map((l) => <li><a href={l.href} rel="noopener">{l.label}</a></li>)}
+        </ul>
+      )
+    }
+
+    {
+      team.length > 0 && (
+        <section class="block">
+          <h2>Team</h2>
+          <ul class="team">
+            {team.map((p) => <li><Avatar slug={p.slug} name={p.name} file={p.photo} position={p.photoPosition} /></li>)}
+          </ul>
+        </section>
+      )
+    }
+
+    {
+      related.length > 0 && (
+        <section class="block">
+          <h2>Related publications</h2>
+          <div class="pubs">
+            {related.map((pub) => <PublicationCard pub={pub} people={refs} compact />)}
+          </div>
+        </section>
+      )
+    }
+  </article>
+  <CiteDialog />
+</BaseLayout>
+
+<style>
+  .page {
+    padding-block: var(--space-8) var(--space-12);
+  }
+
+  .crumb {
+    margin-bottom: var(--space-6);
+    font-size: var(--fs-small);
+  }
+
+  :global(.hero) {
+    max-width: 100%;
+  }
+
+  .head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--space-4);
+    margin: var(--space-8) 0;
+  }
+
+  .chip {
+    padding: var(--space-1) var(--space-3);
+    border: var(--border-w) solid var(--border);
+    border-radius: var(--radius-tag);
+    color: var(--gyan);
+    font-size: var(--fs-tag);
+  }
+
+  .links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-4);
+    margin: var(--space-8) 0 0;
+    padding: 0;
+    list-style: none;
+    font-weight: var(--fw-semibold);
+  }
+
+  .block {
+    margin-top: var(--space-12);
+  }
+
+  .block h2 {
+    margin-bottom: var(--space-6);
+    font-size: var(--fs-h3);
+    letter-spacing: 0;
+  }
+
+  .team {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-6);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .pubs {
+    display: grid;
+    gap: var(--space-4);
+  }
+</style>

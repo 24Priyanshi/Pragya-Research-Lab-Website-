@@ -1,0 +1,91 @@
+---
+import KindLabel from './KindLabel.astro';
+import SiteImage from './SiteImage.astro';
+import { findImage } from '../lib/images';
+import { monthYear } from '../lib/content';
+
+interface Props {
+  item: {
+    slug: string;
+    title: string;
+    date: Date;
+    kind: string;
+    link?: string | null;
+    image?: string | null;
+    hasBody: boolean;
+  };
+  /** show the item's own image beside the text when one has been supplied */
+  withImage?: boolean;
+}
+
+const { item, withImage = false } = Astro.props;
+const href = item.hasBody ? `/news/${item.slug}` : (item.link ?? null);
+const external = !item.hasBody && Boolean(item.link);
+const hasImage = withImage && findImage('news', item.slug, item.image) !== null;
+---
+
+<li class="news-item">
+  <time class="when" datetime={item.date.toISOString().slice(0, 10)}>{monthYear(item.date)}</time>
+  <div class="text">
+    <KindLabel kind={item.kind} />
+    <h3 id={item.slug} class="news-title">
+      {href ? <a href={href} rel={external ? 'noopener' : undefined}>{item.title}</a> : item.title}
+    </h3>
+  </div>
+  {
+    hasImage && (
+      <div class="thumb">
+        <SiteImage kind="news" slug={item.slug} file={item.image} alt="" label="" sizes="160px" />
+      </div>
+    )
+  }
+</li>
+
+<style>
+  .news-item {
+    display: grid;
+    grid-template-columns: calc(var(--space-1) * 24) 1fr;
+    gap: var(--space-2) var(--space-6);
+    padding-block: var(--space-4);
+    border-bottom: var(--border-w) solid var(--border);
+  }
+
+  .when {
+    color: var(--accent);
+    font-weight: var(--fw-semibold);
+  }
+
+  .text {
+    display: grid;
+    gap: var(--space-2);
+  }
+
+  .news-title {
+    font-family: var(--font-body);
+    font-size: var(--fs-body);
+    font-weight: var(--fw-regular);
+    line-height: var(--lh-body);
+    letter-spacing: 0;
+    color: var(--text);
+  }
+
+  .news-title a {
+    text-decoration: underline;
+    text-underline-offset: var(--space-1);
+  }
+
+  .thumb {
+    grid-column: 2;
+    max-width: calc(var(--space-1) * 40);
+  }
+
+  @media (max-width: 480px) {
+    .news-item {
+      grid-template-columns: 1fr;
+    }
+
+    .thumb {
+      grid-column: 1;
+    }
+  }
+</style>
