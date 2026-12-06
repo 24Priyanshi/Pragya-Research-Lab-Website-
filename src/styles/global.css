@@ -1,0 +1,327 @@
+@import 'tailwindcss';
+
+/*
+ * Tailwind 4 is wired to the theme provider (tokens.css) and to nothing else.
+ * The built-in palette, font sizes, radii and shadows are reset, so a class
+ * like `bg-blue-500` does not exist. Arbitrary values (`bg-[#fff]`, `p-[13px]`)
+ * are rejected by `npm run lint`.
+ */
+@theme inline {
+  --color-*: initial;
+  --font-*: initial;
+  --text-*: initial;
+  --radius-*: initial;
+  --shadow-*: initial;
+
+  --color-bg: var(--bg);
+  --color-surface: var(--surface);
+  --color-surface-2: var(--surface-2);
+  --color-line: var(--border);
+  --color-ink: var(--text);
+  --color-strong: var(--text-strong);
+  --color-muted: var(--text-muted);
+  --color-accent: var(--accent);
+  --color-accent-fill: var(--accent-fill);
+  --color-on-accent: var(--on-accent);
+  --color-gyan: var(--gyan);
+  --color-tag: var(--tag-bg);
+  --color-transparent: transparent;
+  --color-current: currentColor;
+
+  --font-display: var(--font-display);
+  --font-sans: var(--font-body);
+  --font-mono: var(--font-mono);
+
+  --text-display: var(--fs-display);
+  --text-h2: var(--fs-h2);
+  --text-h3: var(--fs-h3);
+  --text-lede: var(--fs-lede);
+  --text-body: var(--fs-body);
+  --text-name: var(--fs-name);
+  --text-stat: var(--fs-stat);
+  --text-count: var(--fs-count);
+  --text-small: var(--fs-small);
+  --text-tag: var(--fs-tag);
+  --text-badge: var(--fs-badge);
+
+  --radius-button: var(--radius-button);
+  --radius-card: var(--radius-card);
+  --radius-tag: var(--radius-tag);
+  --radius-photo: var(--radius-photo);
+
+  --shadow-lift: var(--shadow-lift);
+  --shadow-soft: var(--shadow-soft);
+
+  --spacing: var(--space-1);
+}
+
+/* ---------- Base ---------- */
+@layer base {
+  html {
+    background-color: var(--bg);
+    color: var(--text);
+    font-family: var(--font-body);
+    font-size: var(--fs-body);
+    line-height: var(--lh-body);
+    -webkit-text-size-adjust: 100%;
+    text-size-adjust: 100%;
+    scroll-padding-top: calc(var(--header-h) + var(--space-4));
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    html {
+      scroll-behavior: smooth;
+    }
+  }
+
+  body {
+    min-height: 100vh;
+    background-color: var(--bg);
+    color: var(--text);
+    overflow-x: hidden;
+  }
+
+  *,
+  *::before,
+  *::after {
+    border-color: var(--border);
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    font-family: var(--font-display);
+    color: var(--text-strong);
+    text-wrap: balance;
+  }
+
+  h1 {
+    font-size: var(--fs-display);
+    line-height: var(--lh-display);
+    letter-spacing: var(--ls-display);
+    font-weight: var(--fw-bold);
+  }
+
+  h2 {
+    font-size: var(--fs-h2);
+    line-height: var(--lh-heading);
+    letter-spacing: var(--ls-display);
+    font-weight: var(--fw-bold);
+  }
+
+  h3 {
+    font-size: var(--fs-h3);
+    line-height: var(--lh-tight);
+    font-weight: var(--fw-semibold);
+  }
+
+  a {
+    color: var(--accent);
+    text-decoration: none;
+    transition: color var(--hover-transition) var(--ease-hover);
+  }
+
+  a:hover {
+    text-decoration: underline;
+  }
+
+  img,
+  svg {
+    display: block;
+    max-width: 100%;
+  }
+
+  button {
+    font: inherit;
+    color: inherit;
+    cursor: pointer;
+  }
+
+  :focus-visible {
+    outline: var(--focus-w) solid var(--accent);
+    outline-offset: var(--focus-w);
+  }
+
+  ::selection {
+    background-color: var(--accent-fill);
+    color: var(--on-accent);
+  }
+
+  dialog {
+    color: var(--text);
+  }
+
+  dialog::backdrop {
+    background-color: var(--overlay);
+  }
+}
+
+/* ---------- Shared building blocks ---------- */
+@layer components {
+  .container-page {
+    width: 100%;
+    max-width: var(--container-max);
+    margin-inline: auto;
+    padding-inline: var(--gutter);
+  }
+
+  .section {
+    padding-block: var(--section-y);
+    border-top: var(--border-w) solid var(--border);
+  }
+
+  .page-title {
+    font-size: var(--fs-h2);
+  }
+
+  .lede {
+    font-size: var(--fs-lede);
+    line-height: var(--lh-lede);
+    color: var(--text);
+    max-width: var(--reading-max);
+  }
+
+  .eyebrow {
+    font-size: var(--fs-kind);
+    font-weight: var(--fw-bold);
+    letter-spacing: var(--ls-kind);
+    text-transform: uppercase;
+    color: var(--text-muted);
+  }
+
+  .visually-hidden {
+    position: absolute;
+    width: var(--border-w);
+    height: var(--border-w);
+    margin: calc(var(--border-w) * -1);
+    padding: 0;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+    border: 0;
+  }
+
+  .skip-link {
+    position: fixed;
+    top: var(--space-2);
+    left: var(--space-2);
+    z-index: var(--z-skip);
+    padding: var(--space-3) var(--space-4);
+    background-color: var(--accent-fill);
+    color: var(--on-accent);
+    border-radius: var(--radius-button);
+    font-weight: var(--fw-semibold);
+    transform: translateY(-200%);
+  }
+
+  .skip-link:focus {
+    transform: none;
+    text-decoration: none;
+  }
+
+  /* Markdown bodies (news posts, project pages, "Work with us") */
+  .prose {
+    max-width: var(--reading-max);
+  }
+
+  .prose > * + * {
+    margin-top: var(--space-4);
+  }
+
+  .prose h2 {
+    font-size: var(--fs-h3);
+    margin-top: var(--space-8);
+  }
+
+  .prose h3 {
+    font-size: var(--fs-body);
+    margin-top: var(--space-6);
+  }
+
+  .prose ul,
+  .prose ol {
+    padding-left: var(--space-6);
+  }
+
+  .prose ul {
+    list-style: disc;
+  }
+
+  .prose ol {
+    list-style: decimal;
+  }
+
+  .prose li + li {
+    margin-top: var(--space-2);
+  }
+
+  .prose strong {
+    color: var(--text-strong);
+  }
+
+  .prose a {
+    text-decoration: underline;
+    text-underline-offset: var(--space-1);
+  }
+
+  .prose blockquote {
+    padding-left: var(--space-4);
+    border-left: var(--rule-w) solid var(--accent);
+    color: var(--text-muted);
+  }
+
+  .prose code {
+    font-family: var(--font-mono);
+    font-size: var(--fs-small);
+  }
+}
+
+/* ---------- Theme switching ---------- */
+
+/* Browsers with view transitions: one crossfade of two page snapshots, one duration. */
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation-duration: var(--theme-transition);
+  animation-timing-function: var(--ease-standard);
+}
+
+/* While the snapshot animates, no element runs a transition of its own. */
+:root:active-view-transition * {
+  transition: none !important;
+}
+
+:root.theme-vt * {
+  transition: none !important;
+}
+
+/* Browsers without view transitions: every element shares the same duration. */
+:root.theme-switching,
+:root.theme-switching *,
+:root.theme-switching *::before,
+:root.theme-switching *::after {
+  transition:
+    background-color var(--theme-transition) var(--ease-standard),
+    color var(--theme-transition) var(--ease-standard),
+    border-color var(--theme-transition) var(--ease-standard),
+    fill var(--theme-transition) var(--ease-standard),
+    stroke var(--theme-transition) var(--ease-standard),
+    box-shadow var(--theme-transition) var(--ease-standard) !important;
+}
+
+/* Reduced motion: nothing animates, and the theme switches instantly. */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    transition: none !important;
+    animation: none !important;
+    scroll-behavior: auto !important;
+  }
+
+  ::view-transition-group(*),
+  ::view-transition-old(*),
+  ::view-transition-new(*) {
+    animation: none !important;
+  }
+}

@@ -1,0 +1,195 @@
+/*
+ * THEME PROVIDER: the only file in the project that holds visual values.
+ * Every colour, font, size, spacing step, radius, shadow, layer and duration
+ * used by the site is defined here. Components read these variables and never
+ * contain a hard-coded value (enforced by `npm run lint`).
+ *
+ * To change the look, edit one line below:
+ *   - theme-switch speed ........ --theme-transition
+ *   - brand colours ............. --brand-*
+ *   - light / dark colours ...... the two [data-theme] blocks
+ */
+
+/* ---------- 1. Brand primitives ---------- */
+:root {
+  --brand-orange: #d18958; /* logo orange  rgb(209, 137, 88)  */
+  --brand-orange-deep: #9a5226; /* readable orange on light surfaces */
+  --brand-cream: #fee7c9; /* logo cream   rgb(254, 231, 201) */
+  --brand-navy: #1b4462; /* Gyan navy    rgb(27, 68, 98)    */
+  --brand-navy-light: #8fb3cf;
+  --brand-ink: #0b1620; /* navy-tinted near-black */
+  --brand-ink-raised: #132433;
+  --brand-ink-line: #22384a;
+  --brand-paper: #fff8ee;
+  --brand-paper-line: #ead9c2;
+}
+
+/* ---------- 2. Non-colour tokens (shared by both themes) ---------- */
+:root {
+  /* Font families */
+  --font-display: 'Inter Tight Variable', 'Inter Tight', system-ui, sans-serif;
+  --font-body: 'Inter Variable', 'Inter', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --font-mono: 'JetBrains Mono Variable', 'JetBrains Mono', ui-monospace, 'Cascadia Code', monospace;
+  --font-devanagari: 'Noto Sans Devanagari Variable', 'Noto Sans Devanagari', sans-serif;
+
+  /* Type scale: desktop values; the mobile block below overrides them */
+  --fs-display: 72px;
+  --fs-h2: 56px;
+  --fs-h3: 24px;
+  --fs-lede: 22px;
+  --fs-body: 17px;
+  --fs-title: 17px;
+  --fs-name: 22px;
+  --fs-stat: 56px;
+  --fs-count: 40px;
+  --fs-btn: 16px;
+  --fs-label: 16px;
+  --fs-small: 14px;
+  --fs-tag: 13px;
+  --fs-kind: 13px;
+  --fs-badge: 12px;
+  --fs-initials: 40cqw; /* placeholder initials: 40% of the circle's diameter */
+
+  --lh-display: 1.05;
+  --lh-heading: 1.15;
+  --lh-lede: 1.5;
+  --lh-body: 1.65;
+  --lh-tight: 1.3;
+  --ls-display: -0.02em;
+  --ls-kind: 0.08em;
+
+  --fw-regular: 400;
+  --fw-medium: 500;
+  --fw-semibold: 600;
+  --fw-bold: 700;
+
+  /* Spacing: 4 px base */
+  --space-1: 4px;
+  --space-2: calc(var(--space-1) * 2);
+  --space-3: calc(var(--space-1) * 3);
+  --space-4: calc(var(--space-1) * 4);
+  --space-5: calc(var(--space-1) * 5);
+  --space-6: calc(var(--space-1) * 6);
+  --space-8: calc(var(--space-1) * 8);
+  --space-10: calc(var(--space-1) * 10);
+  --space-12: calc(var(--space-1) * 12);
+  --space-14: calc(var(--space-1) * 14);
+  --space-16: calc(var(--space-1) * 16);
+  --space-24: calc(var(--space-1) * 24);
+
+  /* Layout */
+  --container-max: 1200px;
+  --gutter: 24px;
+  --section-y: 64px;
+  --header-h: 64px;
+  --drawer-w: 480px;
+  --hit-area: 40px;
+  --icon-size: 20px;
+  --border-w: 1px;
+  --rule-w: 2px;
+  --focus-w: 2px;
+  --tag-max-w: 150px;
+  --photo-card: 160px;
+  --photo-drawer: 280px;
+  --reading-max: 68ch;
+
+  /* Radii */
+  --radius-button: 6px;
+  --radius-card: 10px;
+  --radius-tag: 999px;
+  --radius-photo: 50%;
+
+  /* Shadows (shadow colour is theme-neutral black) */
+  --shadow-lift: 0 12px 32px rgb(0 0 0 / 0.25);
+  --shadow-soft: 0 2px 8px rgb(0 0 0 / 0.12);
+
+  /* Layers */
+  --z-header: 40;
+  --z-sheet: 50;
+  --z-dialog: 60;
+  --z-skip: 100;
+
+  /* Motion */
+  --theme-transition: 400ms;
+  --hover-transition: 150ms;
+  --ease-standard: cubic-bezier(0.2, 0, 0, 1);
+  --ease-hover: ease-out;
+  --lift: -4px;
+
+  /* Placeholder hatch for project and news images (colour follows the theme's --border) */
+  --hatch-pattern: repeating-linear-gradient(
+    135deg,
+    var(--border) 0 1px,
+    transparent 1px 12px
+  );
+  --card-intrinsic: 200px; /* reserved height for off-screen cards (content-visibility) */
+  --logo-filter-rest: grayscale(1);
+  --logo-filter-hover: grayscale(0);
+  --aspect-image: 16 / 10;
+  --aspect-portrait: 4 / 5;
+}
+
+@media (min-width: 768px) {
+  :root {
+    --gutter: 40px;
+    --section-y: 96px;
+    --photo-card: 200px;
+  }
+}
+
+@media (min-width: 640px) {
+  :root {
+    --fs-display: 72px;
+  }
+}
+
+/* Mobile type scale (< 768 px) */
+@media (max-width: 767px) {
+  :root {
+    --fs-display: 40px;
+    --fs-h2: 34px;
+    --fs-h3: 20px;
+    --fs-lede: 18px;
+    --fs-body: 16px;
+    --fs-stat: 44px;
+  }
+}
+
+/* ---------- 3. Dark theme (default) ---------- */
+:root,
+:root[data-theme='dark'] {
+  color-scheme: dark;
+  --bg: var(--brand-ink);
+  --surface: var(--brand-ink-raised);
+  --surface-2: var(--brand-navy);
+  --border: var(--brand-ink-line);
+  --text: #c9d3dc;
+  --text-strong: var(--brand-cream);
+  --text-muted: #8a9baa;
+  --accent: var(--brand-orange);
+  --accent-fill: var(--brand-orange);
+  --on-accent: var(--brand-ink);
+  --gyan: var(--brand-navy-light);
+  --tag-bg: var(--brand-navy);
+  --header-bg: rgb(11 22 32 / 0.8);
+  --overlay: rgb(5 10 15 / 0.72);
+}
+
+/* ---------- 4. Light theme (warm) ---------- */
+:root[data-theme='light'] {
+  color-scheme: light;
+  --bg: var(--brand-paper);
+  --surface: #fff;
+  --surface-2: var(--brand-cream);
+  --border: var(--brand-paper-line);
+  --text: var(--brand-ink);
+  --text-strong: var(--brand-navy);
+  --text-muted: #5b6b78;
+  --accent: var(--brand-orange-deep);
+  --accent-fill: var(--brand-orange);
+  --on-accent: var(--brand-ink);
+  --gyan: var(--brand-navy);
+  --tag-bg: var(--brand-cream);
+  --header-bg: rgb(255 248 238 / 0.85);
+  --overlay: rgb(11 22 32 / 0.5);
+}
