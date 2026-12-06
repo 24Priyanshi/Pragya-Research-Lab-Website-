@@ -1,0 +1,134 @@
+---
+import { marked } from 'marked';
+import { Icon } from 'astro-icon/components';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import IconLink from '../components/IconLink.astro';
+import { getContact, getSite } from '../lib/content';
+
+const site = await getSite();
+const contact = await getContact();
+const work = marked.parse(contact.workWithUs, { async: false }) as string;
+---
+
+<BaseLayout title="Contact" description={`Contact ${site.name} at ${site.institution}, and how to work with us.`} indexed>
+  <div class="container-page page">
+    <h1 class="page-title">Contact</h1>
+
+    <div class="cols">
+      <section aria-labelledby="where-h">
+        <h2 id="where-h" class="sub">Where to find us</h2>
+        <address>
+          {contact.address.map((line) => <span>{line}</span>)}
+        </address>
+        <p class="person">
+          {contact.contactName}<br />
+          <span class="role">{contact.contactRole}</span>
+        </p>
+        <p>
+          <a class="mail" href={`mailto:${contact.email}`}>
+            <Icon name="lucide:mail" class="glyph" />
+            {contact.email}
+          </a>
+        </p>
+        <p>
+          <a class="mail" href={contact.mapsUrl} rel="noopener">
+            <Icon name="lucide:map-pin" class="glyph" />
+            Open in Google Maps
+          </a>
+        </p>
+      </section>
+
+      <section aria-labelledby="follow-h">
+        <h2 id="follow-h" class="sub">Follow the lab</h2>
+        <div class="icons">
+          <IconLink href={contact.socials.linkedin} icon="simple-icons:linkedin" label="Pragya Lab on LinkedIn" />
+          <IconLink href={contact.socials.scholar} icon="simple-icons:googlescholar" label="Prof. Amitava Das on Google Scholar" />
+          <IconLink href={contact.socials.x} icon="simple-icons:x" label={`Pragya Lab on X (${contact.handles.x})`} />
+          <IconLink href={contact.socials.youtube} icon="simple-icons:youtube" label={`Pragya Lab on YouTube (${contact.handles.youtube})`} />
+        </div>
+        <p class="handles">{contact.handles.x} on X · {contact.handles.youtube} on YouTube</p>
+      </section>
+    </div>
+
+    <section class="work" aria-labelledby="work-h">
+      <h2 id="work-h" class="work-title">Work with us</h2>
+      <div class="prose" set:html={work} />
+    </section>
+  </div>
+</BaseLayout>
+
+<style>
+  .page {
+    padding-block: var(--space-12);
+  }
+
+  .cols {
+    display: grid;
+    gap: var(--space-10);
+    margin-top: var(--space-10);
+  }
+
+  .sub {
+    margin-bottom: var(--space-4);
+    font-size: var(--fs-h3);
+    letter-spacing: 0;
+  }
+
+  address {
+    display: grid;
+    font-style: normal;
+  }
+
+  .person {
+    margin-top: var(--space-4);
+    color: var(--text-strong);
+    font-weight: var(--fw-semibold);
+  }
+
+  .role {
+    color: var(--text-muted);
+    font-weight: var(--fw-regular);
+  }
+
+  .mail {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--space-2);
+    margin-top: var(--space-3);
+    font-weight: var(--fw-semibold);
+  }
+
+  .mail :global(.glyph) {
+    width: var(--icon-size);
+    height: var(--icon-size);
+  }
+
+  .icons {
+    display: flex;
+    flex-wrap: wrap;
+    margin-left: calc(var(--space-2) * -1);
+  }
+
+  .handles {
+    margin-top: var(--space-2);
+    color: var(--text-muted);
+    font-size: var(--fs-small);
+  }
+
+  .work {
+    margin-top: var(--space-16);
+    padding-top: var(--space-10);
+    border-top: var(--border-w) solid var(--border);
+  }
+
+  .work-title {
+    margin-bottom: var(--space-6);
+    font-size: var(--fs-h2);
+  }
+
+  @media (min-width: 768px) {
+    .cols {
+      grid-template-columns: 1fr 1fr;
+    }
+  }
+</style>

@@ -1,0 +1,45 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Button from '../components/Button.astro';
+---
+
+<BaseLayout title="Page not found" description="This page does not exist." noindex>
+  <div class="container-page page">
+    <h1 class="page-title">Page not found</h1>
+    <p class="lede">The page you were looking for has moved or never existed.</p>
+    <div class="buttons">
+      <Button href="/">Home</Button>
+      <Button href="/publications" variant="secondary">Publications</Button>
+      <Button href="/people" variant="secondary">People</Button>
+    </div>
+    <form class="find" role="search" action="/search" method="get">
+      <label class="visually-hidden" for="nf-q">Search the site</label>
+      <input id="nf-q" class="search-field" type="search" name="q" placeholder="Search the site" autocomplete="off" />
+      <Button type="submit">Search</Button>
+    </form>
+  </div>
+</BaseLayout>
+
+<style>
+  .page {
+    padding-block: var(--space-16);
+  }
+
+  .lede {
+    margin-top: var(--space-4);
+  }
+
+  .buttons {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-3);
+    margin-top: var(--space-8);
+  }
+
+  .find {
+    display: flex;
+    gap: var(--space-3);
+    max-width: calc(var(--space-1) * 140);
+    margin-top: var(--space-10);
+  }
+</style>
