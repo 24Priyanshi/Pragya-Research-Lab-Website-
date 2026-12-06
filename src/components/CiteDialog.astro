@@ -1,0 +1,174 @@
+---
+import { Icon } from 'astro-icon/components';
+---
+
+<dialog class="cite" id="cite-dialog" aria-labelledby="cite-title">
+  <div class="panel">
+    <header class="head">
+      <h2 id="cite-title">Cite</h2>
+      <button type="button" class="close" data-cite-close aria-label="Close">
+        <Icon name="lucide:x" class="glyph" />
+      </button>
+    </header>
+    <p class="paper" id="cite-paper"></p>
+    <pre class="bib" id="cite-bib" tabindex="0"></pre>
+    <div class="foot">
+      <button type="button" class="copy" id="cite-copy">
+        <Icon name="lucide:copy" class="glyph" />
+        <span id="cite-copy-label">Copy</span>
+      </button>
+      <p class="source">Source: <a id="cite-source" href="/" rel="noopener">source</a></p>
+    </div>
+  </div>
+</dialog>
+
+<style>
+  .cite {
+    width: min(100% - var(--space-8), 720px);
+    max-height: calc(100% - var(--space-8));
+    margin: auto;
+    padding: 0;
+    border: var(--border-w) solid var(--border);
+    border-radius: var(--radius-card);
+    background-color: var(--surface);
+    color: var(--text);
+    z-index: var(--z-dialog);
+  }
+
+  .panel {
+    display: grid;
+    gap: var(--space-4);
+    padding: var(--space-6);
+  }
+
+  .head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+
+  .head h2 {
+    font-size: var(--fs-h3);
+  }
+
+  .close,
+  .copy {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: var(--space-2);
+    border: var(--border-w) solid transparent;
+    border-radius: var(--radius-button);
+    background: transparent;
+    color: var(--text-strong);
+  }
+
+  .close {
+    width: var(--hit-area);
+    height: var(--hit-area);
+    padding: 0;
+  }
+
+  .copy {
+    padding: var(--space-2) var(--space-4);
+    border-color: var(--border);
+    font-weight: var(--fw-semibold);
+  }
+
+  .copy:hover,
+  .close:hover {
+    color: var(--accent);
+  }
+
+  .glyph {
+    width: var(--icon-size);
+    height: var(--icon-size);
+  }
+
+  .paper {
+    color: var(--text-muted);
+    font-size: var(--fs-small);
+  }
+
+  .bib {
+    margin: 0;
+    padding: var(--space-4);
+    max-height: 50vh;
+    overflow: auto;
+    border: var(--border-w) solid var(--border);
+    border-radius: var(--radius-button);
+    background-color: var(--bg);
+    color: var(--text);
+    font-family: var(--font-mono);
+    font-size: var(--fs-small);
+    line-height: var(--lh-tight);
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+  }
+
+  .foot {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space-3);
+  }
+
+  .source {
+    font-size: var(--fs-small);
+    color: var(--text-muted);
+  }
+</style>
+
+<script>
+  const dialog = document.getElementById('cite-dialog') as HTMLDialogElement;
+  const pre = document.getElementById('cite-bib') as HTMLElement;
+  const paper = document.getElementById('cite-paper') as HTMLElement;
+  const source = document.getElementById('cite-source') as HTMLAnchorElement;
+  const copy = document.getElementById('cite-copy') as HTMLButtonElement;
+  const copyLabel = document.getElementById('cite-copy-label') as HTMLElement;
+  let returnFocus: HTMLElement | null = null;
+
+  document.addEventListener('click', (event) => {
+    const button = (event.target as Element).closest<HTMLElement>('[data-cite]');
+    if (!button) return;
+    const card = button.closest('[data-pub]');
+    const data = card?.querySelector('script[data-bibtex]');
+    if (!card || !data?.textContent) return;
+    const { bibtex, source: src, title } = JSON.parse(data.textContent) as {
+      bibtex: string;
+      title: string;
+      source: { name: string; url: string };
+    };
+    // Shown exactly as downloaded: no re-formatting.
+    pre.textContent = bibtex;
+    paper.textContent = title;
+    source.textContent = src.name;
+    source.href = src.url;
+    copyLabel.textContent = 'Copy';
+    returnFocus = button;
+    dialog.showModal();
+  });
+
+  dialog.querySelector('[data-cite-close]')?.addEventListener('click', () => dialog.close());
+  dialog.addEventListener('click', (event) => {
+    if (event.target === dialog) dialog.close();
+  });
+  dialog.addEventListener('close', () => returnFocus?.focus());
+
+  copy.addEventListener('click', async () => {
+    const text = pre.textContent ?? '';
+    try {
+      await navigator.clipboard.writeText(text);
+    } catch {
+      const range = document.createRange();
+      range.selectNodeContents(pre);
+      const selection = window.getSelection();
+      selection?.removeAllRanges();
+      selection?.addRange(range);
+      document.execCommand('copy');
+    }
+    copyLabel.textContent = 'Copied';
+    window.setTimeout(() => (copyLabel.textContent = 'Copy'), 2000);
+  });
+</script>

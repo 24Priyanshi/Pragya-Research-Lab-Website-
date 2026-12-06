@@ -1,0 +1,213 @@
+---
+import KindLabel from './KindLabel.astro';
+import StatusBadge from './StatusBadge.astro';
+import { buildAuthorIndex, normalizeName, splitAuthors, type PersonRef } from '../lib/authors';
+import {
+  bestLink,
+  canCite,
+  statusLabel,
+  typeLabel,
+  type PublicationRecord,
+} from '../lib/publications';
+import { tabKey } from '../lib/stats';
+
+interface Props {
+  pub: PublicationRecord & { anchor: string };
+  people: PersonRef[];
+  /** smaller variant used on the Home page */
+  compact?: boolean;
+}
+
+const { pub, people, compact = false } = Astro.props;
+
+const index = buildAuthorIndex(people);
+const authors = splitAuthors(pub.authors, index);
+const href = bestLink(pub);
+const status = statusLabel(pub);
+const cite = canCite(pub);
+const search = normalizeName(
+  `${pub.title} ${pub.authors.join(' ')} ${pub.venue ?? ''} ${pub.year} ${pub.topics.join(' ')}`,
+);
+const venueLine = [pub.venue, pub.location].filter(Boolean).join(' · ');
+
+// Embedded as JSON so the Cite dialog can show the BibTeX exactly as stored (`<` escaped for HTML safety).
+const bibData = cite
+  ? JSON.stringify({ bibtex: pub.bibtex, source: pub.bibtexSource, title: pub.title }).replace(
+      /</g,
+      '\\u003c',
+    )
+  : null;
+---
+
+<article
+  class:list={['pub', compact && 'compact']}
+  data-pub
+  data-type={tabKey(pub.type)}
+  data-year={pub.year}
+  data-status={pub.status ?? ''}
+  data-topics={pub.topics.join('|')}
+  data-search={search}
+>
+  <div class="meta">
+    <KindLabel kind={typeLabel(pub.type)} tone="accent" />
+    <span class="year">{pub.year}</span>
+  </div>
+
+  <div class="body">
+    <h3 id={pub.anchor} class="title">
+      {href ? <a href={href} rel="noopener">{pub.title}</a> : pub.title}
+    </h3>
+
+    <p class="authors">
+      {
+        authors.map((a, i) => (
+          <>
+            {a.slug ? (
+              <a class="lab-author" href={`/people/#${a.slug}`}>
+                {a.name}
+              </a>
+            ) : (
+              a.name
+            )}
+            {i < authors.length - 1 ? ', ' : ''}
+          </>
+        ))
+      }
+    </p>
+
+    {(venueLine || status) && (
+      <p class="venue">
+        {venueLine && <span>{venueLine}</span>}
+        {status && <StatusBadge label={status} />}
+      </p>
+    )}
+
+    {
+      (pub.links.arxiv || pub.links.pdf || pub.links.doi || pub.links.code || cite) && (
+        <div class="actions">
+          {pub.links.arxiv && <a class="act" href={pub.links.arxiv} rel="noopener">arXiv</a>}
+          {pub.links.pdf && <a class="act" href={pub.links.pdf} rel="noopener">PDF</a>}
+          {pub.links.doi && <a class="act" href={pub.links.doi} rel="noopener">DOI</a>}
+          {pub.links.code && <a class="act" href={pub.links.code} rel="noopener">Code</a>}
+          {cite && (
+            <button type="button" class="act cite-btn" data-cite aria-label={`Cite: ${pub.title}`}>
+              Cite
+            </button>
+          )}
+        </div>
+      )
+    }
+  </div>
+
+  {bibData && <script type="application/json" data-bibtex set:html={bibData} />}
+</article>
+
+<style>
+  .pub {
+    display: grid;
+    gap: var(--space-3) var(--space-6);
+    padding: var(--space-5);
+    border: var(--border-w) solid var(--border);
+    border-radius: var(--radius-card);
+    background-color: var(--surface);
+    content-visibility: auto;
+    contain-intrinsic-size: auto var(--card-intrinsic);
+  }
+
+  .pub[hidden] {
+    display: none;
+  }
+
+  .meta {
+    display: flex;
+    align-items: baseline;
+    gap: var(--space-3);
+  }
+
+  .year {
+    color: var(--text-muted);
+    font-size: var(--fs-small);
+  }
+
+  .title {
+    font-size: var(--fs-title);
+    font-weight: var(--fw-semibold);
+    line-height: var(--lh-tight);
+    letter-spacing: 0;
+  }
+
+  .title a {
+    color: var(--text-strong);
+  }
+
+  .title a:hover {
+    color: var(--accent);
+  }
+
+  .authors,
+  .venue {
+    margin-top: var(--space-2);
+    font-size: var(--fs-small);
+    color: var(--text-muted);
+  }
+
+  .lab-author {
+    color: var(--text-strong);
+    font-weight: var(--fw-bold);
+  }
+
+  .venue {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--space-2) var(--space-3);
+  }
+
+  .actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-2);
+    margin-top: var(--space-4);
+  }
+
+  .act {
+    padding: var(--space-1) var(--space-3);
+    border: var(--border-w) solid var(--border);
+    border-radius: var(--radius-button);
+    background: transparent;
+    color: var(--text-strong);
+    font-size: var(--fs-small);
+    font-weight: var(--fw-semibold);
+    line-height: var(--lh-tight);
+    transition:
+      border-color var(--hover-transition) var(--ease-hover),
+      color var(--hover-transition) var(--ease-hover);
+  }
+
+  .act:hover {
+    border-color: var(--accent);
+    color: var(--accent);
+    text-decoration: none;
+  }
+
+  /* Cite needs JavaScript; without it the button is not shown. */
+  :global(html:not(.js)) .cite-btn {
+    display: none;
+  }
+
+  .compact {
+    padding: var(--space-4);
+  }
+
+  @media (min-width: 768px) {
+    .pub:not(.compact) {
+      grid-template-columns: calc(var(--space-1) * 28) 1fr;
+    }
+
+    .pub:not(.compact) .meta {
+      flex-direction: column;
+      align-items: flex-start;
+      gap: var(--space-2);
+    }
+  }
+</style>
