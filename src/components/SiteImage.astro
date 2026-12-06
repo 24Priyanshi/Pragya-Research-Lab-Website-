@@ -1,0 +1,67 @@
+---
+import { Picture } from 'astro:assets';
+import Placeholder from './Placeholder.astro';
+import { findImage, type ImageKind } from '../lib/images';
+
+/**
+ * Any project / news / brand image slot. A real file at
+ * src/assets/<kind>/<slug>.<ext> is optimised (AVIF/WebP, responsive sizes,
+ * width and height set); otherwise a placeholder is drawn.
+ */
+interface Props {
+  kind: Exclude<ImageKind, 'people' | 'media'>;
+  slug: string;
+  file?: string | null;
+  alt: string;
+  /** caption on the placeholder, e.g. "Image: Neural DNA diagram" */
+  label: string;
+  sizes?: string;
+  portrait?: boolean;
+  eager?: boolean;
+  class?: string;
+}
+
+const {
+  kind,
+  slug,
+  file,
+  alt,
+  label,
+  sizes = '(min-width: 1024px) 400px, 100vw',
+  portrait = false,
+  eager = false,
+  class: className,
+} = Astro.props;
+const image = findImage(kind, slug, file);
+---
+
+{
+  image ? (
+    <Picture
+      src={image}
+      alt={alt}
+      formats={['avif', 'webp']}
+      widths={[480, 800, 1200]}
+      sizes={sizes}
+      loading={eager ? 'eager' : 'lazy'}
+      decoding="async"
+      class:list={['site-image', portrait && 'portrait', className]}
+    />
+  ) : (
+    <Placeholder kind="image" label={label} slot={`${kind}/${slug}`} portrait={portrait} class={className} />
+  )
+}
+
+<style>
+  .site-image {
+    width: 100%;
+    height: auto;
+    aspect-ratio: var(--aspect-image);
+    object-fit: cover;
+    border-radius: var(--radius-card);
+  }
+
+  .site-image.portrait {
+    aspect-ratio: var(--aspect-portrait);
+  }
+</style>

@@ -1,0 +1,30 @@
+---
+interface Props {
+  kind: string;
+  /** "accent" for award and publication types, "gyan" for NEWS / PAPER / MEDIA ... */
+  tone?: 'accent' | 'gyan';
+  class?: string;
+}
+const { kind, tone, class: className } = Astro.props;
+const resolved = tone ?? (kind.toLowerCase() === 'award' ? 'accent' : 'gyan');
+---
+
+<span class:list={['kind', resolved, className]}>{kind}</span>
+
+<style>
+  .kind {
+    font-size: var(--fs-kind);
+    font-weight: var(--fw-bold);
+    letter-spacing: var(--ls-kind);
+    text-transform: uppercase;
+    line-height: 1;
+  }
+
+  .accent {
+    color: var(--accent);
+  }
+
+  .gyan {
+    color: var(--gyan);
+  }
+</style>

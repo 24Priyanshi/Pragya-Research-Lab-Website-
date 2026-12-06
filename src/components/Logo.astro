@@ -1,0 +1,60 @@
+---
+import { Image } from 'astro:assets';
+import { findImage } from '../lib/images';
+import Placeholder from './Placeholder.astro';
+
+interface Props {
+  name: string;
+  class?: string;
+}
+
+/**
+ * Lab logo. Drop src/assets/brand/logo.svg (wordmark + mark) to replace the
+ * placeholder; if only logo-mark.svg exists it is shown beside a text wordmark.
+ */
+const { name, class: className } = Astro.props;
+const full = findImage('brand', 'logo');
+const mark = findImage('brand', 'logo-mark');
+---
+
+<a href="/" class:list={['logo', className]} aria-label={`${name}, home`}>
+  {
+    full ? (
+      <Image src={full} alt="" height={32} class="logo-img" loading="eager" />
+    ) : mark ? (
+      <>
+        <Image src={mark} alt="" width={32} height={32} class="logo-img" loading="eager" />
+        <span class="wordmark">Pragya</span>
+      </>
+    ) : (
+      <Placeholder kind="logo" label="Pragya" slot="brand/logo" />
+    )
+  }
+</a>
+
+<style>
+  .logo {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--space-2);
+    min-height: var(--hit-area);
+    text-decoration: none;
+  }
+
+  .logo:hover {
+    text-decoration: none;
+  }
+
+  .logo-img {
+    height: var(--space-8);
+    width: auto;
+  }
+
+  .wordmark {
+    font-family: var(--font-display);
+    font-weight: var(--fw-bold);
+    font-size: var(--fs-h3);
+    color: var(--text-strong);
+    letter-spacing: var(--ls-display);
+  }
+</style>

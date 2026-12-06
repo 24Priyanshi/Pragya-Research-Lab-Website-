@@ -1,0 +1,26 @@
+---
+interface Props {
+  label: string;
+  class?: string;
+}
+const { label, class: className } = Astro.props;
+---
+
+<span class:list={['tag', className]} title={label}>{label}</span>
+
+<style>
+  .tag {
+    display: inline-block;
+    max-width: var(--tag-max-w);
+    padding: var(--space-1) var(--space-3);
+    border-radius: var(--radius-tag);
+    background-color: var(--tag-bg);
+    color: var(--gyan);
+    font-size: var(--fs-tag);
+    line-height: var(--lh-tight);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    vertical-align: middle;
+  }
+</style>
