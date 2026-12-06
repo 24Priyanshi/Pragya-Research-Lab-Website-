@@ -1,0 +1,15 @@
+# Press coverage. Drop a logo at src/assets/media/<outlet-slug>.svg to replace
+# the outlet name shown until the logo arrives (slug = lower-case name, dashes).
+- outlet: The Washington Post
+  title: Honestly, I love when AI hallucinates (Josh Tyrangiel)
+  url: https://www.washingtonpost.com/opinions/2023/12/27/artificial-intelligence-hallucinations/
+  date: 2023-12-27
+- outlet: Analytics India Magazine
+  title: This USC Professor from Kolkata is on a Journey to Civilise AI
+  url: https://analyticsindiamag.com/ai-features/this-usc-professor-from-kolkata-is-on-a-journey-to-civilise-ai/
+- outlet: The Telegraph (India)
+  title: Inside Amitava Das's quest to 'civilise' Artificial Intelligence
+  url: https://www.telegraphindia.com/my-kolkata/people/behrampore-boy-and-jadavpur-university-alumni-and-us-professor-amitava-das-is-working-to-civilise-artificial-intelligence/cid/2024579
+- outlet: Nature
+  title: AI hallucinations can't be stopped — but these techniques can limit their damage
+  url: https://www.nature.com/articles/d41586-025-00068-5

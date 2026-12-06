@@ -1,0 +1,39 @@
+# Site-wide text. Edit here; components never contain lab text.
+name: Pragya Lab
+shortName: Pragya
+devanagari: प्रज्ञा
+institution: BITS Pilani, K K Birla Goa Campus, India
+url: https://pragyaai.github.io
+description: >-
+  Pragya Lab at BITS Pilani, K K Birla Goa Campus, works toward Civilizing AI:
+  measurable standards for how detectable, truthful, robust and energy-efficient
+  AI systems are.
+mission: Civilizing AI through measurable standards for trust, truth and responsibility.
+
+# DRAFT: must be approved by the lab.
+about: >-
+  Pragya works toward Civilizing AI: measurable standards for how detectable,
+  truthful, robust and energy-efficient AI systems are. Through Neural DNA, we
+  study foundation models as evolving semantic organisms that inherit and pass
+  on beliefs, cultural priors and alignment traits.
+
+# Pronunciation button next to the home-page heading.
+ipa: /praːgjaː/
+audio: /audio/pragya.mp3
+
+intro:
+  # Shown on the placeholder until src/assets/brand/lab-artwork.* exists.
+  imageLabel: 'Image: Gyan → Pragya pyramid'
+  buttons:
+    primary: Our publications
+    secondary: Get in touch
+
+# The Search entry opens the search overlay instead of a page.
+nav:
+  - { label: Home, href: / }
+  - { label: Publications, href: /publications }
+  - { label: Projects, href: /projects }
+  - { label: News, href: /news }
+  - { label: People, href: /people }
+  - { label: Search, href: /search }
+  - { label: Contact, href: /contact }

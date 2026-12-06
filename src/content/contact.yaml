@@ -1,0 +1,42 @@
+# Contact details. For now these are Prof. Amitava Das's, taken from the
+# lab's current site. To switch to a lab address later, edit only this file.
+contactName: Prof. Amitava Das
+contactRole: Professor, BITS Pilani K K Birla Goa Campus
+email: amitava.santu@gmail.com
+address:
+  - Pragya Lab
+  - BITS Pilani, K K Birla Goa Campus
+  - Goa, India
+  # Full postal address to be added by the lab.
+mapsUrl: https://www.google.com/maps/search/?api=1&query=BITS+Pilani+K+K+Birla+Goa+Campus
+socials:
+  scholar: https://scholar.google.com/citations?user=HYpfhaEAAAAJ
+  linkedin: https://www.linkedin.com/company/pragya-ai
+  x: https://twitter.com/AiPragya
+  youtube: https://youtube.com/@PragyaAI
+handles:
+  x: '@AiPragya'
+  youtube: '@PragyaAI'
+
+# Markdown. DRAFT: the lab must confirm who receives each kind of enquiry.
+workWithUs: |
+  We welcome enquiries from prospective Ph.D. students, BITS students,
+  interns and collaborators who care about making AI measurable, truthful
+  and responsible.
+
+  ## Prospective Ph.D. students
+
+  Write to Prof. Das with a short note on your research interests, your CV,
+  and one or two papers (yours or others') that you would like to build on.
+
+  ## BITS students and interns
+
+  Send your CV, your transcript or current standing, and a few lines on the
+  project area from the Projects page that interests you most.
+
+  ## Collaborators
+
+  Describe the question you would like to work on together and what each
+  side would bring. We are happy to start with a conversation.
+
+  <!-- Recipients per category: to be confirmed by the lab; all enquiries currently go to the email above. -->
