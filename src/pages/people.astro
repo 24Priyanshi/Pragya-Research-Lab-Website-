@@ -1,0 +1,191 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PersonCard from '../components/PersonCard.astro';
+import PersonDrawer from '../components/PersonDrawer.astro';
+import { GROUPS, getPeople, getPublications, getSite } from '../lib/content';
+import { paperHasPerson } from '../lib/authors';
+
+const site = await getSite();
+const people = await getPeople();
+const pubs = await getPublications();
+
+function papersFor(person: (typeof people)[number]) {
+  return pubs
+    .filter((p) => paperHasPerson(p.authors, { slug: person.slug, name: person.name, aliases: person.aliases }))
+    .map((p) => ({ anchor: p.anchor, title: p.title, year: p.year }));
+}
+
+const groups = GROUPS.map((g) => ({
+  ...g,
+  members: people.filter((p) => p.group === g.key),
+})).filter((g) => g.members.length > 0);
+
+const alumni = people.filter((p) => p.group === 'alumni');
+const phd = alumni.filter((p) => /ph\.?\s?d/i.test(p.alumni?.degree ?? ''));
+const other = alumni.filter((p) => !phd.includes(p));
+const alumniLine = (p: (typeof people)[number]) =>
+  [p.name, p.alumni?.degree, p.alumni?.year].filter(Boolean).join(', ') + (p.alumni?.next ? ` → ${p.alumni.next}` : '');
+
+const jsonLd = [
+  {
+    '@context': 'https://schema.org',
+    '@graph': people
+      .filter((p) => p.group !== 'alumni')
+      .map((p) => ({
+        '@type': 'Person',
+        '@id': `${site.url}/people/#${p.slug}`,
+        name: p.name,
+        jobTitle: p.role,
+        ...(p.affiliation ? { affiliation: { '@type': 'Organization', name: p.affiliation } } : {}),
+        ...(p.links.scholar ? { sameAs: [p.links.scholar] } : {}),
+      })),
+  },
+];
+---
+
+<BaseLayout title="People" description="The people of Pragya Lab: faculty, mentors, collaborators and students." jsonLd={jsonLd} indexed>
+  <div class="container-page page">
+    <header class="top" data-pagefind-ignore>
+      <h1 class="page-title">People</h1>
+      <p class="lede">The researchers, mentors and collaborators who make up Pragya Lab.</p>
+      <nav class="chips" aria-label="Jump to a group">
+        {groups.map((g) => <a class="chip" href={`#${g.key}`}>{g.chip}</a>)}
+      </nav>
+    </header>
+
+    {
+      groups
+        .filter((g) => g.key !== 'alumni')
+        .map((g) => (
+          <section class="group" id={g.key} aria-labelledby={`${g.key}-h`}>
+            <h2 id={`${g.key}-h`} class="group-title">{g.label}</h2>
+            <ul class="grid">
+              {g.members.map((person) => (
+                <li>
+                  <PersonCard person={person} papers={papersFor(person)} />
+                </li>
+              ))}
+            </ul>
+          </section>
+        ))
+    }
+
+    {
+      alumni.length > 0 && (
+        <section class="group" id="alumni" aria-labelledby="alumni-h">
+          <h2 id="alumni-h" class="group-title">Alumni</h2>
+          {phd.length > 0 && (
+            <>
+              <h3 class="alumni-sub">Ph.D.</h3>
+              <ul class="alumni">{phd.map((p) => <li>{alumniLine(p)}</li>)}</ul>
+            </>
+          )}
+          {other.length > 0 && (
+            <>
+              <h3 class="alumni-sub">Undergraduate and Master's</h3>
+              <ul class="alumni">{other.map((p) => <li>{alumniLine(p)}</li>)}</ul>
+            </>
+          )}
+        </section>
+      )
+    }
+  </div>
+  <PersonDrawer />
+</BaseLayout>
+
+<style>
+  .page {
+    padding-block: var(--space-12) var(--space-8);
+  }
+
+  .top .lede {
+    margin-top: var(--space-4);
+  }
+
+  .chips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-2);
+    margin-top: var(--space-6);
+  }
+
+  .chip {
+    padding: var(--space-2) var(--space-4);
+    border: var(--border-w) solid var(--border);
+    border-radius: var(--radius-tag);
+    color: var(--text-strong);
+    font-size: var(--fs-small);
+    font-weight: var(--fw-semibold);
+  }
+
+  .chip:hover {
+    border-color: var(--accent);
+    color: var(--accent);
+    text-decoration: none;
+  }
+
+  .group {
+    margin-top: var(--space-16);
+  }
+
+  .group-title {
+    margin-bottom: var(--space-8);
+    font-size: var(--fs-h3);
+    letter-spacing: 0;
+    padding-bottom: var(--space-3);
+    border-bottom: var(--border-w) solid var(--border);
+  }
+
+  .grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: calc(var(--space-1) * 14) var(--space-8);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .grid > li {
+    display: flex;
+    justify-content: center;
+    align-items: flex-start;
+  }
+
+  .alumni-sub {
+    margin: var(--space-6) 0 var(--space-3);
+    font-size: var(--fs-body);
+    color: var(--text-muted);
+  }
+
+  .alumni {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    display: grid;
+    gap: var(--space-2);
+  }
+
+  @media (min-width: 480px) {
+    .grid {
+      grid-template-columns: repeat(2, 1fr);
+    }
+  }
+
+  @media (min-width: 768px) {
+    .grid {
+      grid-template-columns: repeat(3, 1fr);
+    }
+  }
+
+  @media (min-width: 1024px) {
+    .grid {
+      grid-template-columns: repeat(4, 1fr);
+    }
+  }
+
+  @media (min-width: 1280px) {
+    .grid {
+      grid-template-columns: repeat(5, 1fr);
+    }
+  }
+</style>

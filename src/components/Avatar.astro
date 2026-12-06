@@ -1,0 +1,55 @@
+---
+import { Image } from 'astro:assets';
+import Placeholder from './Placeholder.astro';
+import { findImage } from '../lib/images';
+
+interface Props {
+  slug: string;
+  name: string;
+  file?: string | null;
+  position?: string;
+}
+const { slug, name, file, position = '50% 30%' } = Astro.props;
+const photo = findImage('people', slug, file);
+---
+
+<a class="avatar" href={`/people/#${slug}`}>
+  <span class="pic">
+    {
+      photo ? (
+        <Image src={photo} alt="" width={96} height={96} class="img" style={`object-position: ${position}`} />
+      ) : (
+        <Placeholder kind="person" label={name} slot={`people/${slug}`} />
+      )
+    }
+  </span>
+  <span class="who">{name}</span>
+</a>
+
+<style>
+  .avatar {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--space-3);
+    color: var(--text-strong);
+    font-weight: var(--fw-semibold);
+  }
+
+  .avatar:hover {
+    color: var(--accent);
+    text-decoration: none;
+  }
+
+  .pic {
+    display: block;
+    width: calc(var(--space-1) * 12);
+    height: calc(var(--space-1) * 12);
+  }
+
+  .pic :global(.img) {
+    width: 100%;
+    height: 100%;
+    border-radius: var(--radius-photo);
+    object-fit: cover;
+  }
+</style>

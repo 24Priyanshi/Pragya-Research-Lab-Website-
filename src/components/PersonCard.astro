@@ -1,0 +1,222 @@
+---
+import { Image } from 'astro:assets';
+import IconLink from './IconLink.astro';
+import Placeholder from './Placeholder.astro';
+import Tag from './Tag.astro';
+import { findImage } from '../lib/images';
+import { linkLabel, personLinks } from '../lib/people';
+import type { Person } from '../lib/content';
+
+interface Props {
+  person: Person;
+  /** publications whose authors include this person ("Papers with the lab") */
+  papers: Array<{ anchor: string; title: string; year: number }>;
+}
+
+const { person, papers } = Astro.props;
+const photo = findImage('people', person.slug, person.photo);
+const links = personLinks(person.links);
+---
+
+<article class:list={['card', person.isPI && 'pi']} data-person-card={person.slug}>
+  <div class="photo" data-photo>
+    {
+      photo ? (
+        <Image
+          src={photo}
+          alt={`Photo of ${person.name}`}
+          widths={[160, 200, 320, 400, 800]}
+          sizes="(min-width: 768px) 200px, 160px"
+          loading="lazy"
+          decoding="async"
+          class="img"
+          style={`object-position: ${person.photoPosition}`}
+        />
+      ) : (
+        <Placeholder kind="person" label={person.name} slot={`people/${person.slug}`} />
+      )
+    }
+  </div>
+
+  <h3 id={person.slug} class="name">
+    <button type="button" class="open" data-open-person={person.slug}>{person.name}</button>
+  </h3>
+  <p class="role">{person.role}</p>
+  {person.affiliation && <p class="aff">{person.affiliation}</p>}
+  {person.coAdvisor && <p class="aff">(Co-advised with {person.coAdvisor})</p>}
+
+  {
+    links.length > 0 && (
+      <ul class="icons" aria-label={`Links for ${person.name}`}>
+        {links.map((item) => (
+          <li>
+            <IconLink href={item.href} icon={item.icon} label={linkLabel(person.name, item)} />
+          </li>
+        ))}
+      </ul>
+    )
+  }
+
+  {
+    person.tags.length > 0 && (
+      <ul class="tags" aria-label="Research interests">
+        {person.tags.slice(0, 3).map((t) => (
+          <li>
+            <Tag label={t} />
+          </li>
+        ))}
+      </ul>
+    )
+  }
+
+  <!-- Full details; the drawer shows a copy of this block. -->
+  <div class="detail" hidden data-detail>
+    <p class="d-aff" data-d-aff>{[person.affiliation, person.coAdvisor ? `Co-advised with ${person.coAdvisor}` : null].filter(Boolean).join(' · ')}</p>
+    {person.bio && <p class="d-bio">{person.bio}</p>}
+    {
+      person.tags.length > 0 && (
+        <ul class="d-tags" aria-label="Research interests">
+          {person.tags.map((t) => (
+            <li>
+              <span class="d-tag">{t}</span>
+            </li>
+          ))}
+        </ul>
+      )
+    }
+    {
+      links.length > 0 && (
+        <ul class="d-links">
+          {links.map((item) => (
+            <li>
+              <a href={item.href} rel="noopener">{item.site}</a>
+            </li>
+          ))}
+        </ul>
+      )
+    }
+    {
+      papers.length > 0 && (
+        <div class="d-papers">
+          <h4>Papers with the lab</h4>
+          <ul>
+            {papers.map((p) => (
+              <li>
+                <a href={`/publications/#${p.anchor}`}>{p.title}</a> <span>({p.year})</span>
+              </li>
+            ))}
+          </ul>
+        </div>
+      )
+    }
+  </div>
+</article>
+
+<style>
+  .card {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: var(--space-1);
+    padding: var(--space-4);
+    border-radius: var(--radius-card);
+    text-align: center;
+    transition:
+      transform var(--hover-transition) var(--ease-hover),
+      box-shadow var(--hover-transition) var(--ease-hover);
+  }
+
+  .card:hover {
+    transform: translateY(var(--lift));
+    box-shadow: var(--shadow-lift);
+  }
+
+  /* The PI card is always raised. */
+  .pi {
+    background-color: var(--surface);
+    box-shadow: var(--shadow-lift);
+  }
+
+  .photo {
+    width: var(--photo-card);
+    height: var(--photo-card);
+    margin-bottom: var(--space-3);
+  }
+
+  .photo :global(.img) {
+    width: 100%;
+    height: 100%;
+    border-radius: var(--radius-photo);
+    object-fit: cover;
+  }
+
+  .name {
+    max-width: 100%;
+    font-size: var(--fs-name);
+    font-weight: var(--fw-bold);
+    line-height: var(--lh-tight);
+    letter-spacing: 0;
+  }
+
+  .open {
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+    padding: 0;
+    border: 0;
+    background: transparent;
+    color: var(--text-strong);
+    font: inherit;
+    text-align: center;
+  }
+
+  /* Makes the whole card the click target; icon links sit above it. */
+  .open::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    border-radius: var(--radius-card);
+  }
+
+  .open:hover {
+    color: var(--accent);
+  }
+
+  .role {
+    color: var(--text-muted);
+  }
+
+  .aff {
+    color: var(--text-muted);
+    font-size: var(--fs-small);
+    line-height: var(--lh-tight);
+  }
+
+  .icons,
+  .tags {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    margin: var(--space-2) 0 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .icons {
+    position: relative;
+    z-index: 1;
+    gap: 0;
+  }
+
+  .tags {
+    gap: var(--space-2);
+    margin-top: var(--space-3);
+  }
+
+  .detail {
+    display: none;
+  }
+</style>
