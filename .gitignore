@@ -1,0 +1,26 @@
+# build output
+dist/
+.astro/
+
+# dependencies
+node_modules/
+
+# secrets: keys live only in a local .env created by the lab lead
+.env
+.env.*
+!.env.example
+
+# API response cache and generated reports (re-creatable)
+scripts/cache/
+scripts/out/
+
+# logs and tool output
+npm-debug.log*
+.lighthouse/
+audit-report/
+
+# OS / editor
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/

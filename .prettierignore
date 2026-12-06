@@ -1,0 +1,8 @@
+dist
+.astro
+node_modules
+src/data/publications.json
+scripts/cache
+scripts/out
+package-lock.json
+*.md
