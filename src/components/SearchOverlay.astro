@@ -1,0 +1,128 @@
+---
+import { Icon } from 'astro-icon/components';
+import SearchResultsStyles from './SearchResultsStyles.astro';
+---
+
+<SearchResultsStyles />
+
+<dialog class="search" id="search-dialog" aria-label="Search">
+  <div class="inner container-page">
+    <form class="head" role="search" action="/search" method="get">
+      <label for="search-input" class="visually-hidden">Search the site</label>
+      <input
+        id="search-input"
+        class="search-field"
+        type="search"
+        name="q"
+        placeholder="Search title, author, name or topic"
+        autocomplete="off"
+        spellcheck="false"
+      />
+      <button type="button" class="close" data-search-close aria-label="Close search">
+        <Icon name="lucide:x" class="glyph" />
+      </button>
+    </form>
+    <p class="eyebrow status" id="search-status" role="status" aria-live="polite">
+      Search papers, people, projects and news.
+    </p>
+    <div id="search-results"></div>
+  </div>
+</dialog>
+
+<style>
+  .search {
+    width: 100%;
+    max-width: none;
+    height: 100%;
+    max-height: none;
+    margin: 0;
+    padding: 0;
+    border: 0;
+    background-color: var(--bg);
+    z-index: var(--z-dialog);
+    overflow-y: auto;
+  }
+
+  .search:not([open]) {
+    display: none;
+  }
+
+  .inner {
+    padding-block: var(--space-8) var(--space-16);
+  }
+
+  .head {
+    display: flex;
+    align-items: center;
+    gap: var(--space-3);
+  }
+
+  .close {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: var(--hit-area);
+    height: var(--hit-area);
+    flex: none;
+    padding: 0;
+    border: 0;
+    border-radius: var(--radius-button);
+    background: transparent;
+    color: var(--text-strong);
+  }
+
+  .close:hover {
+    color: var(--accent);
+  }
+
+  .glyph {
+    width: var(--icon-size);
+    height: var(--icon-size);
+  }
+
+  .status {
+    margin-top: var(--space-4);
+  }
+</style>
+
+<script>
+  import { bindSearch } from '../lib/search';
+
+  const dialog = document.getElementById('search-dialog') as HTMLDialogElement;
+  const input = document.getElementById('search-input') as HTMLInputElement;
+  const results = document.getElementById('search-results') as HTMLElement;
+  const status = document.getElementById('search-status') as HTMLElement;
+  const search = bindSearch({ input, results, status });
+  let returnFocus: HTMLElement | null = null;
+
+  function open(trigger: HTMLElement | null) {
+    returnFocus = trigger;
+    if (!dialog.open) dialog.showModal();
+    document.documentElement.style.overflow = 'hidden';
+    input.focus();
+    input.select();
+  }
+
+  document.addEventListener('click', (event) => {
+    const target = (event.target as Element).closest<HTMLElement>('[data-search-open]');
+    if (target) open(target);
+  });
+
+  dialog.querySelector('[data-search-close]')?.addEventListener('click', () => dialog.close());
+
+  // A click on the dimmed area outside the content closes the overlay.
+  dialog.addEventListener('click', (event) => {
+    if (event.target === dialog) dialog.close();
+  });
+
+  dialog.addEventListener('close', () => {
+    document.documentElement.style.overflow = '';
+    returnFocus?.focus();
+  });
+
+  // Typing already searches live; Enter just runs it immediately. Without JS the form opens /search?q=.
+  dialog.querySelector('form')?.addEventListener('submit', (event) => {
+    event.preventDefault();
+    void search.run(input.value);
+  });
+</script>

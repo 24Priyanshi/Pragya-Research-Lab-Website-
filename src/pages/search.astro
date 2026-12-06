@@ -1,0 +1,62 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import SearchResultsStyles from '../components/SearchResultsStyles.astro';
+---
+
+<BaseLayout title="Search" description="Search Pragya Lab's papers, people, projects and news." noindex>
+  <SearchResultsStyles />
+  <div class="container-page page">
+    <h1 class="page-title">Search</h1>
+    <form class="head" role="search" action="/search" method="get">
+      <label class="visually-hidden" for="page-search">Search the site</label>
+      <input id="page-search" class="search-field" type="search" name="q" placeholder="Search title, author, name or topic" autocomplete="off" />
+    </form>
+    <p class="eyebrow status" id="page-status" role="status" aria-live="polite">Search papers, people, projects and news.</p>
+    <div id="page-results"></div>
+    <noscript>
+      <p class="nojs">
+        Search needs JavaScript. You can still browse the <a href="/publications">publications</a>,
+        <a href="/people">people</a>, <a href="/projects">projects</a> and <a href="/news">news</a> pages.
+      </p>
+    </noscript>
+  </div>
+</BaseLayout>
+
+<style>
+  .page {
+    padding-block: var(--space-12);
+    min-height: 50vh;
+  }
+
+  .head {
+    margin-top: var(--space-8);
+    display: flex;
+  }
+
+  .status {
+    margin-top: var(--space-4);
+  }
+
+  .nojs {
+    margin-top: var(--space-6);
+  }
+</style>
+
+<script>
+  import { bindSearch } from '../lib/search';
+
+  const input = document.getElementById('page-search') as HTMLInputElement;
+  const results = document.getElementById('page-results') as HTMLElement;
+  const status = document.getElementById('page-status') as HTMLElement;
+  const search = bindSearch({ input, results, status });
+  const q = new URLSearchParams(window.location.search).get('q') ?? '';
+  input.value = q;
+  if (q) void search.run(q);
+  input.form?.addEventListener('submit', (e) => {
+    e.preventDefault();
+    const next = new URL(window.location.href);
+    next.searchParams.set('q', input.value);
+    history.replaceState(null, '', next);
+    void search.run(input.value);
+  });
+</script>

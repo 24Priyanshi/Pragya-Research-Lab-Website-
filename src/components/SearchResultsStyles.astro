@@ -1,0 +1,63 @@
+<style is:global>
+  /* Shared by the search overlay and the /search page. */
+  .search-group {
+    margin-top: var(--space-8);
+  }
+
+  .search-group ul {
+    list-style: none;
+    margin: var(--space-3) 0 0;
+    padding: 0;
+    display: grid;
+    gap: var(--space-4);
+  }
+
+  .search-group li {
+    padding-bottom: var(--space-4);
+    border-bottom: var(--border-w) solid var(--border);
+  }
+
+  .search-group li a {
+    font-family: var(--font-display);
+    font-size: var(--fs-h3);
+    font-weight: var(--fw-semibold);
+    line-height: var(--lh-tight);
+    color: var(--text-strong);
+  }
+
+  .search-group li a:hover {
+    color: var(--accent);
+  }
+
+  .search-group li p {
+    margin-top: var(--space-2);
+    color: var(--text-muted);
+    font-size: var(--fs-small);
+  }
+
+  .search-group mark {
+    background-color: transparent;
+    color: var(--accent);
+    font-weight: var(--fw-semibold);
+  }
+
+  .search-field {
+    flex: 1;
+    min-width: 0;
+    padding: var(--space-3) var(--space-4);
+    border: var(--border-w) solid var(--border);
+    border-radius: var(--radius-button);
+    background-color: var(--surface);
+    color: var(--text-strong);
+    font-family: var(--font-body);
+    font-size: var(--fs-lede);
+  }
+
+  .search-field::placeholder {
+    color: var(--text-muted);
+  }
+
+  .search-field:focus-visible {
+    border-color: var(--accent);
+  }
+</style>
