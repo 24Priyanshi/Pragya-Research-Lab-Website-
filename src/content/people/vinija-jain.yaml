@@ -1,0 +1,21 @@
+name: Vinija Jain
+aliases: [V. Jain]
+group: mentor
+role: Mentor
+affiliation: AI at Meta · Stanford AI
+coAdvisor: null
+photo: null   # drop src/assets/people/vinija-jain.jpg to replace the initials placeholder
+photoPosition: 50% 30%
+isPI: false
+order: 3
+tags: [Generative AI, LLMs]   # inferred from bio, to confirm with the lab
+bio: >-
+  AI at Meta. Formerly at Amazon, Oracle and Palo Alto Networks. Stanford AI. EMNLP Outstanding Paper Award recipient.
+links:
+  scholar:
+  orcid:
+  website:
+  github:
+  linkedin:
+  x:
+  email:

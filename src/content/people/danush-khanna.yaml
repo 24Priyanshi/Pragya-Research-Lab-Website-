@@ -1,0 +1,21 @@
+name: Danush Khanna
+aliases: [D. Khanna]
+group: student
+role: Student
+affiliation: Research Intern, Adobe
+coAdvisor: null
+photo: null   # drop src/assets/people/danush-khanna.jpg to replace the initials placeholder
+photoPosition: 50% 30%
+isPI: false
+order: 3
+tags: []   # to confirm with the lab
+bio: >-
+  Research Intern at Adobe. SIH 2024 winner. Publications at EMNLP 2025, ACL 2025, NAACL SRW 2025 and ACL 2024. Reviewer at EMNLP 2025, ACL 2025 and NAACL SRW 2025. B.Tech. in CSE, Manipal University Jaipur.
+links:
+  scholar:
+  orcid:
+  website:
+  github:
+  linkedin:
+  x:
+  email:

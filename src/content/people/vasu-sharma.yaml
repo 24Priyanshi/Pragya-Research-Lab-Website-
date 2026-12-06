@@ -1,0 +1,21 @@
+name: Vasu Sharma
+aliases: [V. Sharma]
+group: mentor
+role: Mentor
+affiliation: FAIR (Meta)
+coAdvisor: null
+photo: null   # drop src/assets/people/vasu-sharma.jpg to replace the initials placeholder
+photoPosition: 50% 30%
+isPI: false
+order: 2
+tags: [Multimodality, Applied research]   # inferred from bio, to confirm with the lab
+bio: >-
+  Applied Research Scientist Lead at Facebook AI Research (FAIR, Meta). Formerly at Citadel; CMU; IIT Kanpur. Startup advisor and mentor, angel investor, EB-1A green card recipient.
+links:
+  scholar:
+  orcid:
+  website:
+  github:
+  linkedin:
+  x:
+  email:

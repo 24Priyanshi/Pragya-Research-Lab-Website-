@@ -1,0 +1,21 @@
+name: Chhavi Sharma
+aliases: [C. Sharma]
+group: collaborator
+role: Collaborator
+affiliation: Generative AI, LinkedIn
+coAdvisor: null
+photo: null   # drop src/assets/people/chhavi-sharma.jpg to replace the initials placeholder
+photoPosition: 50% 30%
+isPI: false
+order: 3
+tags: [Generative AI, Data science]   # inferred from bio, to confirm with the lab
+bio: >-
+  Generative AI at LinkedIn. Data scientist. Formerly at American Express, Accenture and Mercedes-Benz.
+links:
+  scholar:
+  orcid:
+  website:
+  github:
+  linkedin:
+  x:
+  email:

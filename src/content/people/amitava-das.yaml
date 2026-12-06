@@ -1,0 +1,21 @@
+name: Amitava Das
+aliases: [A. Das]
+group: faculty
+role: Professor
+affiliation: BITS Pilani, Goa
+coAdvisor: null
+photo: null   # drop src/assets/people/amitava-das.jpg to replace the initials placeholder
+photoPosition: 50% 30%
+isPI: true
+order: 1
+tags: [Civilizing AI, Neural DNA, Hallucination]
+bio: >-
+  Professor at BITS Goa. Former Research Associate Professor, AIISC, USA.
+links:
+  scholar: https://scholar.google.com/citations?user=HYpfhaEAAAAJ
+  orcid:
+  website:
+  github:
+  linkedin:
+  x:
+  email:

@@ -1,0 +1,21 @@
+name: Jyoti Patel
+aliases: [J. Patel]
+group: collaborator
+role: Collaborator
+affiliation: Financial and risk modelling
+coAdvisor: null
+photo: null   # drop src/assets/people/jyoti-patel.jpg to replace the initials placeholder
+photoPosition: 50% 30%
+isPI: false
+order: 1
+tags: [GenAI, Statistics, Optimization]   # inferred from bio, to confirm with the lab
+bio: >-
+  Financial and risk modelling. GenAI, LLMs, statistics and optimization.
+links:
+  scholar:
+  orcid:
+  website:
+  github:
+  linkedin:
+  x:
+  email:

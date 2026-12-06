@@ -1,0 +1,21 @@
+name: Hasnat Md. Abdullah
+aliases: [Hasnat Md Abdullah, H. M. Abdullah]
+group: student
+role: Student
+affiliation: Graduate researcher, TAMU NLP
+coAdvisor: null
+photo: null   # drop src/assets/people/hasnat-abdullah.jpg to replace the initials placeholder
+photoPosition: 50% 30%
+isPI: false
+order: 2
+tags: [Computer vision, NLP]
+bio: >-
+  Summer 2025 research intern at AIISC, University of South Carolina. Graduate researcher at TAMU NLP. Collaborator at HRAIL. Computer vision and NLP. Published at WACV 2025 and ACL 2025 (NLP4PosImpact).
+links:
+  scholar:
+  orcid:
+  website:
+  github:
+  linkedin:
+  x:
+  email:
