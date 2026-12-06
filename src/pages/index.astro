@@ -1,0 +1,409 @@
+---
+import { Image } from 'astro:assets';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Button from '../components/Button.astro';
+import AudioButton from '../components/AudioButton.astro';
+import Stat from '../components/Stat.astro';
+import NewsItem from '../components/NewsItem.astro';
+import SiteImage from '../components/SiteImage.astro';
+import Placeholder from '../components/Placeholder.astro';
+import PublicationCard from '../components/PublicationCard.astro';
+import CiteDialog from '../components/CiteDialog.astro';
+import { findImage } from '../lib/images';
+import { getFocusAreas, getMedia, getNews, getPeople, getPublications, getSite } from '../lib/content';
+import { selectedPublications } from '../lib/publications';
+import { homeStats } from '../lib/stats';
+
+const site = await getSite();
+const pubs = await getPublications();
+const news = await getNews();
+const focus = await getFocusAreas();
+const media = await getMedia();
+const people = (await getPeople()).map(({ slug, name, aliases }) => ({ slug, name, aliases }));
+
+const stats = homeStats(pubs);
+const latest = news.slice(0, 3);
+const spotlight = news.find((n) => findImage('news', n.slug, n.image));
+const selected = selectedPublications(pubs, 6);
+const artwork = findImage('brand', 'lab-artwork');
+
+const jsonLd = [
+  {
+    '@context': 'https://schema.org',
+    '@type': 'ResearchOrganization',
+    name: site.name,
+    alternateName: site.devanagari,
+    url: site.url,
+    description: site.description,
+    parentOrganization: { '@type': 'CollegeOrUniversity', name: site.institution },
+  },
+];
+---
+
+<BaseLayout title={site.name} description={site.description} jsonLd={jsonLd}>
+  <!-- 1. Intro (Precog layout) -->
+  <section class="intro container-page">
+    <div class="art">
+      {
+        artwork ? (
+          <Image src={artwork} alt="Pragya Lab artwork" width={480} loading="eager" class="art-img" />
+        ) : (
+          <Placeholder kind="image" label={site.intro.imageLabel} slot="brand/lab-artwork" portrait />
+        )
+      }
+    </div>
+    <div class="copy">
+      <h1>{site.name}</h1>
+      <div class="say">
+        <AudioButton src={site.audio} label="Hear how Pragya is pronounced" />
+        <span class="deva" lang="hi">{site.devanagari}</span>
+        <span class="ipa">{site.ipa}</span>
+      </div>
+      <p class="where">{site.institution}</p>
+      <p class="lede about">{site.about}</p>
+      <div class="buttons">
+        <Button href="/publications">{site.intro.buttons.primary}</Button>
+        <Button href="/contact" variant="secondary">{site.intro.buttons.secondary}</Button>
+      </div>
+    </div>
+  </section>
+
+  <!-- 2. Stat strip -->
+  <section class="stats container-page" aria-label="Lab in numbers">
+    <Stat value={stats.publications} label="Publications" />
+    <Stat value={stats.conferencePapers} label="Conference papers" />
+    <Stat value={stats.journalArticles} label="Journal articles" />
+    <Stat value={stats.yearsOfResearch} label="Years of research" />
+  </section>
+
+  <!-- 3. Latest News (Precog layout) -->
+  <section class="section news">
+    <div class="container-page grid">
+      <div class="list">
+        <h2>Latest News</h2>
+        <ul class="news-list">
+          {latest.map((item) => <NewsItem item={item} />)}
+        </ul>
+        <p class="more"><a href="/news">See more →</a></p>
+      </div>
+      <figure class="spot">
+        <div class="frame">
+          {
+            spotlight ? (
+              <SiteImage
+                kind="news"
+                slug={spotlight.slug}
+                file={spotlight.image}
+                alt={spotlight.imageAlt ?? ''}
+                label=""
+                portrait
+                sizes="(min-width: 1024px) 480px, 100vw"
+              />
+            ) : (
+              <Placeholder kind="image" label="Image: latest news" slot="news/latest" portrait />
+            )
+          }
+        </div>
+        {spotlight && <figcaption>{spotlight.title}</figcaption>}
+      </figure>
+    </div>
+  </section>
+
+  <!-- 4. Civilizing AI band (EleutherAI "Focus Areas") -->
+  <section class="band">
+    <div class="container-page">
+      <h2>Civilizing AI</h2>
+      <p class="lede">
+        Four indices that turn responsible-AI principles into measurable standards for how
+        detectable, truthful, robust and energy-efficient AI systems are.
+      </p>
+      <ul class="areas">
+        {
+          focus.map((area) => (
+            <li class="area">
+              <p class="code">{area.code}</p>
+              <h3>{area.name}</h3>
+              <p class="measures">{area.measures}</p>
+            </li>
+          ))
+        }
+      </ul>
+      <p class="more"><a href="/projects">Explore projects →</a></p>
+    </div>
+  </section>
+
+  <!-- 5. Selected Publications (Precog) -->
+  {
+    selected.length > 0 && (
+      <section class="section selected">
+        <div class="container-page">
+          <h2>Selected Publications</h2>
+          <div class="pub-list">
+            {selected.map((pub) => {
+              const view = pubs.find((p) => p.id === pub.id)!;
+              return <PublicationCard pub={view} people={people} compact />;
+            })}
+          </div>
+          <p class="more"><a href="/publications">All publications →</a></p>
+        </div>
+      </section>
+    )
+  }
+
+  <!-- 6. In the press -->
+  <section class="section press">
+    <div class="container-page">
+      <h2 class="press-title">In the press</h2>
+      <ul class="logos">
+        {
+          media.map((m) => {
+            const logo = findImage('media', m.slug, m.logo);
+            return (
+              <li>
+                <a class="outlet" href={m.url} rel="noopener" aria-label={`${m.outlet}: ${m.title}`} title={m.title}>
+                  {
+                    logo ? (
+                      <Image src={logo} alt="" height={32} class="logo-img" />
+                    ) : (
+                      <Placeholder kind="media" label={m.outlet} slot={`media/${m.slug}`} />
+                    )
+                  }
+                </a>
+              </li>
+            );
+          })
+        }
+      </ul>
+    </div>
+  </section>
+  <CiteDialog />
+</BaseLayout>
+
+<style>
+  .intro {
+    display: grid;
+    gap: var(--space-8);
+    padding-block: var(--space-12);
+    align-items: center;
+  }
+
+  .art {
+    max-width: calc(var(--space-1) * 60);
+  }
+
+  :global(.art-img) {
+    width: 100%;
+    height: auto;
+  }
+
+  .copy h1 {
+    margin-bottom: var(--space-4);
+  }
+
+  .say {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--space-3);
+  }
+
+  .deva {
+    font-family: var(--font-devanagari);
+    font-size: var(--fs-lede);
+    font-weight: var(--fw-semibold);
+    color: var(--text-strong);
+  }
+
+  .ipa {
+    color: var(--text-muted);
+  }
+
+  .where {
+    margin-top: var(--space-3);
+    color: var(--text-muted);
+  }
+
+  .about {
+    margin-top: var(--space-6);
+  }
+
+  .buttons {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-3);
+    margin-top: var(--space-8);
+  }
+
+  .stats {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: var(--space-8) var(--space-6);
+    padding-bottom: var(--section-y);
+  }
+
+  .grid {
+    display: grid;
+    gap: var(--space-10);
+  }
+
+  .news-list {
+    margin: var(--space-6) 0 0;
+    padding: 0;
+    list-style: none;
+    border-top: var(--border-w) solid var(--border);
+  }
+
+  .more {
+    margin-top: var(--space-4);
+    font-weight: var(--fw-semibold);
+  }
+
+  .frame {
+    padding: var(--space-3);
+    border: var(--border-w) solid var(--border);
+    border-radius: var(--radius-card);
+    background-color: var(--surface);
+  }
+
+  figcaption {
+    margin-top: var(--space-3);
+    color: var(--text-muted);
+    font-size: var(--fs-small);
+  }
+
+  .band {
+    padding-block: var(--section-y);
+    background-color: var(--surface-2);
+    border-top: var(--border-w) solid var(--border);
+  }
+
+  .band .lede {
+    margin-top: var(--space-4);
+  }
+
+  .areas {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: var(--space-4);
+    margin: var(--space-10) 0 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .area {
+    padding: var(--space-6);
+    border: var(--border-w) solid var(--border);
+    border-radius: var(--radius-card);
+    background-color: var(--surface);
+  }
+
+  .code {
+    font-family: var(--font-display);
+    font-size: var(--fs-h3);
+    font-weight: var(--fw-bold);
+    color: var(--accent);
+  }
+
+  .area h3 {
+    margin-top: var(--space-2);
+    font-size: var(--fs-body);
+  }
+
+  .measures {
+    margin-top: var(--space-3);
+    color: var(--text-muted);
+    font-size: var(--fs-small);
+  }
+
+  .pub-list {
+    display: grid;
+    gap: var(--space-4);
+    margin-top: var(--space-8);
+  }
+
+  .press-title {
+    font-size: var(--fs-h3);
+  }
+
+  .logos {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--space-6) var(--space-10);
+    margin: var(--space-6) 0 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .outlet {
+    display: inline-flex;
+    align-items: center;
+    min-height: var(--hit-area);
+    color: var(--text-muted);
+    filter: var(--logo-filter-rest);
+    transition:
+      filter var(--hover-transition) var(--ease-hover),
+      color var(--hover-transition) var(--ease-hover);
+  }
+
+  .outlet:hover {
+    color: var(--text-strong);
+    filter: var(--logo-filter-hover);
+    text-decoration: none;
+  }
+
+  :global(.logo-img) {
+    height: var(--space-8);
+    width: auto;
+  }
+
+  @media (min-width: 640px) {
+    .areas {
+      grid-template-columns: repeat(2, 1fr);
+    }
+  }
+
+  @media (min-width: 768px) {
+    .intro {
+      grid-template-columns: repeat(12, 1fr);
+      gap: var(--space-10);
+    }
+
+    .art {
+      grid-column: span 5;
+      max-width: none;
+    }
+
+    .copy {
+      grid-column: span 7;
+    }
+
+    .stats {
+      grid-template-columns: repeat(4, 1fr);
+    }
+  }
+
+  @media (min-width: 1024px) {
+    .grid {
+      grid-template-columns: repeat(12, 1fr);
+    }
+
+    .list {
+      grid-column: span 7;
+    }
+
+    .spot {
+      grid-column: span 5;
+    }
+
+    .areas {
+      grid-template-columns: repeat(4, 1fr);
+    }
+  }
+
+  @media (max-width: 767px) {
+    .art {
+      max-width: calc(var(--space-1) * 60);
+    }
+  }
+</style>

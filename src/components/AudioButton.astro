@@ -1,0 +1,59 @@
+---
+import { Icon } from 'astro-icon/components';
+
+interface Props {
+  src: string;
+  label: string;
+}
+const { src, label } = Astro.props;
+---
+
+<button type="button" class="audio" data-audio={src} aria-label={label} title={label}>
+  <Icon name="lucide:volume-2" class="glyph" />
+</button>
+
+<style>
+  .audio {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: var(--hit-area);
+    height: var(--hit-area);
+    padding: 0;
+    border: var(--border-w) solid var(--border);
+    border-radius: var(--radius-photo);
+    background-color: var(--surface);
+    color: var(--accent);
+    transition:
+      border-color var(--hover-transition) var(--ease-hover),
+      color var(--hover-transition) var(--ease-hover);
+  }
+
+  .audio:hover {
+    border-color: var(--accent);
+  }
+
+  .audio[aria-pressed='true'] {
+    background-color: var(--accent-fill);
+    color: var(--on-accent);
+  }
+
+  .glyph {
+    width: var(--icon-size);
+    height: var(--icon-size);
+  }
+</style>
+
+<script>
+  // Plays only on click; the file is not fetched until then.
+  let audio: HTMLAudioElement | null = null;
+  document.querySelectorAll<HTMLButtonElement>('[data-audio]').forEach((button) => {
+    button.addEventListener('click', () => {
+      audio ??= new Audio(button.dataset.audio);
+      button.setAttribute('aria-pressed', 'true');
+      audio.currentTime = 0;
+      void audio.play();
+      audio.onended = () => button.removeAttribute('aria-pressed');
+    });
+  });
+</script>
