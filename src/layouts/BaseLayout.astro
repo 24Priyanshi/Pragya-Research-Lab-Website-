@@ -1,0 +1,85 @@
+---
+import '../styles/fonts.css';
+import '../styles/tokens.css';
+import '../styles/global.css';
+import interFont from '../../node_modules/@fontsource-variable/inter/files/inter-latin-wght-normal.woff2?url';
+import interTightFont from '../../node_modules/@fontsource-variable/inter-tight/files/inter-tight-latin-wght-normal.woff2?url';
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+import SearchOverlay from '../components/SearchOverlay.astro';
+import { getSite } from '../lib/content';
+
+interface Props {
+  title: string;
+  description?: string;
+  /** Path of a 1200x630 image under /public; defaults to /og-default.png */
+  ogImage?: string;
+  /** Structured data objects, rendered as JSON-LD */
+  jsonLd?: Array<Record<string, unknown>>;
+  /** true: Pagefind indexes this page's <main> */
+  indexed?: boolean;
+  /** keep the page out of search engines (e.g. /search) */
+  noindex?: boolean;
+}
+
+const site = await getSite();
+const { title, description = site.description, ogImage = '/og-default.png', jsonLd = [], indexed = false, noindex = false } = Astro.props;
+
+const fullTitle = title === site.name ? `${site.name} | ${site.institution}` : `${title} | ${site.name}`;
+const canonical = new URL(Astro.url.pathname, Astro.site ?? site.url).href;
+const imageUrl = new URL(ogImage, Astro.site ?? site.url).href;
+---
+
+<!doctype html>
+<html lang="en" data-theme="dark">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{fullTitle}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={canonical} />
+    {noindex && <meta name="robots" content="noindex" />}
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="sitemap" href="/sitemap-index.xml" />
+
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content={site.name} />
+    <meta property="og:title" content={fullTitle} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:image" content={imageUrl} />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={fullTitle} />
+    <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content={imageUrl} />
+
+    <link rel="preload" href={interFont} as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href={interTightFont} as="font" type="font/woff2" crossorigin />
+
+    <!-- Sets the theme before first paint so a reload never flashes the other theme. -->
+    <script is:inline>
+      (function () {
+        var root = document.documentElement;
+        var theme = 'dark';
+        try {
+          var stored = localStorage.getItem('pragya-theme');
+          if (stored === 'light' || stored === 'dark') theme = stored;
+          else if (stored === 'system') theme = matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+        } catch (e) {}
+        root.setAttribute('data-theme', theme);
+        root.classList.add('js');
+      })();
+    </script>
+
+    {jsonLd.map((data) => <script type="application/ld+json" set:html={JSON.stringify(data)} />)}
+  </head>
+  <body>
+    <a class="skip-link" href="#main">Skip to content</a>
+    <Header name={site.name} nav={site.nav} />
+    <main id="main" data-pagefind-body={indexed ? '' : undefined}>
+      <slot />
+    </main>
+    <Footer />
+    <SearchOverlay />
+  </body>
+</html>
