@@ -1,0 +1,50 @@
+---
+import type { GetStaticPaths } from 'astro';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import NewsItem from '../../components/NewsItem.astro';
+import { getNews } from '../../lib/content';
+
+export const getStaticPaths = (async ({ paginate }) => {
+  const news = await getNews();
+  return paginate(news, { pageSize: 20 });
+}) satisfies GetStaticPaths;
+
+const { page } = Astro.props;
+---
+
+<BaseLayout title="News" description="News, awards, talks and press coverage from Pragya Lab." indexed>
+  <div class="container-page wrap">
+    <h1 class="page-title">News</h1>
+    <ul class="list">
+      {page.data.map((item) => <NewsItem item={item} withImage />)}
+    </ul>
+    {
+      (page.url.prev || page.url.next) && (
+        <nav class="pager" aria-label="News pages">
+          {page.url.prev ? <a href={page.url.prev}>← Newer</a> : <span />}
+          {page.url.next ? <a href={page.url.next}>Older →</a> : <span />}
+        </nav>
+      )
+    }
+  </div>
+</BaseLayout>
+
+<style>
+  .wrap {
+    padding-block: var(--space-12);
+  }
+
+  .list {
+    margin: var(--space-8) 0 0;
+    padding: 0;
+    list-style: none;
+    border-top: var(--border-w) solid var(--border);
+  }
+
+  .pager {
+    display: flex;
+    justify-content: space-between;
+    margin-top: var(--space-8);
+    font-weight: var(--fw-semibold);
+  }
+</style>

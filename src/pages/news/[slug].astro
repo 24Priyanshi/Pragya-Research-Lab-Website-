@@ -1,0 +1,65 @@
+---
+import { render } from 'astro:content';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import KindLabel from '../../components/KindLabel.astro';
+import SiteImage from '../../components/SiteImage.astro';
+import { findImage } from '../../lib/images';
+import { getNews, monthYear } from '../../lib/content';
+
+export async function getStaticPaths() {
+  const news = await getNews();
+  return news.filter((n) => n.hasBody).map((item) => ({ params: { slug: item.slug }, props: { item } }));
+}
+
+const { item } = Astro.props;
+const { Content } = await render(item.entry);
+const hasImage = findImage('news', item.slug, item.image) !== null;
+---
+
+<BaseLayout title={item.title} description={item.title} indexed>
+  <article class="container-page page">
+    <p class="crumb"><a href="/news">← All news</a></p>
+    <p class="meta"><KindLabel kind={item.kind} /> <time datetime={item.date.toISOString().slice(0, 10)}>{monthYear(item.date)}</time></p>
+    <h1 class="page-title">{item.title}</h1>
+    {hasImage && <SiteImage kind="news" slug={item.slug} file={item.image} alt={item.imageAlt ?? ''} label="" eager class="img" />}
+    <div class="prose body">
+      <Content />
+    </div>
+    {item.link && <p class="ext"><a href={item.link} rel="noopener">Read more →</a></p>}
+  </article>
+</BaseLayout>
+
+<style>
+  .page {
+    padding-block: var(--space-8) var(--space-12);
+  }
+
+  .crumb {
+    margin-bottom: var(--space-6);
+    font-size: var(--fs-small);
+  }
+
+  .meta {
+    display: flex;
+    gap: var(--space-3);
+    align-items: center;
+    margin-bottom: var(--space-3);
+    color: var(--text-muted);
+  }
+
+  .page-title {
+    margin-bottom: var(--space-8);
+  }
+
+  .body :global(video) {
+    width: 100%;
+    max-width: 100%;
+    border-radius: var(--radius-card);
+    background-color: var(--surface);
+  }
+
+  .ext {
+    margin-top: var(--space-6);
+    font-weight: var(--fw-semibold);
+  }
+</style>
