@@ -1,0 +1,133 @@
+---
+import IconLink from './IconLink.astro';
+import { formatDate, getContact, getSite, getSyncMeta } from '../lib/content';
+
+const site = await getSite();
+const contact = await getContact();
+const meta = getSyncMeta();
+const year = new Date().getFullYear();
+const links = site.nav.filter((item) => item.label !== 'Search');
+---
+
+<footer class="site-footer">
+  <div class="container-page grid">
+    <div class="col about">
+      <p class="brand">{site.name}</p>
+      <address>
+        {contact.address.map((line) => <span>{line}</span>)}
+      </address>
+      <p class="mission">{site.mission}</p>
+    </div>
+
+    <nav class="col" aria-label="Footer">
+      <p class="heading">Pages</p>
+      <ul>
+        {
+          links.map((item) => (
+            <li>
+              <a href={item.href}>{item.label}</a>
+            </li>
+          ))
+        }
+      </ul>
+    </nav>
+
+    <div class="col">
+      <p class="heading">Find us</p>
+      <div class="icons">
+        <IconLink href={`mailto:${contact.email}`} icon="lucide:mail" label={`Email ${contact.contactName}`} />
+        <IconLink href={contact.socials.linkedin} icon="simple-icons:linkedin" label="Pragya Lab on LinkedIn" />
+        <IconLink href={contact.socials.scholar} icon="simple-icons:googlescholar" label="Pragya Lab on Google Scholar" />
+        <IconLink href={contact.socials.x} icon="simple-icons:x" label={`Pragya Lab on X (${contact.handles.x})`} />
+        <IconLink href={contact.socials.youtube} icon="simple-icons:youtube" label={`Pragya Lab on YouTube (${contact.handles.youtube})`} />
+      </div>
+    </div>
+  </div>
+
+  <div class="container-page legal">
+    <p>© {year} {site.name}, BITS Pilani Goa</p>
+    <p>Publications last synced {formatDate(meta.syncedAt)}</p>
+  </div>
+</footer>
+
+<style>
+  .site-footer {
+    margin-top: var(--section-y);
+    border-top: var(--border-w) solid var(--border);
+    padding-top: var(--space-12);
+    color: var(--text-muted);
+    font-size: var(--fs-small);
+  }
+
+  .grid {
+    display: grid;
+    gap: var(--space-10);
+    grid-template-columns: 1fr;
+  }
+
+  .brand {
+    font-family: var(--font-display);
+    font-size: var(--fs-h3);
+    font-weight: var(--fw-bold);
+    color: var(--text-strong);
+  }
+
+  address {
+    display: grid;
+    margin-top: var(--space-2);
+    font-style: normal;
+  }
+
+  .mission {
+    margin-top: var(--space-3);
+    max-width: 36ch;
+  }
+
+  .heading {
+    margin-bottom: var(--space-3);
+    font-size: var(--fs-kind);
+    font-weight: var(--fw-bold);
+    letter-spacing: var(--ls-kind);
+    text-transform: uppercase;
+    color: var(--text-strong);
+  }
+
+  ul {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    gap: var(--space-2);
+  }
+
+  li a {
+    color: var(--text);
+  }
+
+  li a:hover {
+    color: var(--accent);
+  }
+
+  .icons {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-1);
+    margin-left: calc(var(--space-2) * -1);
+  }
+
+  .legal {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: var(--space-2) var(--space-6);
+    margin-top: var(--space-10);
+    padding-block: var(--space-6);
+    border-top: var(--border-w) solid var(--border);
+  }
+
+  @media (min-width: 768px) {
+    .grid {
+      grid-template-columns: 1.4fr 1fr 1fr;
+    }
+  }
+</style>

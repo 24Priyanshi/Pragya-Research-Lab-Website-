@@ -1,0 +1,330 @@
+---
+import { Icon } from 'astro-icon/components';
+import Logo from './Logo.astro';
+import ThemeToggle from './ThemeToggle.astro';
+import Button from './Button.astro';
+
+interface Props {
+  name: string;
+  nav: Array<{ label: string; href: string }>;
+}
+
+const { name, nav } = Astro.props;
+const path = Astro.url.pathname.replace(/\/+$/, '') || '/';
+
+function isCurrent(href: string): boolean {
+  if (href === '/') return path === '/';
+  return path === href || path.startsWith(`${href}/`);
+}
+
+const search = nav.find((item) => item.label === 'Search');
+const contact = nav.find((item) => item.label === 'Contact');
+const sheetLinks = nav.filter((item) => item.label !== 'Search' && item.label !== 'Contact');
+const barLinks = nav.filter((item) => item.label !== 'Search' && item.label !== 'Contact');
+---
+
+<header class="site-header">
+  <div class="container-page bar">
+    <Logo name={name} />
+
+    <nav class="desktop-nav" aria-label="Primary">
+      <ul>
+        {
+          barLinks.map((item) => (
+            <li>
+              <a
+                href={item.href}
+                class:list={['nav-link', isCurrent(item.href) && 'current']}
+                aria-current={isCurrent(item.href) ? 'page' : undefined}
+              >
+                {item.label}
+              </a>
+            </li>
+          ))
+        }
+        {
+          search && (
+            <li>
+              <button type="button" class="nav-link search-trigger" data-search-open>
+                <Icon name="lucide:search" class="glyph" />
+                <span>Search</span>
+              </button>
+            </li>
+          )
+        }
+        {
+          contact && (
+            <li>
+              <Button
+                href={contact.href}
+                aria-current={isCurrent(contact.href) ? 'page' : undefined}
+                class="contact-btn"
+              >
+                {contact.label}
+              </Button>
+            </li>
+          )
+        }
+      </ul>
+    </nav>
+
+    <div class="actions">
+      <button type="button" class="icon-btn mobile-only" data-search-open aria-label="Search">
+        <Icon name="lucide:search" class="glyph" />
+      </button>
+      <ThemeToggle />
+      <button
+        type="button"
+        class="icon-btn mobile-only"
+        data-menu-open
+        aria-label="Open menu"
+        aria-haspopup="dialog"
+      >
+        <Icon name="lucide:menu" class="glyph" />
+      </button>
+    </div>
+  </div>
+
+  <dialog class="sheet" id="mobile-menu" aria-label="Menu">
+    <div class="sheet-bar container-page">
+      <Logo name={name} />
+      <button type="button" class="icon-btn" data-menu-close aria-label="Close menu">
+        <Icon name="lucide:x" class="glyph" />
+      </button>
+    </div>
+    <nav class="sheet-nav container-page" aria-label="Mobile">
+      <ul>
+        {
+          sheetLinks.map((item) => (
+            <li>
+              <a
+                href={item.href}
+                class:list={['sheet-link', isCurrent(item.href) && 'current']}
+                aria-current={isCurrent(item.href) ? 'page' : undefined}
+              >
+                {item.label}
+              </a>
+            </li>
+          ))
+        }
+      </ul>
+      {
+        contact && (
+          <Button href={contact.href} class="sheet-contact">
+            {contact.label}
+          </Button>
+        )
+      }
+    </nav>
+  </dialog>
+</header>
+
+<style>
+  .site-header {
+    position: sticky;
+    top: 0;
+    z-index: var(--z-header);
+    height: var(--header-h);
+    background-color: var(--header-bg);
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+    border-bottom: var(--border-w) solid var(--border);
+  }
+
+  .bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space-4);
+    height: 100%;
+  }
+
+  .desktop-nav {
+    display: none;
+    margin-left: auto;
+  }
+
+  .desktop-nav ul {
+    display: flex;
+    align-items: center;
+    gap: var(--space-6);
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+
+  .nav-link {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    gap: var(--space-2);
+    padding: var(--space-2) 0;
+    border: 0;
+    background: transparent;
+    color: var(--text-strong);
+    font-size: var(--fs-btn);
+    font-weight: var(--fw-medium);
+    text-decoration: none;
+    transition: color var(--hover-transition) var(--ease-hover);
+  }
+
+  .nav-link:hover {
+    color: var(--accent);
+    text-decoration: none;
+  }
+
+  .nav-link.current {
+    color: var(--accent);
+  }
+
+  .nav-link.current::after {
+    content: '';
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: calc(var(--space-1) * -1);
+    height: var(--rule-w);
+    background-color: var(--accent);
+  }
+
+  .glyph {
+    width: var(--icon-size);
+    height: var(--icon-size);
+  }
+
+  .actions {
+    display: flex;
+    align-items: center;
+    gap: var(--space-1);
+  }
+
+  .icon-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: var(--hit-area);
+    height: var(--hit-area);
+    padding: 0;
+    border: 0;
+    border-radius: var(--radius-button);
+    background: transparent;
+    color: var(--text-strong);
+    transition: color var(--hover-transition) var(--ease-hover);
+  }
+
+  .icon-btn:hover {
+    color: var(--accent);
+  }
+
+  .contact-btn {
+    padding: var(--space-2) var(--space-5);
+  }
+
+  /* Mobile sheet */
+  .sheet {
+    width: 100%;
+    max-width: none;
+    height: 100%;
+    max-height: none;
+    margin: 0;
+    padding: 0;
+    border: 0;
+    background-color: var(--bg);
+    z-index: var(--z-sheet);
+  }
+
+  .sheet:not([open]) {
+    display: none;
+  }
+
+  .sheet[open] {
+    display: flex;
+    flex-direction: column;
+  }
+
+  .sheet-bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    height: var(--header-h);
+    flex: none;
+    border-bottom: var(--border-w) solid var(--border);
+  }
+
+  .sheet-nav {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    padding-block: var(--space-6);
+    overflow-y: auto;
+  }
+
+  .sheet-nav ul {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+
+  .sheet-link {
+    display: block;
+    padding: var(--space-4) 0;
+    border-bottom: var(--border-w) solid var(--border);
+    color: var(--text-strong);
+    font-family: var(--font-display);
+    font-size: var(--fs-h3);
+    font-weight: var(--fw-semibold);
+    text-decoration: none;
+  }
+
+  .sheet-link.current {
+    color: var(--accent);
+  }
+
+  .sheet-nav :global(.sheet-contact) {
+    width: 100%;
+    margin-top: var(--space-6);
+  }
+
+  @media (min-width: 1024px) {
+    .desktop-nav {
+      display: block;
+    }
+
+    .mobile-only {
+      display: none;
+    }
+
+    .sheet {
+      display: none !important;
+    }
+  }
+</style>
+
+<script>
+  const dialog = document.getElementById('mobile-menu') as HTMLDialogElement | null;
+  const opener = document.querySelector<HTMLButtonElement>('[data-menu-open]');
+
+  function open() {
+    if (dialog && !dialog.open) dialog.showModal();
+    document.documentElement.style.overflow = 'hidden';
+  }
+
+  function close() {
+    if (dialog?.open) dialog.close();
+  }
+
+  dialog?.addEventListener('close', () => {
+    document.documentElement.style.overflow = '';
+    opener?.focus();
+  });
+
+  opener?.addEventListener('click', open);
+  dialog?.querySelector('[data-menu-close]')?.addEventListener('click', close);
+  dialog?.querySelectorAll('a').forEach((a) => a.addEventListener('click', close));
+
+  // Leaving the mobile layout while the sheet is open closes it.
+  window.matchMedia('(min-width: 1024px)').addEventListener('change', (e) => {
+    if (e.matches) close();
+  });
+</script>

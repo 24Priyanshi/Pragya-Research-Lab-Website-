@@ -1,0 +1,60 @@
+---
+import { Icon } from 'astro-icon/components';
+---
+
+<button
+  type="button"
+  class="theme-toggle"
+  data-theme-toggle
+  aria-label="Dark theme"
+  aria-pressed="true"
+  title="Toggle light and dark theme"
+>
+  <Icon name="lucide:sun" class="glyph glyph-sun" />
+  <Icon name="lucide:moon" class="glyph glyph-moon" />
+</button>
+
+<style>
+  .theme-toggle {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: var(--hit-area);
+    height: var(--hit-area);
+    padding: 0;
+    border: 0;
+    border-radius: var(--radius-button);
+    background-color: transparent;
+    color: var(--text-strong);
+    transition: color var(--hover-transition) var(--ease-hover);
+  }
+
+  .theme-toggle:hover {
+    color: var(--accent);
+  }
+
+  .theme-toggle :global(.glyph) {
+    width: var(--icon-size);
+    height: var(--icon-size);
+  }
+
+  /* Dark theme shows the sun (click for light); light theme shows the moon. */
+  :global(:root[data-theme='light']) .glyph-sun,
+  :global(:root:not([data-theme='light'])) .glyph-moon {
+    display: none;
+  }
+</style>
+
+<script>
+  import { getResolvedTheme, subscribe, toggleTheme } from '../lib/theme';
+
+  const buttons = document.querySelectorAll<HTMLButtonElement>('[data-theme-toggle]');
+
+  function reflect(theme: 'light' | 'dark') {
+    buttons.forEach((button) => button.setAttribute('aria-pressed', String(theme === 'dark')));
+  }
+
+  reflect(getResolvedTheme());
+  subscribe(reflect);
+  buttons.forEach((button) => button.addEventListener('click', toggleTheme));
+</script>
