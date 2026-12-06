@@ -1,0 +1,2091 @@
+[
+  {
+    "id": "legacy:2025-dpo-kernels-semantically",
+    "title": "DPO Kernels: A Semantically-Aware, Kernel-Enhanced, and Divergence-Rich Paradigm for Direct Preference Optimization",
+    "authors": [
+      "Amitava Das",
+      "Suranjana Trivedy",
+      "Danush Khanna",
+      "Rajarshi Roy",
+      "Gurpreet Singh",
+      "Basab Ghosh",
+      "Yaswanth Narsupalli",
+      "Vinija Jain",
+      "Vasu Sharma",
+      "Aishwarya Naresh Reganti",
+      "Aman Chadha"
+    ],
+    "year": 2025,
+    "month": null,
+    "type": "preprint",
+    "status": "preprint",
+    "venue": "arXiv",
+    "location": null,
+    "links": {
+      "arxiv": "https://arxiv.org/abs/2501.03271",
+      "pdf": "https://arxiv.org/pdf/2501.03271.pdf",
+      "doi": null,
+      "code": null,
+      "scholar": "https://scholar.google.com/scholar?q=%22DPO%20Kernels%3A%20A%20Semantically-Aware%2C%20Kernel-Enhanced%2C%20and%20Divergence-Rich%20Paradigm%20for%20Direct%20Preference%20Optimization%22"
+    },
+    "verified": true,
+    "bibtex": "@misc{https://doi.org/10.48550/arxiv.2501.03271,\n  doi = {10.48550/ARXIV.2501.03271},\n  url = {https://arxiv.org/abs/2501.03271},\n  author = {Das, Amitava and Trivedy, Suranjana and Khanna, Danush and Roy, Rajarshi and Singh, Gurpreet and Ghosh, Basab and Narsupalli, Yaswanth and Jain, Vinija and Sharma, Vasu and Reganti, Aishwarya Naresh and Chadha, Aman},\n  keywords = {Machine Learning (cs.LG), Artificial Intelligence (cs.AI), Computation and Language (cs.CL), FOS: Computer and information sciences, FOS: Computer and information sciences, 68T45},\n  title = {DPO Kernels: A Semantically-Aware, Kernel-Enhanced, and Divergence-Rich Paradigm for Direct Preference Optimization},\n  publisher = {arXiv},\n  year = {2025},\n  copyright = {Creative Commons Attribution 4.0 International}\n}\n",
+    "bibtexSource": {
+      "name": "arXiv (DataCite DOI)",
+      "url": "https://doi.org/10.48550/arXiv.2501.03271",
+      "fetchedAt": "2026-12-06"
+    },
+    "selected": false,
+    "topics": [],
+    "hidden": false
+  },
+  {
+    "id": "legacy:2025-exploring-abilities-large",
+    "title": "Exploring the Abilities of Large Language Models to Solve Proportional Analogies via Knowledge-Enhanced Prompting",
+    "authors": [
+      "T. Wijesiriwardene",
+      "R. Wickramarachchi",
+      "S. R. Vennam",
+      "Vivek Jain",
+      "Aman Chadha",
+      "Amitava Das",
+      "Prateek Kumaraguru",
+      "Aishwarya Sheth"
+    ],
+    "year": 2025,
+    "month": null,
+    "type": "other",
+    "status": null,
+    "venue": "Proceedings of COLING 2025",
+    "location": null,
+    "links": {
+      "arxiv": null,
+      "pdf": "https://aclanthology.org/2025.coling-main.268.pdf",
+      "doi": null,
+      "code": null,
+      "scholar": "https://scholar.google.com/scholar?q=%22Exploring%20the%20Abilities%20of%20Large%20Language%20Models%20to%20Solve%20Proportional%20Analogies%20via%20Knowledge-Enhanced%20Prompting%22"
+    },
+    "verified": false,
+    "bibtex": null,
+    "bibtexSource": null,
+    "selected": false,
+    "topics": [],
+    "hidden": false
+  },
+  {
+    "id": "legacy:2025-peccavi-visual-paraphrase",
+    "title": "Peccavi: Visual Paraphrase Attack Safe and Distortion Free Image Watermarking Technique for AI-Generated Images",
+    "authors": [
+      "Shreyas Dixit",
+      "Ashhar Aziz",
+      "Shashwat Bajpai",
+      "Vasu Sharma",
+      "Aman Chadha",
+      "Vinija Jain",
+      "Amitava Das"
+    ],
+    "year": 2025,
+    "month": null,
+    "type": "preprint",
+    "status": "preprint",
+    "venue": "arXiv",
+    "location": null,
+    "links": {
+      "arxiv": "https://arxiv.org/abs/2506.22960",
+      "pdf": "https://arxiv.org/pdf/2506.22960",
+      "doi": null,
+      "code": null,
+      "scholar": "https://scholar.google.com/scholar?q=%22PECCAVI%20-%20Visual%20Paraphrase%20Attack%20Safe%20and%20Distortion-Free%20Image%20Watermarking%20Technique%20for%20AI-Generated%20Images%22"
+    },
+    "verified": true,
+    "bibtex": "@misc{https://doi.org/10.48550/arxiv.2506.22960,\n  doi = {10.48550/ARXIV.2506.22960},\n  url = {https://arxiv.org/abs/2506.22960},\n  author = {Dixit, Shreyas and Aziz, Ashhar and Bajpai, Shashwat and Sharma, Vasu and Chadha, Aman and Jain, Vinija and Das, Amitava},\n  keywords = {Computer Vision and Pattern Recognition (cs.CV), FOS: Computer and information sciences, FOS: Computer and information sciences},\n  title = {Peccavi: Visual Paraphrase Attack Safe and Distortion Free Image Watermarking Technique for AI-Generated Images},\n  publisher = {arXiv},\n  year = {2025},\n  copyright = {Creative Commons Attribution 4.0 International}\n}\n",
+    "bibtexSource": {
+      "name": "arXiv (DataCite DOI)",
+      "url": "https://doi.org/10.48550/arXiv.2506.22960",
+      "fetchedAt": "2026-12-06"
+    },
+    "selected": false,
+    "topics": [],
+    "hidden": false
+  },
+  {
+    "id": "legacy:2025-yinyang-align-benchmarking",
+    "title": "YINYANG-ALIGN: Benchmarking Contradictory Objectives and Proposing Multi-Objective Optimization based DPO for Text-to-Image Alignment",
+    "authors": [
+      "Amitava Das",
+      "Yaswanth Narsupalli",
+      "Gurpreet Singh",
+      "Vinija Jain",
+      "Vasu Sharma",
+      "Suranjana Trivedy",
+      "Aman Chadha",
+      "Amit Sheth"
+    ],
+    "year": 2025,
+    "month": null,
+    "type": "preprint",
+    "status": "preprint",
+    "venue": "arXiv",
+    "location": null,
+    "links": {
+      "arxiv": "https://arxiv.org/abs/2502.03512",
+      "pdf": "https://arxiv.org/pdf/2502.03512.pdf",
+      "doi": null,
+      "code": null,
+      "scholar": "https://scholar.google.com/scholar?q=%22YINYANG-ALIGN%3A%20Benchmarking%20Contradictory%20Objectives%20and%20Proposing%20Multi-Objective%20Optimization%20based%20DPO%20for%20Text-to-Image%20Alignment%22"
+    },
+    "verified": true,
+    "bibtex": "@misc{https://doi.org/10.48550/arxiv.2502.03512,\n  doi = {10.48550/ARXIV.2502.03512},\n  url = {https://arxiv.org/abs/2502.03512},\n  author = {Das, Amitava and Narsupalli, Yaswanth and Singh, Gurpreet and Jain, Vinija and Sharma, Vasu and Trivedy, Suranjana and Chadha, Aman and Sheth, Amit},\n  keywords = {Artificial Intelligence (cs.AI), FOS: Computer and information sciences, FOS: Computer and information sciences},\n  title = {YINYANG-ALIGN: Benchmarking Contradictory Objectives and Proposing Multi-Objective Optimization based DPO for Text-to-Image Alignment},\n  publisher = {arXiv},\n  year = {2025},\n  copyright = {Creative Commons Attribution 4.0 International}\n}\n",
+    "bibtexSource": {
+      "name": "arXiv (DataCite DOI)",
+      "url": "https://doi.org/10.48550/arXiv.2502.03512",
+      "fetchedAt": "2026-12-06"
+    },
+    "selected": false,
+    "topics": [],
+    "hidden": false
+  },
+  {
+    "id": "legacy:2024-relationship-between-sentence",
+    "title": "On the Relationship between Sentence Analogy Identification and Sentence Structure Encoding in Large Language Models",
+    "authors": [
+      "Thilini Wijesiriwardene",
+      "Ruwan Wickramarachchi",
+      "Aishwarya Naresh Reganti",
+      "Vinija Jain",
+      "Aman Chadha",
+      "Amit Sheth",
+      "Amitava Das"
+    ],
+    "year": 2024,
+    "month": 3,
+    "type": "conference",
+    "status": "published",
+    "venue": "Findings of EACL 2024",
+    "location": "St. Julian's, Malta",
+    "links": {
+      "arxiv": "https://arxiv.org/abs/2310.07818",
+      "pdf": "https://aclanthology.org/2024.findings-eacl.31.pdf",
+      "doi": "https://doi.org/10.18653/v1/2024.findings-eacl.31",
+      "code": null,
+      "scholar": "https://scholar.google.com/scholar?q=%22On%20the%20Relationship%20between%20Sentence%20Analogy%20Identification%20and%20Sentence%20Structure%20Encoding%20in%20Large%20Language%20Models%22"
+    },
+    "verified": true,
+    "bibtex": "@inproceedings{wijesiriwardene-etal-2024-relationship,\n    title = \"On the Relationship between Sentence Analogy Identification and Sentence Structure Encoding in Large Language Models\",\n    author = \"Wijesiriwardene, Thilini  and\n      Wickramarachchi, Ruwan  and\n      Reganti, Aishwarya Naresh  and\n      Jain, Vinija  and\n      Chadha, Aman  and\n      Sheth, Amit  and\n      Das, Amitava\",\n    editor = \"Graham, Yvette  and\n      Purver, Matthew\",\n    booktitle = \"Findings of the {A}ssociation for {C}omputational {L}inguistics: {EACL} 2024\",\n    month = mar,\n    year = \"2024\",\n    address = \"St. Julian{'}s, Malta\",\n    publisher = \"Association for Computational Linguistics\",\n    url = \"https://aclanthology.org/2024.findings-eacl.31/\",\n    doi = \"10.18653/v1/2024.findings-eacl.31\",\n    pages = \"451--457\"\n}\n\n",
+    "bibtexSource": {
+      "name": "ACL Anthology",
+      "url": "https://aclanthology.org/2024.findings-eacl.31.bib",
+      "fetchedAt": "2026-12-06"
+    },
+    "selected": false,
+    "topics": [],
+    "hidden": false
+  },
+  {
+    "id": "legacy:2024-ki-mag-knowledge",
+    "title": "KI-MAG: A knowledge-infused abstractive question answering system in medical domain",
+    "authors": [
+      "Aizan Zafar",
+      "Sovan Kumar Sahoo",
+      "Harsh Bhardawaj",
+      "Amitava Das",
+      "Asif Ekbal"
+    ],
+    "year": 2024,
+    "month": 2,
+    "type": "journal",
+    "status": "published",
+    "venue": "Neurocomputing",
+    "location": null,
+    "links": {
+      "arxiv": null,
+      "pdf": null,
+      "doi": "https://doi.org/10.1016/j.neucom.2023.127141",
+      "code": null,
+      "scholar": "https://scholar.google.com/scholar?q=%22KI-MAG%3A%20A%20knowledge-infused%20abstractive%20question%20answering%20system%20in%20medical%20domain%22"
+    },
+    "verified": true,
+    "bibtex": " @article{Zafar_2024, title={KI-MAG: A knowledge-infused abstractive question answering system in medical domain}, volume={571}, ISSN={0925-2312}, url={http://dx.doi.org/10.1016/j.neucom.2023.127141}, DOI={10.1016/j.neucom.2023.127141}, journal={Neurocomputing}, publisher={Elsevier BV}, author={Zafar, Aizan and Sahoo, Sovan Kumar and Bhardawaj, Harsh and Das, Amitava and Ekbal, Asif}, year={2024}, month=Feb, pages={127141} }\n",
+    "bibtexSource": {
+      "name": "Crossref / publisher DOI",
+      "url": "https://doi.org/10.1016/j.neucom.2023.127141",
+      "fetchedAt": "2026-12-06"
+    },
+    "selected": false,
+    "topics": [],
+    "hidden": false
+  },
+  {
+    "id": "legacy:2024-my-answers-medically",
+    "title": "Are my answers medically accurate? Exploiting medical knowledge graphs for medical question answering",
+    "authors": [
+      "Aizan Zafar",
+      "Deeksha Varshney",
+      "Sovan Kumar Sahoo",
+      "Amitava Das",
+      "Asif Ekbal"
+    ],
+    "year": 2024,
+    "month": 1,
+    "type": "journal",
+    "status": "published",
+    "venue": "Applied Intelligence",
+    "location": null,
+    "links": {
+      "arxiv": null,
+      "pdf": null,
+      "doi": "https://doi.org/10.1007/s10489-024-05282-8",
+      "code": null,
+      "scholar": "https://scholar.google.com/scholar?q=%22Are%20my%20answers%20medically%20accurate%3F%20Exploiting%20medical%20knowledge%20graphs%20for%20medical%20question%20answering%22"
+    },
+    "verified": true,
+    "bibtex": " @article{Zafar_2024, title={Are my answers medically accurate? Exploiting medical knowledge graphs for medical question answering}, volume={54}, ISSN={1573-7497}, url={http://dx.doi.org/10.1007/s10489-024-05282-8}, DOI={10.1007/s10489-024-05282-8}, number={2}, journal={Applied Intelligence}, publisher={Springer Science and Business Media LLC}, author={Zafar, Aizan and Varshney, Deeksha and Kumar Sahoo, Sovan and Das, Amitava and Ekbal, Asif}, year={2024}, month=Jan, pages={2172–2187} }\n",
+    "bibtexSource": {
+      "name": "Crossref / publisher DOI",
+      "url": "https://doi.org/10.1007/s10489-024-05282-8",
+      "fetchedAt": "2026-12-06"
+    },
+    "selected": false,
+    "topics": [],
+    "hidden": false
+  },
+  {
+    "id": "legacy:2024-kimedqa-towards-building",
+    "title": "KIMedQA: towards building knowledge-enhanced medical QA models",
+    "authors": [
+      "Aizan Zafar",
+      "Sovan Kumar Sahoo",
+      "Deeksha Varshney",
+      "Amitava Das",
+      "Asif Ekbal"
+    ],
+    "year": 2024,
+    "month": 1,
+    "type": "journal",
+    "status": "published",
+    "venue": "Journal of Intelligent Information Systems",
+    "location": null,
+    "links": {
+      "arxiv": null,
+      "pdf": null,
+      "doi": "https://doi.org/10.1007/s10844-024-00844-1",
+      "code": null,
+      "scholar": "https://scholar.google.com/scholar?q=%22KIMedQA%3A%20towards%20building%20knowledge-enhanced%20medical%20QA%20models%22"
+    },
+    "verified": true,
+    "bibtex": " @article{Zafar_2024, title={KIMedQA: towards building knowledge-enhanced medical QA models}, volume={62}, ISSN={1573-7675}, url={http://dx.doi.org/10.1007/s10844-024-00844-1}, DOI={10.1007/s10844-024-00844-1}, number={3}, journal={Journal of Intelligent Information Systems}, publisher={Springer Science and Business Media LLC}, author={Zafar, Aizan and Sahoo, Sovan Kumar and Varshney, Deeksha and Das, Amitava and Ekbal, Asif}, year={2024}, month=Jan, pages={833–858} }\n",
+    "bibtexSource": {
+      "name": "Crossref / publisher DOI",
+      "url": "https://doi.org/10.1007/s10844-024-00844-1",
+      "fetchedAt": "2026-12-06"
+    },
+    "selected": false,
+    "topics": [],
+    "hidden": false
+  },
+  {
+    "id": "legacy:2024-sorry-come-again",
+    "title": "\"Sorry, Come Again?\" Prompting - Enhancing Comprehension and Diminishing Hallucination with [PAUSE]-injected Optimal Paraphrasing",
+    "authors": [
+      "Vipula Rawte",
+      "S. M Towhidul Islam Tonmoy",
+      "S M Mehedi Zaman",
+      "Prachi Priya",
+      "Aman Chadha",
+      "Amit P. Sheth",
+      "Amitava Das"
+    ],
+    "year": 2024,
+    "month": null,
+    "type": "preprint",
+    "status": "preprint",
+    "venue": "arXiv",
+    "location": null,
+    "links": {
+      "arxiv": "https://arxiv.org/abs/2403.18976",
+      "pdf": "https://arxiv.org/pdf/2403.18976",
+      "doi": null,
+      "code": null,
+      "scholar": "https://scholar.google.com/scholar?q=%22%E2%80%9CSorry%2C%20Come%20Again%3F%E2%80%9D%20Prompting%20-%20Enhancing%20Comprehension%20and%20Diminishing%20Hallucination%20with%20%5BPAUSE%5D-Injected%20Optimal%20Paraphrasing%22"
+    },
+    "verified": true,
+    "bibtex": "@misc{https://doi.org/10.48550/arxiv.2403.18976,\n  doi = {10.48550/ARXIV.2403.18976},\n  url = {https://arxiv.org/abs/2403.18976},\n  author = {Rawte, Vipula and Tonmoy, S. M Towhidul Islam and Zaman, S M Mehedi and Priya, Prachi and Chadha, Aman and Sheth, Amit P. and Das, Amitava},\n  keywords = {Computation and Language (cs.CL), Artificial Intelligence (cs.AI), FOS: Computer and information sciences, FOS: Computer and information sciences},\n  title = {\"Sorry, Come Again?\" Prompting -- Enhancing Comprehension and Diminishing Hallucination with [PAUSE]-injected Optimal Paraphrasing},\n  publisher = {arXiv},\n  year = {2024},\n  copyright = {Creative Commons Attribution 4.0 International}\n}\n",
+    "bibtexSource": {
+      "name": "arXiv (DataCite DOI)",
+      "url": "https://doi.org/10.48550/arXiv.2403.18976",
+      "fetchedAt": "2026-12-06"
+    },
+    "selected": false,
+    "topics": [],
+    "hidden": false
+  },
+  {
+    "id": "legacy:2024-comprehensive-survey-hallucination",
+    "title": "A Comprehensive Survey of Hallucination Mitigation Techniques in Large Language Models",
+    "authors": [
+      "S. M Towhidul Islam Tonmoy",
+      "S M Mehedi Zaman",
+      "Vinija Jain",
+      "Anku Rani",
+      "Vipula Rawte",
+      "Aman Chadha",
+      "Amitava Das"
+    ],
+    "year": 2024,
+    "month": null,
+    "type": "preprint",
+    "status": "preprint",
+    "venue": "arXiv",
+    "location": null,
+    "links": {
+      "arxiv": "https://arxiv.org/abs/2401.01313",
+      "pdf": "https://arxiv.org/pdf/2401.01313",
+      "doi": null,
+      "code": null,
+      "scholar": "https://scholar.google.com/scholar?q=%22A%20Comprehensive%20Survey%20of%20Hallucination%20Mitigation%20Techniques%20in%20Large%20Language%20Models%22"
+    },
+    "verified": true,
+    "bibtex": "@misc{https://doi.org/10.48550/arxiv.2401.01313,\n  doi = {10.48550/ARXIV.2401.01313},\n  url = {https://arxiv.org/abs/2401.01313},\n  author = {Tonmoy, S. M Towhidul Islam and Zaman, S M Mehedi and Jain, Vinija and Rani, Anku and Rawte, Vipula and Chadha, Aman and Das, Amitava},\n  keywords = {Computation and Language (cs.CL), FOS: Computer and information sciences, FOS: Computer and information sciences},\n  title = {A Comprehensive Survey of Hallucination Mitigation Techniques in Large Language Models},\n  publisher = {arXiv},\n  year = {2024},\n  copyright = {Creative Commons Attribution 4.0 International}\n}\n",
+    "bibtexSource": {
+      "name": "arXiv (DataCite DOI)",
+      "url": "https://doi.org/10.48550/arXiv.2401.01313",
+      "fetchedAt": "2026-12-06"
+    },
+    "selected": false,
+    "topics": [],
+    "hidden": false
+  },
+  {
+    "id": "legacy:2024-survey-hallucination-large",
+    "title": "A Survey on Hallucination in Large Vision-Language Models",
+    "authors": [
+      "Hanchao Liu",
+      "Wenyuan Xue",
+      "Yifei Chen",
+      "Dapeng Chen",
+      "Xiutian Zhao",
+      "Ke Wang",
+      "Liping Hou",
+      "Rongjun Li",
+      "Wei Peng"
+    ],
+    "year": 2024,
+    "month": null,
+    "type": "other",
+    "status": null,
+    "venue": "arXiv",
+    "location": null,
+    "links": {
+      "arxiv": null,
+      "pdf": null,
+      "doi": null,
+      "code": null,
+      "scholar": "https://scholar.google.com/scholar?q=%22A%20Survey%20on%20Hallucination%20in%20Large%20Vision-Language%20Models%22"
+    },
+    "verified": false,
+    "bibtex": null,
+    "bibtexSource": null,
+    "selected": false,
+    "topics": [],
+    "hidden": false
+  },
+  {
+    "id": "legacy:2024-beyond-limits-survey",
+    "title": "Beyond the Limits: A Survey of Techniques to Extend the Context Length in Large Language Models",
+    "authors": [
+      "Xindi Wang",
+      "Mahsa Salmani",
+      "Parsa Omidi",
+      "Xiangyu Ren",
+      "Mehdi Rezagholizadeh",
+      "Armaghan Eshaghi"
+    ],
+    "year": 2024,
+    "month": null,
+    "type": "other",
+    "status": null,
+    "venue": "arXiv",
+    "location": null,
+    "links": {
+      "arxiv": null,
+      "pdf": null,
+      "doi": null,
+      "code": null,
+      "scholar": "https://scholar.google.com/scholar?q=%22Beyond%20the%20Limits%3A%20A%20Survey%20of%20Techniques%20to%20Extend%20the%20Context%20Length%20in%20Large%20Language%20Models%22"
+    },
+    "verified": false,
+    "bibtex": null,
+    "bibtexSource": null,
+    "selected": false,
+    "topics": [],
+    "hidden": false
+  },
+  {
+    "id": "legacy:2024-counter-turing-test",
+    "title": "Counter Turing Test (CT2): Investigating AI-Generated Text Detection for Hindi",
+    "authors": [
+      "Isha Kavathekar",
+      "Anku Rani",
+      "Ananya Chamoli",
+      "Prateek Kumaraguru",
+      "Aishwarya Sheth",
+      "Amitava Das"
+    ],
+    "year": 2024,
+    "month": null,
+    "type": "other",
+    "status": null,
+    "venue": "Findings of EMNLP 2024",
+    "location": null,
+    "links": {
+      "arxiv": null,
+      "pdf": "https://arxiv.org/pdf/2407.15694.pdf",
+      "doi": null,
+      "code": null,
+      "scholar": "https://scholar.google.com/scholar?q=%22Counter%20Turing%20Test%20(CT2)%3A%20Investigating%20AI-Generated%20Text%20Detection%20for%20Hindi%22"
+    },
+    "verified": false,
+    "bibtex": null,
+    "bibtexSource": null,
+    "selected": false,
+    "topics": [],
+    "hidden": false
+  },
+  {
+    "id": "legacy:2024-overview-factify5wqa-fact",
+    "title": "Overview of Factify5WQA: Fact Verification through 5W Question-Answering",
+    "authors": [
+      "Suryavardan Suresh",
+      "Anku Rani",
+      "Parth Patwa",
+      "Aishwarya Reganti",
+      "Vinija Jain",
+      "Aman Chadha",
+      "Amitava Das",
+      "Amit Sheth",
+      "Asif Ekbal"
+    ],
+    "year": 2024,
+    "month": null,
+    "type": "preprint",
+    "status": "preprint",
+    "venue": "arXiv",
+    "location": null,
+    "links": {
+      "arxiv": "https://arxiv.org/abs/2410.04236",
+      "pdf": "https://arxiv.org/pdf/2410.04236",
+      "doi": null,
+      "code": null,
+      "scholar": "https://scholar.google.com/scholar?q=%22Overview%20of%20Factify5WQA%3A%20Fact%20Verification%20through%205W%20Question-Answering%22"
+    },
+    "verified": true,
+    "bibtex": "@misc{https://doi.org/10.48550/arxiv.2410.04236,\n  doi = {10.48550/ARXIV.2410.04236},\n  url = {https://arxiv.org/abs/2410.04236},\n  author = {Suresh, Suryavardan and Rani, Anku and Patwa, Parth and Reganti, Aishwarya and Jain, Vinija and Chadha, Aman and Das, Amitava and Sheth, Amit and Ekbal, Asif},\n  keywords = {Computation and Language (cs.CL), Artificial Intelligence (cs.AI), Machine Learning (cs.LG), FOS: Computer and information sciences, FOS: Computer and information sciences},\n  title = {Overview of Factify5WQA: Fact Verification through 5W Question-Answering},\n  publisher = {arXiv},\n  year = {2024},\n  copyright = {Creative Commons Attribution 4.0 International}\n}\n",
+    "bibtexSource": {
+      "name": "arXiv (DataCite DOI)",
+      "url": "https://doi.org/10.48550/arXiv.2410.04236",
+      "fetchedAt": "2026-12-06"
+    },
+    "selected": false,
+    "topics": [],
+    "hidden": false
+  },
+  {
+    "id": "legacy:2024-context-length-extension",
+    "title": "The What, Why, and How of Context Length Extension Techniques in Large Language Models - A Detailed Survey",
+    "authors": [
+      "Saurav Pawar",
+      "S. M Towhidul Islam Tonmoy",
+      "S M Mehedi Zaman",
+      "Vinija Jain",
+      "Aman Chadha",
+      "Amitava Das"
+    ],
+    "year": 2024,
+    "month": null,
+    "type": "preprint",
+    "status": "preprint",
+    "venue": "arXiv",
+    "location": null,
+    "links": {
+      "arxiv": "https://arxiv.org/abs/2401.07872",
+      "pdf": "https://arxiv.org/pdf/2401.07872",
+      "doi": null,
+      "code": null,
+      "scholar": "https://scholar.google.com/scholar?q=%22The%20What%2C%20Why%2C%20and%20How%20of%20Context%20Length%20Extension%20Techniques%20in%20Large%20Language%20Models%20%E2%80%93%20A%20Detailed%20Survey%22"
+    },
+    "verified": true,
+    "bibtex": "@misc{https://doi.org/10.48550/arxiv.2401.07872,\n  doi = {10.48550/ARXIV.2401.07872},\n  url = {https://arxiv.org/abs/2401.07872},\n  author = {Pawar, Saurav and Tonmoy, S. M Towhidul Islam and Zaman, S M Mehedi and Jain, Vinija and Chadha, Aman and Das, Amitava},\n  keywords = {Computation and Language (cs.CL), FOS: Computer and information sciences, FOS: Computer and information sciences},\n  title = {The What, Why, and How of Context Length Extension Techniques in Large Language Models -- A Detailed Survey},\n  publisher = {arXiv},\n  year = {2024},\n  copyright = {Creative Commons Attribution 4.0 International}\n}\n",
+    "bibtexSource": {
+      "name": "arXiv (DataCite DOI)",
+      "url": "https://doi.org/10.48550/arXiv.2401.07872",
+      "fetchedAt": "2026-12-06"
+    },
+    "selected": false,
+    "topics": [],
+    "hidden": false
+  },
+  {
+    "id": "legacy:2023-conflator-incorporating-switching",
+    "title": "CONFLATOR: Incorporating Switching Point based Rotatory Positional Encodings for Code-Mixed Language Modeling",
+    "authors": [
+      "Mohsin Mohammed",
+      "Sai Kandukuri",
+      "Neeharika Gupta",
+      "Parth Patwa",
+      "Anubhab Chatterjee",
+      "Vinija Jain",
+      "Aman Chadha",
+      "Amitava Das"
+    ],
+    "year": 2023,
+    "month": 12,
+    "type": "workshop",
+    "status": "published",
+    "venue": "Proceedings of the 6th Workshop on Computational Approaches to Linguistic Code-Switching",
+    "location": "Singapore",
+    "links": {
+      "arxiv": "https://arxiv.org/abs/2309.05270",
+      "pdf": "https://aclanthology.org/2023.calcs-1.6.pdf",
+      "doi": null,
+      "code": null,
+      "scholar": "https://scholar.google.com/scholar?q=%22CONFLATOR%3A%20Incorporating%20Switching%20Point-based%20Rotatory%20Positional%20Encodings%20for%20Code-Mixed%20Language%20Modeling%22"
+    },
+    "verified": true,
+    "bibtex": "@inproceedings{mohammed-etal-2023-conflator,\n    title = \"{CONFLATOR}: Incorporating Switching Point based Rotatory Positional Encodings for Code-Mixed Language Modeling\",\n    author = \"Mohammed, Mohsin  and\n      Kandukuri, Sai  and\n      Gupta, Neeharika  and\n      Patwa, Parth  and\n      Chatterjee, Anubhab  and\n      Jain, Vinija  and\n      Chadha, Aman  and\n      Das, Amitava\",\n    editor = \"Winata, Genta  and\n      Kar, Sudipta  and\n      Zhukova, Marina  and\n      Solorio, Thamar  and\n      Diab, Mona  and\n      Sitaram, Sunayana  and\n      Choudhury, Monojit  and\n      Bali, Kalika\",\n    booktitle = \"Proceedings of the 6th Workshop on Computational Approaches to Linguistic Code-Switching\",\n    month = dec,\n    year = \"2023\",\n    address = \"Singapore\",\n    publisher = \"Association for Computational Linguistics\",\n    url = \"https://aclanthology.org/2023.calcs-1.6/\",\n    pages = \"64--73\"\n}\n\n",
+    "bibtexSource": {
+      "name": "ACL Anthology",
+      "url": "https://aclanthology.org/2023.calcs-1.6.bib",
+      "fetchedAt": "2026-12-06"
+    },
+    "selected": false,
+    "topics": [],
+    "hidden": false
+  },
+  {
+    "id": "legacy:2023-troubling-emergence-hallucination",
+    "title": "The Troubling Emergence of Hallucination in Large Language Models - An Extensive Definition, Quantification, and Prescriptive Remediations",
+    "authors": [
+      "Vipula Rawte",
+      "Swagata Chakraborty",
+      "Agnibh Pathak",
+      "Anubhav Sarkar",
+      "S.M Towhidul Islam Tonmoy",
+      "Aman Chadha",
+      "Amit Sheth",
+      "Amitava Das"
+    ],
+    "year": 2023,
+    "month": 12,
+    "type": "conference",
+    "status": "published",
+    "venue": "EMNLP 2023",
+    "location": "Singapore",
+    "links": {
+      "arxiv": null,
+      "pdf": "https://aclanthology.org/2023.emnlp-main.155.pdf",
+      "doi": "https://doi.org/10.18653/v1/2023.emnlp-main.155",
+      "code": null,
+      "scholar": "https://scholar.google.com/scholar?q=%22The%20Troubling%20Emergence%20of%20Hallucination%20in%20Large%20Language%20Models%20-%20An%20Extensive%20Definition%2C%20Quantification%2C%20and%20Prescriptive%20Remediations%22"
+    },
+    "verified": true,
+    "bibtex": "@inproceedings{rawte-etal-2023-troubling,\n    title = \"The Troubling Emergence of Hallucination in Large Language Models - An Extensive Definition, Quantification, and Prescriptive Remediations\",\n    author = \"Rawte, Vipula  and\n      Chakraborty, Swagata  and\n      Pathak, Agnibh  and\n      Sarkar, Anubhav  and\n      Tonmoy, S.M Towhidul Islam  and\n      Chadha, Aman  and\n      Sheth, Amit  and\n      Das, Amitava\",\n    editor = \"Bouamor, Houda  and\n      Pino, Juan  and\n      Bali, Kalika\",\n    booktitle = \"Proceedings of the 2023 Conference on Empirical Methods in Natural Language Processing\",\n    month = dec,\n    year = \"2023\",\n    address = \"Singapore\",\n    publisher = \"Association for Computational Linguistics\",\n    url = \"https://aclanthology.org/2023.emnlp-main.155/\",\n    doi = \"10.18653/v1/2023.emnlp-main.155\",\n    pages = \"2541--2573\"\n}\n\n",
+    "bibtexSource": {
+      "name": "ACL Anthology",
+      "url": "https://aclanthology.org/2023.emnlp-main.155.bib",
+      "fetchedAt": "2026-12-06"
+    },
+    "selected": false,
+    "topics": [],
+    "hidden": false
+  },
+  {
+    "id": "legacy:2023-do-need-neurosymbolic",
+    "title": "Why Do We Need Neurosymbolic AI to Model Pragmatic Analogies?",
+    "authors": [
+      "Thilini Wijesiriwardene",
+      "Amit Sheth",
+      "Valerie L. Shalin",
+      "Amitava Das"
+    ],
+    "year": 2023,
+    "month": 9,
+    "type": "journal",
+    "status": "published",
+    "venue": "IEEE Intelligent Systems",
+    "location": null,
+    "links": {
+      "arxiv": "https://arxiv.org/abs/2308.01936",
+      "pdf": "https://arxiv.org/pdf/2308.01936",
+      "doi": "https://doi.org/10.1109/mis.2023.3305862",
+      "code": null,
+      "scholar": "https://scholar.google.com/scholar?q=%22Why%20Do%20We%20Need%20Neurosymbolic%20AI%20to%20Model%20Pragmatic%20Analogies%3F%22"
+    },
+    "verified": true,
+    "bibtex": " @article{Wijesiriwardene_2023, title={Why Do We Need Neurosymbolic AI to Model Pragmatic Analogies?}, volume={38}, ISSN={1941-1294}, url={http://dx.doi.org/10.1109/MIS.2023.3305862}, DOI={10.1109/mis.2023.3305862}, number={5}, journal={IEEE Intelligent Systems}, publisher={Institute of Electrical and Electronics Engineers (IEEE)}, author={Wijesiriwardene, Thilini and Sheth, Amit and Shalin, Valerie L. and Das, Amitava}, year={2023}, month=Sept, pages={12–16} }\n",
+    "bibtexSource": {
+      "name": "Crossref / publisher DOI",
+      "url": "https://doi.org/10.1109/MIS.2023.3305862",
+      "fetchedAt": "2026-12-06"
+    },
+    "selected": false,
+    "topics": [],
+    "hidden": false
+  },
+  {
+    "id": "legacy:2023-factify-5wqa-5w",
+    "title": "FACTIFY-5WQA: 5W Aspect-based Fact Verification through Question Answering",
+    "authors": [
+      "Anku Rani",
+      "S.M Towhidul Islam Tonmoy",
+      "Dwip Dalal",
+      "Shreya Gautam",
+      "Megha Chakraborty",
+      "Aman Chadha",
+      "Amit Sheth",
+      "Amitava Das"
+    ],
+    "year": 2023,
+    "month": 7,
+    "type": "conference",
+    "status": "published",
+    "venue": "ACL 2023",
+    "location": "Toronto, Canada",
+    "links": {
+      "arxiv": "https://arxiv.org/abs/2305.04329",
+      "pdf": "https://aclanthology.org/2023.acl-long.581.pdf",
+      "doi": "https://doi.org/10.18653/v1/2023.acl-long.581",
+      "code": null,
+      "scholar": "https://scholar.google.com/scholar?q=%22FACTIFY-5WQA%3A%205W%20Aspect-based%20Fact%20Verification%20through%20Question%20Answering%22"
+    },
+    "verified": true,
+    "bibtex": "@inproceedings{rani-etal-2023-factify,\n    title = \"{FACTIFY}-5{WQA}: 5{W} Aspect-based Fact Verification through Question Answering\",\n    author = \"Rani, Anku  and\n      Tonmoy, S.M Towhidul Islam  and\n      Dalal, Dwip  and\n      Gautam, Shreya  and\n      Chakraborty, Megha  and\n      Chadha, Aman  and\n      Sheth, Amit  and\n      Das, Amitava\",\n    editor = \"Rogers, Anna  and\n      Boyd-Graber, Jordan  and\n      Okazaki, Naoaki\",\n    booktitle = \"Proceedings of the 61st Annual Meeting of the {A}ssociation for {C}omputational {L}inguistics (Volume 1: Long Papers)\",\n    month = jul,\n    year = \"2023\",\n    address = \"Toronto, Canada\",\n    publisher = \"Association for Computational Linguistics\",\n    url = \"https://aclanthology.org/2023.acl-long.581/\",\n    doi = \"10.18653/v1/2023.acl-long.581\",\n    pages = \"10421--10440\"\n}\n\n",
+    "bibtexSource": {
+      "name": "ACL Anthology",
+      "url": "https://aclanthology.org/2023.acl-long.581.bib",
+      "fetchedAt": "2026-12-06"
+    },
+    "selected": false,
+    "topics": [],
+    "hidden": false
+  },
+  {
+    "id": "legacy:2023-survey-hallucination-large",
+    "title": "A Survey of Hallucination in Large Foundation Models",
+    "authors": [
+      "Vipula Rawte",
+      "Amit Sheth",
+      "Amitava Das"
+    ],
+    "year": 2023,
+    "month": null,
+    "type": "preprint",
+    "status": "preprint",
+    "venue": "arXiv",
+    "location": null,
+    "links": {
+      "arxiv": "https://arxiv.org/abs/2309.05922",
+      "pdf": "https://arxiv.org/pdf/2309.05922",
+      "doi": null,
+      "code": null,
+      "scholar": "https://scholar.google.com/scholar?q=%22A%20Survey%20of%20Hallucination%20in%20Large%20Foundation%20Models%22"
+    },
+    "verified": true,
+    "bibtex": "@misc{https://doi.org/10.48550/arxiv.2309.05922,\n  doi = {10.48550/ARXIV.2309.05922},\n  url = {https://arxiv.org/abs/2309.05922},\n  author = {Rawte, Vipula and Sheth, Amit and Das, Amitava},\n  keywords = {Artificial Intelligence (cs.AI), Computation and Language (cs.CL), Information Retrieval (cs.IR), FOS: Computer and information sciences, FOS: Computer and information sciences},\n  title = {A Survey of Hallucination in Large Foundation Models},\n  publisher = {arXiv},\n  year = {2023},\n  copyright = {Creative Commons Attribution 4.0 International}\n}\n",
+    "bibtexSource": {
+      "name": "arXiv (DataCite DOI)",
+      "url": "https://doi.org/10.48550/arXiv.2309.05922",
+      "fetchedAt": "2026-12-06"
+    },
+    "selected": false,
+    "topics": [],
+    "hidden": false
+  },
+  {
+    "id": "legacy:2023-survey-hallucination-large-2",
+    "title": "A Survey on Hallucination in Large Language Models: Principles, Taxonomy, Challenges, and Open Questions",
+    "authors": [
+      "Lei Huang",
+      "Weijiang Yu",
+      "Weitao Ma",
+      "Weihong Zhong",
+      "Zhangyin Feng",
+      "Haotian Wang",
+      "Qianglong Chen",
+      "Weihua Peng",
+      "Xiaocheng Feng",
+      "Bing Qin",
+      "Ting Liu"
+    ],
+    "year": 2023,
+    "month": null,
+    "type": "other",
+    "status": null,
+    "venue": "arXiv",
+    "location": null,
+    "links": {
+      "arxiv": null,
+      "pdf": null,
+      "doi": null,
+      "code": null,
+      "scholar": "https://scholar.google.com/scholar?q=%22A%20Survey%20on%20Hallucination%20in%20Large%20Language%20Models%3A%20Principles%2C%20Taxonomy%2C%20Challenges%2C%20and%20Open%20Questions%22"
+    },
+    "verified": false,
+    "bibtex": null,
+    "bibtexSource": null,
+    "selected": false,
+    "topics": [],
+    "hidden": false
+  },
+  {
+    "id": "legacy:2023-analogical-new-benchmark",
+    "title": "ANALOGICAL - A New Benchmark for Analogy of Long Text for Large Language Models",
+    "authors": [
+      "Thilini Wijesiriwardene",
+      "Ruwan Wickramarachchi",
+      "Bimal Gajera",
+      "S. Gowaikar",
+      "Chandan Gupta",
+      "Aman Chadha",
+      "A. Reganti",
+      "A. Sheth",
+      "Amitava Das"
+    ],
+    "year": 2023,
+    "month": null,
+    "type": "other",
+    "status": null,
+    "venue": "Proceedings of ACL 2023",
+    "location": null,
+    "links": {
+      "arxiv": null,
+      "pdf": null,
+      "doi": null,
+      "code": null,
+      "scholar": "https://scholar.google.com/scholar?q=%22ANALOGICAL%20-%20A%20New%20Benchmark%20for%20Analogy%20of%20Long%20Text%20for%20Large%20Language%20Models%22"
+    },
+    "verified": true,
+    "bibtex": null,
+    "bibtexSource": null,
+    "selected": false,
+    "topics": [],
+    "hidden": false
+  },
+  {
+    "id": "legacy:2023-counter-turing-test",
+    "title": "Counter Turing Test (CT2): AI-Generated Text Detection is Not as Easy as You May Think",
+    "authors": [
+      "Shreya Chakraborty",
+      "Aman Chadha",
+      "Aishwarya Sheth",
+      "Amitava Das"
+    ],
+    "year": 2023,
+    "month": null,
+    "type": "other",
+    "status": null,
+    "venue": "EMNLP 2023",
+    "location": null,
+    "links": {
+      "arxiv": null,
+      "pdf": "https://arxiv.org/pdf/2310.05030.pdf",
+      "doi": null,
+      "code": null,
+      "scholar": "https://scholar.google.com/scholar?q=%22Counter%20Turing%20Test%20(CT2)%3A%20AI-Generated%20Text%20Detection%20is%20Not%20as%20Easy%20as%20You%20May%20Think%22"
+    },
+    "verified": false,
+    "bibtex": null,
+    "bibtexSource": null,
+    "selected": false,
+    "topics": [],
+    "hidden": false
+  },
+  {
+    "id": "legacy:2023-exploring-relationship-between",
+    "title": "Exploring the Relationship between LLM Hallucinations and Prompt Linguistic Nuances: Readability, Formality, and Concreteness",
+    "authors": [
+      "Vipula Rawte",
+      "Prachi Priya",
+      "S. M Towhidul Islam Tonmoy",
+      "S M Mehedi Zaman",
+      "Amit Sheth",
+      "Amitava Das"
+    ],
+    "year": 2023,
+    "month": null,
+    "type": "preprint",
+    "status": "preprint",
+    "venue": "arXiv",
+    "location": null,
+    "links": {
+      "arxiv": "https://arxiv.org/abs/2309.11064",
+      "pdf": "https://arxiv.org/pdf/2309.11064",
+      "doi": null,
+      "code": null,
+      "scholar": "https://scholar.google.com/scholar?q=%22Exploring%20the%20Relationship%20between%20LLM%20Hallucinations%20and%20Prompt%20Linguistic%20Nuances%3A%20Readability%2C%20Formality%2C%20and%20Concreteness%22"
+    },
+    "verified": true,
+    "bibtex": "@misc{https://doi.org/10.48550/arxiv.2309.11064,\n  doi = {10.48550/ARXIV.2309.11064},\n  url = {https://arxiv.org/abs/2309.11064},\n  author = {Rawte, Vipula and Priya, Prachi and Tonmoy, S. M Towhidul Islam and Zaman, S M Mehedi and Sheth, Amit and Das, Amitava},\n  keywords = {Artificial Intelligence (cs.AI), FOS: Computer and information sciences, FOS: Computer and information sciences},\n  title = {Exploring the Relationship between LLM Hallucinations and Prompt Linguistic Nuances: Readability, Formality, and Concreteness},\n  publisher = {arXiv},\n  year = {2023},\n  copyright = {Creative Commons Attribution 4.0 International}\n}\n",
+    "bibtexSource": {
+      "name": "arXiv (DataCite DOI)",
+      "url": "https://doi.org/10.48550/arXiv.2309.11064",
+      "fetchedAt": "2026-12-06"
+    },
+    "selected": false,
+    "topics": [],
+    "hidden": false
+  },
+  {
+    "id": "legacy:2023-factify3m-benchmark-multimodal",
+    "title": "FACTIFY3M: A Benchmark for Multimodal Fact Verification with Explainability through 5W Question-Answering",
+    "authors": [
+      "Megha Chakraborty",
+      "Khushbu Pahwa",
+      "Anku Rani",
+      "Adarsh Mahor",
+      "Aditya Pakala",
+      "A. Sarkar",
+      "Harshit Dave",
+      "Ishan Paul",
+      "Janvita Reddy",
+      "Preethi Gurumurthy",
+      "G. Ritvik",
+      "Samahriti Mukherjee",
+      "Shreyas Chatterjee",
+      "Kinjal Sensharma",
+      "Dwip Dalal",
+      "S. Suryavardan",
+      "Shreyash Mishra",
+      "Parth Patwa",
+      "Aman Chadha",
+      "A. Sheth",
+      "Amitava Das"
+    ],
+    "year": 2023,
+    "month": null,
+    "type": "preprint",
+    "status": "preprint",
+    "venue": "arXiv",
+    "location": null,
+    "links": {
+      "arxiv": "https://arxiv.org/abs/2306.05523",
+      "pdf": "https://arxiv.org/pdf/2306.05523",
+      "doi": null,
+      "code": null,
+      "scholar": "https://scholar.google.com/scholar?q=%22FACTIFY3M%3A%20A%20benchmark%20for%20multimodal%20fact%20verification%20with%20explainability%20through%205W%20Question-Answering%22"
+    },
+    "verified": true,
+    "bibtex": "@misc{https://doi.org/10.48550/arxiv.2306.05523,\n  doi = {10.48550/ARXIV.2306.05523},\n  url = {https://arxiv.org/abs/2306.05523},\n  author = {Chakraborty, Megha and Pahwa, Khushbu and Rani, Anku and Chatterjee, Shreyas and Dalal, Dwip and Dave, Harshit and G, Ritvik and Gurumurthy, Preethi and Mahor, Adarsh and Mukherjee, Samahriti and Pakala, Aditya and Paul, Ishan and Reddy, Janvita and Sarkar, Arghya and Sensharma, Kinjal and Chadha, Aman and Sheth, Amit P. and Das, Amitava},\n  keywords = {Computation and Language (cs.CL), Artificial Intelligence (cs.AI), Computer Vision and Pattern Recognition (cs.CV), Multimedia (cs.MM), FOS: Computer and information sciences, FOS: Computer and information sciences},\n  title = {FACTIFY3M: A Benchmark for Multimodal Fact Verification with Explainability through 5W Question-Answering},\n  publisher = {arXiv},\n  year = {2023},\n  copyright = {Creative Commons Attribution 4.0 International}\n}\n",
+    "bibtexSource": {
+      "name": "arXiv (DataCite DOI)",
+      "url": "https://doi.org/10.48550/arXiv.2306.05523",
+      "fetchedAt": "2026-12-06"
+    },
+    "selected": false,
+    "topics": [],
+    "hidden": false
+  },
+  {
+    "id": "legacy:2023-restore-graph-embedding",
+    "title": "RESTORE: Graph Embedding Assessment Through Reconstruction",
+    "authors": [
+      "Hong Yung Yip",
+      "Chidaksh Ravuru",
+      "Neelabha Banerjee",
+      "Shashwat Jha",
+      "Amit Sheth",
+      "Aman Chadha",
+      "Amitava Das"
+    ],
+    "year": 2023,
+    "month": null,
+    "type": "preprint",
+    "status": "preprint",
+    "venue": "arXiv",
+    "location": null,
+    "links": {
+      "arxiv": "https://arxiv.org/abs/2308.14659",
+      "pdf": "https://arxiv.org/pdf/2308.14659",
+      "doi": null,
+      "code": null,
+      "scholar": "https://scholar.google.com/scholar?q=%22RESTORE%3A%20Graph%20Embedding%20Assessment%20Through%20Reconstruction%22"
+    },
+    "verified": true,
+    "bibtex": "@misc{https://doi.org/10.48550/arxiv.2308.14659,\n  doi = {10.48550/ARXIV.2308.14659},\n  url = {https://arxiv.org/abs/2308.14659},\n  author = {Yip, Hong Yung and Ravuru, Chidaksh and Banerjee, Neelabha and Jha, Shashwat and Sheth, Amit and Chadha, Aman and Das, Amitava},\n  keywords = {Machine Learning (cs.LG), FOS: Computer and information sciences, FOS: Computer and information sciences},\n  title = {RESTORE: Graph Embedding Assessment Through Reconstruction},\n  publisher = {arXiv},\n  year = {2023},\n  copyright = {Creative Commons Attribution 4.0 International}\n}\n",
+    "bibtexSource": {
+      "name": "arXiv (DataCite DOI)",
+      "url": "https://doi.org/10.48550/arXiv.2308.14659",
+      "fetchedAt": "2026-12-06"
+    },
+    "selected": false,
+    "topics": [],
+    "hidden": false
+  },
+  {
+    "id": "legacy:2023-sepsis-catch-lies",
+    "title": "SEPSIS: I Can Catch Your Lies - A New Paradigm for Deception Detection",
+    "authors": [
+      "Anku Rani",
+      "Dwip Dalal",
+      "Shreya Gautam",
+      "Pankaj Gupta",
+      "Vinija Jain",
+      "Aman Chadha",
+      "Amit Sheth",
+      "Amitava Das"
+    ],
+    "year": 2023,
+    "month": null,
+    "type": "preprint",
+    "status": "preprint",
+    "venue": "arXiv",
+    "location": null,
+    "links": {
+      "arxiv": "https://arxiv.org/abs/2312.00292",
+      "pdf": "https://arxiv.org/pdf/2312.00292",
+      "doi": null,
+      "code": null,
+      "scholar": "https://scholar.google.com/scholar?q=%22SEPSIS%3A%20I%20Can%20Catch%20Your%20Lies%20%E2%80%93%20A%20New%20Paradigm%20for%20Deception%20Detection%22"
+    },
+    "verified": true,
+    "bibtex": "@misc{https://doi.org/10.48550/arxiv.2312.00292,\n  doi = {10.48550/ARXIV.2312.00292},\n  url = {https://arxiv.org/abs/2312.00292},\n  author = {Rani, Anku and Dalal, Dwip and Gautam, Shreya and Gupta, Pankaj and Jain, Vinija and Chadha, Aman and Sheth, Amit and Das, Amitava},\n  keywords = {Computation and Language (cs.CL), FOS: Computer and information sciences, FOS: Computer and information sciences},\n  title = {SEPSIS: I Can Catch Your Lies -- A New Paradigm for Deception Detection},\n  publisher = {arXiv},\n  year = {2023},\n  copyright = {Creative Commons Attribution 4.0 International}\n}\n",
+    "bibtexSource": {
+      "name": "arXiv (DataCite DOI)",
+      "url": "https://doi.org/10.48550/arXiv.2312.00292",
+      "fetchedAt": "2026-12-06"
+    },
+    "selected": false,
+    "topics": [],
+    "hidden": false
+  },
+  {
+    "id": "legacy:2022-fake-spreader-narcissist",
+    "title": "Fake spreader is narcissist; Real spreader is Machiavellian prediction of fake news diffusion using psycho-sociological facets",
+    "authors": [
+      "Srinivas P.Y.K.L.",
+      "Amitava Das",
+      "Viswanath Pulabaigari"
+    ],
+    "year": 2022,
+    "month": 11,
+    "type": "journal",
+    "status": "published",
+    "venue": "Expert Systems with Applications",
+    "location": null,
+    "links": {
+      "arxiv": null,
+      "pdf": null,
+      "doi": "https://doi.org/10.1016/j.eswa.2022.117952",
+      "code": null,
+      "scholar": "https://scholar.google.com/scholar?q=%22Fake%20spreader%20is%20narcissist%3B%20Real%20spreader%20is%20Machiavellian%20prediction%20of%20fake%20news%20diffusion%20using%20psycho-sociological%20facets%22"
+    },
+    "verified": true,
+    "bibtex": " @article{P_Y_K_L__2022, title={Fake spreader is narcissist; Real spreader is Machiavellian prediction of fake news diffusion using psycho-sociological facets}, volume={207}, ISSN={0957-4174}, url={http://dx.doi.org/10.1016/j.eswa.2022.117952}, DOI={10.1016/j.eswa.2022.117952}, journal={Expert Systems with Applications}, publisher={Elsevier BV}, author={P.Y.K.L., Srinivas and Das, Amitava and Pulabaigari, Viswanath}, year={2022}, month=Nov, pages={117952} }\n",
+    "bibtexSource": {
+      "name": "Crossref / publisher DOI",
+      "url": "https://doi.org/10.1016/j.eswa.2022.117952",
+      "fetchedAt": "2026-12-06"
+    },
+    "selected": false,
+    "topics": [],
+    "hidden": false
+  },
+  {
+    "id": "legacy:2021-hate-new-infodemic",
+    "title": "Hate is the New Infodemic: A Topic-aware Modeling of Hate Speech Diffusion on Twitter",
+    "authors": [
+      "Sarah Masud",
+      "Subhabrata Dutta",
+      "Sakshi Makkar",
+      "Chhavi Jain",
+      "Vikram Goyal",
+      "Amitava Das",
+      "Tanmoy Chakraborty"
+    ],
+    "year": 2021,
+    "month": 4,
+    "type": "conference",
+    "status": "published",
+    "venue": "2021 IEEE 37th International Conference on Data Engineering (ICDE)",
+    "location": null,
+    "links": {
+      "arxiv": "https://arxiv.org/abs/2010.04377",
+      "pdf": "https://arxiv.org/pdf/2010.04377",
+      "doi": "https://doi.org/10.1109/icde51399.2021.00050",
+      "code": null,
+      "scholar": "https://scholar.google.com/scholar?q=%22Hate%20is%20the%20New%20Infodemic%3A%20A%20Topic-aware%20Modeling%20of%20Hate%20Speech%20Diffusion%20on%20Twitter%22"
+    },
+    "verified": true,
+    "bibtex": " @inproceedings{Masud_2021, title={Hate is the New Infodemic: A Topic-aware Modeling of Hate Speech Diffusion on Twitter}, url={http://dx.doi.org/10.1109/ICDE51399.2021.00050}, DOI={10.1109/icde51399.2021.00050}, booktitle={2021 IEEE 37th International Conference on Data Engineering (ICDE)}, publisher={IEEE}, author={Masud, Sarah and Dutta, Subhabrata and Makkar, Sakshi and Jain, Chhavi and Goyal, Vikram and Das, Amitava and Chakraborty, Tanmoy}, year={2021}, month=Apr, pages={504–515} }\n",
+    "bibtexSource": {
+      "name": "Crossref / publisher DOI",
+      "url": "https://doi.org/10.1109/ICDE51399.2021.00050",
+      "fetchedAt": "2026-12-06"
+    },
+    "selected": false,
+    "topics": [],
+    "hidden": false
+  },
+  {
+    "id": "legacy:2022-memotion-analysis-through",
+    "title": "Memotion Analysis through the Lens of Joint Embedding",
+    "authors": [
+      "Nethra Gunti",
+      "Sathyanarayanan Ramamoorthy",
+      "Parth Patwa",
+      "Amitava Das"
+    ],
+    "year": 2021,
+    "month": null,
+    "type": "preprint",
+    "status": "preprint",
+    "venue": "arXiv",
+    "location": null,
+    "links": {
+      "arxiv": "https://arxiv.org/abs/2111.07074",
+      "pdf": "https://arxiv.org/pdf/2111.07074",
+      "doi": null,
+      "code": null,
+      "scholar": "https://scholar.google.com/scholar?q=%22Memotion%20Analysis%20through%20the%20Lens%20of%20Joint%20Embedding%22"
+    },
+    "verified": true,
+    "bibtex": "@misc{https://doi.org/10.48550/arxiv.2111.07074,\n  doi = {10.48550/ARXIV.2111.07074},\n  url = {https://arxiv.org/abs/2111.07074},\n  author = {Gunti, Nethra and Ramamoorthy, Sathyanarayanan and Patwa, Parth and Das, Amitava},\n  keywords = {Machine Learning (cs.LG), Artificial Intelligence (cs.AI), Computation and Language (cs.CL), Computer Vision and Pattern Recognition (cs.CV), FOS: Computer and information sciences, FOS: Computer and information sciences},\n  title = {Memotion Analysis through the Lens of Joint Embedding},\n  publisher = {arXiv},\n  year = {2021},\n  copyright = {Creative Commons Attribution 4.0 International}\n}\n",
+    "bibtexSource": {
+      "name": "arXiv (DataCite DOI)",
+      "url": "https://doi.org/10.48550/arXiv.2111.07074",
+      "fetchedAt": "2026-12-06"
+    },
+    "selected": false,
+    "topics": [],
+    "hidden": false
+  },
+  {
+    "id": "legacy:2022-pesto-switching-point",
+    "title": "PESTO: Switching Point based Dynamic and Relative Positional Encoding for Code-Mixed Languages",
+    "authors": [
+      "Mohsin Ali",
+      "Kandukuri Sai Teja",
+      "Sumanth Manduru",
+      "Parth Patwa",
+      "Amitava Das"
+    ],
+    "year": 2021,
+    "month": null,
+    "type": "preprint",
+    "status": "preprint",
+    "venue": "arXiv",
+    "location": null,
+    "links": {
+      "arxiv": "https://arxiv.org/abs/2111.06599",
+      "pdf": "https://arxiv.org/pdf/2111.06599",
+      "doi": null,
+      "code": null,
+      "scholar": "https://scholar.google.com/scholar?q=%22PESTO%3A%20Switching%20Point-Based%20Dynamic%20and%20Relative%20Positional%20Encoding%20for%20Code-Mixed%20Languages%22"
+    },
+    "verified": true,
+    "bibtex": "@misc{https://doi.org/10.48550/arxiv.2111.06599,\n  doi = {10.48550/ARXIV.2111.06599},\n  url = {https://arxiv.org/abs/2111.06599},\n  author = {Ali, Mohsin and Teja, Kandukuri Sai and Manduru, Sumanth and Patwa, Parth and Das, Amitava},\n  keywords = {Computation and Language (cs.CL), Artificial Intelligence (cs.AI), Machine Learning (cs.LG), FOS: Computer and information sciences, FOS: Computer and information sciences},\n  title = {PESTO: Switching Point based Dynamic and Relative Positional Encoding for Code-Mixed Languages},\n  publisher = {arXiv},\n  year = {2021},\n  copyright = {Creative Commons Attribution 4.0 International}\n}\n",
+    "bibtexSource": {
+      "name": "arXiv (DataCite DOI)",
+      "url": "https://doi.org/10.48550/arXiv.2111.06599",
+      "fetchedAt": "2026-12-06"
+    },
+    "selected": false,
+    "topics": [],
+    "hidden": false
+  },
+  {
+    "id": "legacy:2021-ranking-event-focused",
+    "title": "Ranking of Event-focused English Tweets Based on Relevance and Informativeness",
+    "authors": [
+      "D. Rudrapal",
+      "A. Das",
+      "B. Bhattacharya"
+    ],
+    "year": 2021,
+    "month": null,
+    "type": "other",
+    "status": null,
+    "venue": "Computing and Systems",
+    "location": null,
+    "links": {
+      "arxiv": null,
+      "pdf": null,
+      "doi": "https://doi.org/10.13053/cys-23-2-3011",
+      "code": null,
+      "scholar": "https://scholar.google.com/scholar?q=%22Ranking%20of%20Event-focused%20English%20Tweets%20Based%20on%20Relevance%20and%20Informativeness%22"
+    },
+    "verified": false,
+    "bibtex": null,
+    "bibtexSource": null,
+    "selected": false,
+    "topics": [],
+    "hidden": false
+  },
+  {
+    "id": "legacy:2020-deep-learning-based",
+    "title": "Deep Learning Based Sentiment Analysis in a Code-Mixed English-Hindi and English-Bengali Social Media Corpus",
+    "authors": [
+      "Anupam Jamatia",
+      "Steve Durairaj Swamy",
+      "Björn Gambäck",
+      "Amitava Das",
+      "Swapan Debbarma"
+    ],
+    "year": 2020,
+    "month": 8,
+    "type": "journal",
+    "status": "published",
+    "venue": "International Journal on Artificial Intelligence Tools",
+    "location": null,
+    "links": {
+      "arxiv": null,
+      "pdf": null,
+      "doi": "https://doi.org/10.1142/s0218213020500141",
+      "code": null,
+      "scholar": "https://scholar.google.com/scholar?q=%22Deep%20Learning%20Based%20Sentiment%20Analysis%20in%20a%20Code-Mixed%20English-Hindi%20and%20English-Bengali%20Social%20Media%20Corpus%22"
+    },
+    "verified": true,
+    "bibtex": " @article{Jamatia_2020, title={Deep Learning Based Sentiment Analysis in a Code-Mixed English-Hindi and English-Bengali Social Media Corpus}, volume={29}, ISSN={1793-6349}, url={http://dx.doi.org/10.1142/s0218213020500141}, DOI={10.1142/s0218213020500141}, number={05}, journal={International Journal on Artificial Intelligence Tools}, publisher={World Scientific Pub Co Pte Lt}, author={Jamatia, Anupam and Swamy, Steve Durairaj and Gambäck, Björn and Das, Amitava and Debbarma, Swapan}, year={2020}, month=Aug, pages={2050014} }\n",
+    "bibtexSource": {
+      "name": "Crossref / publisher DOI",
+      "url": "https://doi.org/10.1142/s0218213020500141",
+      "fetchedAt": "2026-12-06"
+    },
+    "selected": false,
+    "topics": [],
+    "hidden": false
+  },
+  {
+    "id": "legacy:2020-minority-positive-sampling",
+    "title": "Minority Positive Sampling for Switching Points - an Anecdote for the Code-Mixing Language Modeling",
+    "authors": [
+      "Arindam Chatterjere",
+      "Vineeth Guptha",
+      "Parul Chopra",
+      "Amitava Das"
+    ],
+    "year": 2020,
+    "month": 5,
+    "type": "conference",
+    "status": "published",
+    "venue": "Proceedings of the Twelfth Language Resources and Evaluation Conference",
+    "location": "Marseille, France",
+    "links": {
+      "arxiv": null,
+      "pdf": "https://aclanthology.org/2020.lrec-1.764.pdf",
+      "doi": null,
+      "code": null,
+      "scholar": "https://scholar.google.com/scholar?q=%22Minority%20Positive%20Sampling%20for%20Switching%20Points%20-%20an%20Anecdote%20for%20the%20Code-Mixing%20Language%20Modeling%22"
+    },
+    "verified": true,
+    "bibtex": "@inproceedings{chatterjere-etal-2020-minority,\n    title = \"Minority Positive Sampling for Switching Points - an Anecdote for the Code-Mixing Language Modeling\",\n    author = \"Chatterjere, Arindam  and\n      Guptha, Vineeth  and\n      Chopra, Parul  and\n      Das, Amitava\",\n    editor = \"Calzolari, Nicoletta  and\n      B{\\'e}chet, Fr{\\'e}d{\\'e}ric  and\n      Blache, Philippe  and\n      Choukri, Khalid  and\n      Cieri, Christopher  and\n      Declerck, Thierry  and\n      Goggi, Sara  and\n      Isahara, Hitoshi  and\n      Maegaard, Bente  and\n      Mariani, Joseph  and\n      Mazo, H{\\'e}l{\\`e}ne  and\n      Moreno, Asuncion  and\n      Odijk, Jan  and\n      Piperidis, Stelios\",\n    booktitle = \"Proceedings of the Twelfth Language Resources and Evaluation Conference\",\n    month = may,\n    year = \"2020\",\n    address = \"Marseille, France\",\n    publisher = \"European Language Resources Association\",\n    url = \"https://aclanthology.org/2020.lrec-1.764/\",\n    pages = \"6228--6236\",\n    language = \"eng\",\n    ISBN = \"979-10-95546-34-4\"\n}\n\n",
+    "bibtexSource": {
+      "name": "ACL Anthology",
+      "url": "https://aclanthology.org/2020.lrec-1.764.bib",
+      "fetchedAt": "2026-12-06"
+    },
+    "selected": false,
+    "topics": [],
+    "hidden": false
+  },
+  {
+    "id": "legacy:2019-new-approach-twitter",
+    "title": "A New Approach for Twitter Event Summarization Based on Sentence Identification and Partial Textual Entailment",
+    "authors": [
+      "Dwijen Rudrapal",
+      "Amitava Das",
+      "Baby Bhattacharya"
+    ],
+    "year": 2019,
+    "month": 10,
+    "type": "journal",
+    "status": "published",
+    "venue": "Computación y Sistemas",
+    "location": null,
+    "links": {
+      "arxiv": null,
+      "pdf": null,
+      "doi": "https://doi.org/10.13053/cys-23-3-3275",
+      "code": null,
+      "scholar": "https://scholar.google.com/scholar?q=%22A%20New%20Approach%20for%20Twitter%20Event%20Summarization%20Based%20on%20Sentence%20Identification%20and%20Partial%20Textual%20Entailment%22"
+    },
+    "verified": true,
+    "bibtex": " @article{Rudrapal_2019, title={A New Approach for Twitter Event Summarization Based on Sentence Identification and Partial Textual Entailment}, volume={23}, ISSN={1405-5546}, url={http://dx.doi.org/10.13053/cys-23-3-3275}, DOI={10.13053/cys-23-3-3275}, number={3}, journal={Computación y Sistemas}, publisher={Instituto Politecnico Nacional/Centro de Investigacion en Computacion}, author={Rudrapal, Dwijen and Das, Amitava and Bhattacharya, Baby}, year={2019}, month=Oct }\n",
+    "bibtexSource": {
+      "name": "Crossref / publisher DOI",
+      "url": "https://doi.org/10.13053/cys-23-3-3275",
+      "fetchedAt": "2026-12-06"
+    },
+    "selected": false,
+    "topics": [],
+    "hidden": false
+  },
+  {
+    "id": "legacy:2019-deep-semantic-role",
+    "title": "Deep Semantic Role Labeling for Tweets using 5W1H: Who, What, When, Where, Why and How",
+    "authors": [
+      "K. Chakma",
+      "Amitava Das",
+      "Swapan Debbarma"
+    ],
+    "year": 2019,
+    "month": 10,
+    "type": "journal",
+    "status": "published",
+    "venue": "Computación y Sistemas",
+    "location": null,
+    "links": {
+      "arxiv": null,
+      "pdf": null,
+      "doi": "https://doi.org/10.13053/cys-23-3-3253",
+      "code": null,
+      "scholar": "https://scholar.google.com/scholar?q=%22Deep%20Semantic%20Role%20Labeling%20for%20Tweets%20using%205W1H%3A%20Who%2C%20What%2C%20When%2C%20Where%2C%20Why%20and%20How%22"
+    },
+    "verified": true,
+    "bibtex": " @article{Chakma_2019, title={Deep Semantic Role Labeling for Tweets using 5W1H: Who, What, When, Where, Why and How}, volume={23}, ISSN={1405-5546}, url={http://dx.doi.org/10.13053/cys-23-3-3253}, DOI={10.13053/cys-23-3-3253}, number={3}, journal={Computación y Sistemas}, publisher={Instituto Politecnico Nacional/Centro de Investigacion en Computacion}, author={Chakma, K. and Das, Amitava and Debbarma, Swapan}, year={2019}, month=Oct }\n",
+    "bibtexSource": {
+      "name": "Crossref / publisher DOI",
+      "url": "https://doi.org/10.13053/cys-23-3-3253",
+      "fetchedAt": "2026-12-06"
+    },
+    "selected": false,
+    "topics": [],
+    "hidden": false
+  },
+  {
+    "id": "legacy:2019-understanding-psycho-sociological",
+    "title": "Understanding the Psycho-Sociological Facets of Homophily in Social Network Communities",
+    "authors": [
+      "R. Sudhesh Solomon",
+      "Srinivas PYKL",
+      "Amitava Das",
+      "Bjorn Gamback",
+      "Tanmoy Chakraborty"
+    ],
+    "year": 2019,
+    "month": 5,
+    "type": "journal",
+    "status": "published",
+    "venue": "IEEE Computational Intelligence Magazine",
+    "location": null,
+    "links": {
+      "arxiv": null,
+      "pdf": null,
+      "doi": "https://doi.org/10.1109/mci.2019.2901084",
+      "code": null,
+      "scholar": "https://scholar.google.com/scholar?q=%22Understanding%20the%20Psycho-Sociological%20Facets%20of%20Homophily%20in%20Social%20Network%20Communities%22"
+    },
+    "verified": true,
+    "bibtex": " @article{Solomon_2019, title={Understanding the Psycho-Sociological Facets of Homophily in Social Network Communities}, volume={14}, ISSN={1556-6048}, url={http://dx.doi.org/10.1109/MCI.2019.2901084}, DOI={10.1109/mci.2019.2901084}, number={2}, journal={IEEE Computational Intelligence Magazine}, publisher={Institute of Electrical and Electronics Engineers (IEEE)}, author={Solomon, R. Sudhesh and PYKL, Srinivas and Das, Amitava and Gamback, Bjorn and Chakraborty, Tanmoy}, year={2019}, month=May, pages={28–40} }\n",
+    "bibtexSource": {
+      "name": "Crossref / publisher DOI",
+      "url": "https://doi.org/10.1109/MCI.2019.2901084",
+      "fetchedAt": "2026-12-06"
+    },
+    "selected": false,
+    "topics": [],
+    "hidden": false
+  },
+  {
+    "id": "legacy:2019-recognition-partial-textual",
+    "title": "Recognition of Partial Textual Entailment for Indian Social Media Text",
+    "authors": [
+      "Dwijen Rudrapal",
+      "Amitava Das",
+      "Baby Bhattacharya"
+    ],
+    "year": 2019,
+    "month": 3,
+    "type": "journal",
+    "status": "published",
+    "venue": "Computación y Sistemas",
+    "location": null,
+    "links": {
+      "arxiv": null,
+      "pdf": null,
+      "doi": "https://doi.org/10.13053/cys-23-1-2816",
+      "code": null,
+      "scholar": "https://scholar.google.com/scholar?q=%22Recognition%20of%20Partial%20Textual%20Entailment%20for%20Indian%20Social%20Media%20Text%22"
+    },
+    "verified": true,
+    "bibtex": " @article{Rudrapal_2019, title={Recognition of Partial Textual Entailment for Indian Social Media Text}, volume={23}, ISSN={1405-5546}, url={http://dx.doi.org/10.13053/CYS-23-1-2816}, DOI={10.13053/cys-23-1-2816}, number={1}, journal={Computación y Sistemas}, publisher={Instituto Politecnico Nacional/Centro de Investigacion en Computacion}, author={Rudrapal, Dwijen and Das, Amitava and Bhattacharya, Baby}, year={2019}, month=Mar }\n",
+    "bibtexSource": {
+      "name": "Crossref / publisher DOI",
+      "url": "https://doi.org/10.13053/CYS-23-1-2816",
+      "fetchedAt": "2026-12-06"
+    },
+    "selected": false,
+    "topics": [],
+    "hidden": false
+  },
+  {
+    "id": "legacy:2018-5w1h-based-annotation",
+    "title": "A 5W1H Based Annotation Scheme for Semantic Role Labeling of English Tweets",
+    "authors": [
+      "Kunal Chakma",
+      "Amitava Das"
+    ],
+    "year": 2018,
+    "month": 9,
+    "type": "journal",
+    "status": "published",
+    "venue": "Computación y Sistemas",
+    "location": null,
+    "links": {
+      "arxiv": null,
+      "pdf": null,
+      "doi": "https://doi.org/10.13053/cys-22-3-3016",
+      "code": null,
+      "scholar": "https://scholar.google.com/scholar?q=%22A%205W1H%20Based%20Annotation%20Scheme%20for%20Semantic%20Role%20Labeling%20of%20English%20Tweets%22"
+    },
+    "verified": true,
+    "bibtex": " @article{Chakma_2018, title={A 5W1H Based Annotation Scheme for Semantic Role Labeling of English Tweets}, volume={22}, ISSN={1405-5546}, url={http://dx.doi.org/10.13053/CYS-22-3-3016}, DOI={10.13053/cys-22-3-3016}, number={3}, journal={Computación y Sistemas}, publisher={Instituto Politecnico Nacional/Centro de Investigacion en Computacion}, author={Chakma, Kunal and Das, Amitava}, year={2018}, month=Sept }\n",
+    "bibtexSource": {
+      "name": "Crossref / publisher DOI",
+      "url": "https://doi.org/10.13053/CYS-22-3-3016",
+      "fetchedAt": "2026-12-06"
+    },
+    "selected": false,
+    "topics": [],
+    "hidden": false
+  },
+  {
+    "id": "legacy:2018-semantic-role-labeling",
+    "title": "Semantic Role Labeling of English Tweets",
+    "authors": [
+      "Dwijen Rudrapal",
+      "Amitava Das"
+    ],
+    "year": 2018,
+    "month": 9,
+    "type": "journal",
+    "status": "published",
+    "venue": "Computación y Sistemas",
+    "location": null,
+    "links": {
+      "arxiv": null,
+      "pdf": null,
+      "doi": "https://doi.org/10.13053/cys-22-3-3035",
+      "code": null,
+      "scholar": "https://scholar.google.com/scholar?q=%22Semantic%20Role%20Labeling%20of%20English%20Tweets%22"
+    },
+    "verified": true,
+    "bibtex": " @article{Rudrapal_2018, title={Semantic Role Labeling of English Tweets}, volume={22}, ISSN={1405-5546}, url={http://dx.doi.org/10.13053/CYS-22-3-3035}, DOI={10.13053/cys-22-3-3035}, number={3}, journal={Computación y Sistemas}, publisher={Instituto Politecnico Nacional/Centro de Investigacion en Computacion}, author={Rudrapal, Dwijen and Das, Amitava}, year={2018}, month=Sept }\n",
+    "bibtexSource": {
+      "name": "Crossref / publisher DOI",
+      "url": "https://doi.org/10.13053/CYS-22-3-3035",
+      "fetchedAt": "2026-12-06"
+    },
+    "selected": false,
+    "topics": [],
+    "hidden": false
+  },
+  {
+    "id": "legacy:2018-revealing-psycholinguistic-dimensions",
+    "title": "Revealing Psycholinguistic Dimensions of Communities in Social Networks",
+    "authors": [
+      "Tushar Maheshwari",
+      "Aishwarya N. Reganti",
+      "Upendra Kumar",
+      "Tanmoy Chakraborty",
+      "Amitava Das"
+    ],
+    "year": 2018,
+    "month": 7,
+    "type": "journal",
+    "status": "published",
+    "venue": "IEEE Intelligent Systems",
+    "location": null,
+    "links": {
+      "arxiv": null,
+      "pdf": null,
+      "doi": "https://doi.org/10.1109/mis.2018.111144400",
+      "code": null,
+      "scholar": "https://scholar.google.com/scholar?q=%22Revealing%20Psycholinguistic%20Dimensions%20of%20Communities%20in%20Social%20Networks%22"
+    },
+    "verified": true,
+    "bibtex": " @article{Maheshwari_2018, title={Revealing Psycholinguistic Dimensions of Communities in Social Networks}, volume={33}, ISSN={1941-1294}, url={http://dx.doi.org/10.1109/MIS.2018.111144400}, DOI={10.1109/mis.2018.111144400}, number={4}, journal={IEEE Intelligent Systems}, publisher={Institute of Electrical and Electronics Engineers (IEEE)}, author={Maheshwari, Tushar and Reganti, Aishwarya N. and Kumar, Upendra and Chakraborty, Tanmoy and Das, Amitava}, year={2018}, month=July, pages={36–48} }\n",
+    "bibtexSource": {
+      "name": "Crossref / publisher DOI",
+      "url": "https://doi.org/10.1109/MIS.2018.111144400",
+      "fetchedAt": "2026-12-06"
+    },
+    "selected": false,
+    "topics": [],
+    "hidden": false
+  },
+  {
+    "id": "legacy:2018-consonant-vowel-sequences",
+    "title": "Consonant-Vowel Sequences as Subword Units for Code-Mixed Languages",
+    "authors": [
+      "Upendra Kumar",
+      "Vishal Singh",
+      "Chris Andrew",
+      "Santhoshini Reddy",
+      "Amitava Das"
+    ],
+    "year": 2018,
+    "month": 4,
+    "type": "journal",
+    "status": "published",
+    "venue": "Proceedings of the AAAI Conference on Artificial Intelligence",
+    "location": null,
+    "links": {
+      "arxiv": null,
+      "pdf": null,
+      "doi": "https://doi.org/10.1609/aaai.v32i1.12193",
+      "code": null,
+      "scholar": "https://scholar.google.com/scholar?q=%22Consonant-Vowel%20Sequences%20as%20Subword%20Units%20for%20Code-Mixed%20Languages%22"
+    },
+    "verified": true,
+    "bibtex": " @article{Kumar_2018, title={Consonant-Vowel Sequences as Subword Units for Code-Mixed Languages}, volume={32}, ISSN={2159-5399}, url={http://dx.doi.org/10.1609/aaai.v32i1.12193}, DOI={10.1609/aaai.v32i1.12193}, number={1}, journal={Proceedings of the AAAI Conference on Artificial Intelligence}, publisher={Association for the Advancement of Artificial Intelligence (AAAI)}, author={Kumar, Upendra and Singh, Vishal and Andrew, Chris and Reddy, Santhoshini and Das, Amitava}, year={2018}, month=Apr }\n",
+    "bibtexSource": {
+      "name": "Crossref / publisher DOI",
+      "url": "https://doi.org/10.1609/aaai.v32i1.12193",
+      "fetchedAt": "2026-12-06"
+    },
+    "selected": false,
+    "topics": [],
+    "hidden": false
+  },
+  {
+    "id": "legacy:2019-deep-learning-based",
+    "title": "Deep Learning-Based Language Identification in English-Hindi-Bengali Code-Mixed Social Media Corpora",
+    "authors": [
+      "Anupam Jamatia",
+      "Amitava Das",
+      "Björn Gambäck"
+    ],
+    "year": 2018,
+    "month": 3,
+    "type": "journal",
+    "status": "published",
+    "venue": "Journal of Intelligent Systems",
+    "location": null,
+    "links": {
+      "arxiv": null,
+      "pdf": null,
+      "doi": "https://doi.org/10.1515/jisys-2017-0440",
+      "code": null,
+      "scholar": "https://scholar.google.com/scholar?q=%22Deep%20Learning-Based%20Language%20Identification%20in%20English-Hindi-Bengali%20Code-Mixed%20Social%20Media%20Corpora%22"
+    },
+    "verified": true,
+    "bibtex": " @article{Jamatia_2018, title={Deep Learning-Based Language Identification in English-Hindi-Bengali Code-Mixed Social Media Corpora}, volume={28}, ISSN={0334-1860}, url={http://dx.doi.org/10.1515/jisys-2017-0440}, DOI={10.1515/jisys-2017-0440}, number={3}, journal={Journal of Intelligent Systems}, publisher={Walter de Gruyter GmbH}, author={Jamatia, Anupam and Das, Amitava and Gambäck, Björn}, year={2018}, month=Mar, pages={399–408} }\n",
+    "bibtexSource": {
+      "name": "Crossref / publisher DOI",
+      "url": "https://doi.org/10.1515/jisys-2017-0440",
+      "fetchedAt": "2026-12-06"
+    },
+    "selected": false,
+    "topics": [],
+    "hidden": false
+  },
+  {
+    "id": "legacy:2018-friends-family-choose",
+    "title": "Friends are the family we choose - Understanding the Psycho-Sociological Homophilic Nature amongst Friends, Relatives, and Colleagues in Twitter",
+    "authors": [
+      "S. Solomon",
+      "S. P. Y. K. L. Srinivas",
+      "A. Das",
+      "T. Chakraborty",
+      "B. Gambäck"
+    ],
+    "year": 2018,
+    "month": null,
+    "type": "other",
+    "status": null,
+    "venue": "IEEE Computational Intelligence Magazine",
+    "location": null,
+    "links": {
+      "arxiv": null,
+      "pdf": null,
+      "doi": null,
+      "code": null,
+      "scholar": "https://scholar.google.com/scholar?q=%22Friends%20are%20the%20family%20we%20choose%20-%20Understanding%20the%20Psycho-Sociological%20Homophilic%20Nature%20amongst%20Friends%2C%20Relatives%2C%20and%20Colleagues%20in%20Twitter%22"
+    },
+    "verified": false,
+    "bibtex": null,
+    "bibtexSource": null,
+    "selected": false,
+    "topics": [],
+    "hidden": false
+  },
+  {
+    "id": "legacy:2018-semantic-role-labelling",
+    "title": "Semantic Role Labelling of English Tweets",
+    "authors": [
+      "D. Rudrapal",
+      "A. Das"
+    ],
+    "year": 2018,
+    "month": null,
+    "type": "other",
+    "status": null,
+    "venue": "Computing and Systems",
+    "location": null,
+    "links": {
+      "arxiv": null,
+      "pdf": null,
+      "doi": "https://doi.org/10.13053/cys-22-3-3035",
+      "code": null,
+      "scholar": "https://scholar.google.com/scholar?q=%22Semantic%20Role%20Labelling%20of%20English%20Tweets%22"
+    },
+    "verified": false,
+    "bibtex": null,
+    "bibtexSource": null,
+    "selected": false,
+    "topics": [],
+    "hidden": false
+  },
+  {
+    "id": "legacy:2018-understanding-selectional-preferences",
+    "title": "Understanding the Selectional Preferences of the Twitter Mentions Network",
+    "authors": [
+      "R. Solomon",
+      "Pykl Srinivas",
+      "Abhay Narayan",
+      "Amitava Das"
+    ],
+    "year": 2018,
+    "month": null,
+    "type": "other",
+    "status": null,
+    "venue": "International Journal of Computer and Information Engineering",
+    "location": null,
+    "links": {
+      "arxiv": null,
+      "pdf": null,
+      "doi": null,
+      "code": null,
+      "scholar": "https://scholar.google.com/scholar?q=%22Understanding%20the%20Selectional%20Preferences%20of%20the%20Twitter%20Mentions%20Network%22"
+    },
+    "verified": true,
+    "bibtex": null,
+    "bibtexSource": null,
+    "selected": false,
+    "topics": [],
+    "hidden": false
+  },
+  {
+    "id": "legacy:2018-inducing-personalities-values",
+    "title": "Inducing Personalities and Values from Language Use in Social Network Communities",
+    "authors": [
+      "Upendra Kumar",
+      "Aishwarya N. Reganti",
+      "Tushar Maheshwari",
+      "Tanmoy Chakroborty",
+      "Björn Gambäck",
+      "Amitava Das"
+    ],
+    "year": 2017,
+    "month": 9,
+    "type": "journal",
+    "status": "published",
+    "venue": "Information Systems Frontiers",
+    "location": null,
+    "links": {
+      "arxiv": null,
+      "pdf": null,
+      "doi": "https://doi.org/10.1007/s10796-017-9793-8",
+      "code": null,
+      "scholar": "https://scholar.google.com/scholar?q=%22Inducing%20Personalities%20and%20Values%20from%20Language%20Use%20in%20Social%20Network%20Communities%22"
+    },
+    "verified": true,
+    "bibtex": " @article{Kumar_2017, title={Inducing Personalities and Values from Language Use in Social Network Communities}, volume={20}, ISSN={1572-9419}, url={http://dx.doi.org/10.1007/s10796-017-9793-8}, DOI={10.1007/s10796-017-9793-8}, number={6}, journal={Information Systems Frontiers}, publisher={Springer Science and Business Media LLC}, author={Kumar, Upendra and Reganti, Aishwarya N. and Maheshwari, Tushar and Chakroborty, Tanmoy and Gambäck, Björn and Das, Amitava}, year={2017}, month=Sept, pages={1219–1240} }\n",
+    "bibtexSource": {
+      "name": "Crossref / publisher DOI",
+      "url": "https://doi.org/10.1007/s10796-017-9793-8",
+      "fetchedAt": "2026-12-06"
+    },
+    "selected": false,
+    "topics": [],
+    "hidden": false
+  },
+  {
+    "id": "legacy:2017-semantic-interpretation-social",
+    "title": "Semantic Interpretation of Social Network Communities",
+    "authors": [
+      "Tushar Maheshwari",
+      "Aishwarya Reganti",
+      "Upendra Kumar",
+      "Tanmoy Chakraborty",
+      "Amitava Das"
+    ],
+    "year": 2017,
+    "month": 2,
+    "type": "journal",
+    "status": "published",
+    "venue": "Proceedings of the AAAI Conference on Artificial Intelligence",
+    "location": null,
+    "links": {
+      "arxiv": null,
+      "pdf": null,
+      "doi": "https://doi.org/10.1609/aaai.v31i1.11078",
+      "code": null,
+      "scholar": "https://scholar.google.com/scholar?q=%22Semantic%20Interpretation%20of%20Social%20Network%20Communities%22"
+    },
+    "verified": true,
+    "bibtex": " @article{Maheshwari_2017, title={Semantic Interpretation of Social Network Communities}, volume={31}, ISSN={2159-5399}, url={http://dx.doi.org/10.1609/aaai.v31i1.11078}, DOI={10.1609/aaai.v31i1.11078}, number={1}, journal={Proceedings of the AAAI Conference on Artificial Intelligence}, publisher={Association for the Advancement of Artificial Intelligence (AAAI)}, author={Maheshwari, Tushar and Reganti, Aishwarya and Kumar, Upendra and Chakraborty, Tanmoy and Das, Amitava}, year={2017}, month=Feb }\n",
+    "bibtexSource": {
+      "name": "Crossref / publisher DOI",
+      "url": "https://doi.org/10.1609/aaai.v31i1.11078",
+      "fetchedAt": "2026-12-06"
+    },
+    "selected": false,
+    "topics": [],
+    "hidden": false
+  },
+  {
+    "id": "legacy:2017-socio-ethnic-ingredients",
+    "title": "Socio-Ethnic Ingredients of Social Network Communities",
+    "authors": [
+      "Tushar Maheshwari",
+      "Aishwarya N. Reganti",
+      "Tanmoy Chakraborty",
+      "Amitava Das"
+    ],
+    "year": 2017,
+    "month": 2,
+    "type": "conference",
+    "status": "published",
+    "venue": "Companion of the 2017 ACM Conference on Computer Supported Cooperative Work and Social Computing",
+    "location": null,
+    "links": {
+      "arxiv": null,
+      "pdf": null,
+      "doi": "https://doi.org/10.1145/3022198.3026322",
+      "code": null,
+      "scholar": "https://scholar.google.com/scholar?q=%22Socio-Ethnic%20Ingredients%20of%20Social%20Network%20Communities%22"
+    },
+    "verified": true,
+    "bibtex": " @inproceedings{Maheshwari_2017, series={CSCW ’17}, title={Socio-Ethnic Ingredients of Social Network Communities}, url={http://dx.doi.org/10.1145/3022198.3026322}, DOI={10.1145/3022198.3026322}, booktitle={Companion of the 2017 ACM Conference on Computer Supported Cooperative Work and Social Computing}, publisher={ACM}, author={Maheshwari, Tushar and Reganti, Aishwarya N. and Chakraborty, Tanmoy and Das, Amitava}, year={2017}, month=Feb, pages={235–238}, collection={CSCW ’17} }\n",
+    "bibtexSource": {
+      "name": "Crossref / publisher DOI",
+      "url": "https://doi.org/10.1145/3022198.3026322",
+      "fetchedAt": "2026-12-06"
+    },
+    "selected": false,
+    "topics": [],
+    "hidden": false
+  },
+  {
+    "id": "legacy:2017-societal-sentiment-analysis",
+    "title": "A Societal Sentiment Analysis: Predicting the Values and Ethics of Individuals by Analyzing Social Media Content",
+    "authors": [
+      "T. Maheshwari",
+      "A. N. Reganti",
+      "S. Gupta",
+      "A. Jamatia",
+      "U. Kumar",
+      "B. Gambäck",
+      "A. Das"
+    ],
+    "year": 2017,
+    "month": null,
+    "type": "other",
+    "status": null,
+    "venue": "EACL 2017",
+    "location": null,
+    "links": {
+      "arxiv": null,
+      "pdf": null,
+      "doi": null,
+      "code": null,
+      "scholar": "https://scholar.google.com/scholar?q=%22A%20Societal%20Sentiment%20Analysis%3A%20Predicting%20the%20Values%20and%20Ethics%20of%20Individuals%20by%20Analyzing%20Social%20Media%20Content%22"
+    },
+    "verified": false,
+    "bibtex": null,
+    "bibtexSource": null,
+    "selected": false,
+    "topics": [],
+    "hidden": false
+  },
+  {
+    "id": "legacy:2017-mining-human-psycholinguistic",
+    "title": "Mining Human Psycholinguistic Behavior from Social Media",
+    "authors": [
+      "T. Maheshwari",
+      "A. Reganti",
+      "U. Kumar",
+      "A. Das",
+      "T. Chakraborty",
+      "B. Gambäck"
+    ],
+    "year": 2017,
+    "month": null,
+    "type": "other",
+    "status": null,
+    "venue": "Information Systems Frontier",
+    "location": null,
+    "links": {
+      "arxiv": null,
+      "pdf": null,
+      "doi": "https://doi.org/10.1007/s10796-016-9692-3",
+      "code": null,
+      "scholar": "https://scholar.google.com/scholar?q=%22Mining%20Human%20Psycholinguistic%20Behavior%20from%20Social%20Media%22"
+    },
+    "verified": false,
+    "bibtex": null,
+    "bibtexSource": null,
+    "selected": false,
+    "topics": [],
+    "hidden": false
+  },
+  {
+    "id": "legacy:2017-quotology-reading-between",
+    "title": "Quotology - Reading Between the Lines of Quotations",
+    "authors": [
+      "Dwijen Rudrapal",
+      "Amitava Das",
+      "B. Bhattacharya"
+    ],
+    "year": 2017,
+    "month": null,
+    "type": "chapter",
+    "status": "published",
+    "venue": "Natural Language Processing and Information Systems 2017",
+    "location": null,
+    "links": {
+      "arxiv": null,
+      "pdf": null,
+      "doi": "https://doi.org/10.1007/978-3-319-59569-6_37",
+      "code": null,
+      "scholar": "https://scholar.google.com/scholar?q=%22Quotology%20-%20Reading%20Between%20the%20Lines%20of%20Quotations%22"
+    },
+    "verified": true,
+    "bibtex": " @inbook{Rudrapal_2017, title={Quotology - Reading Between the Lines of Quotations}, ISBN={9783319595696}, ISSN={1611-3349}, url={http://dx.doi.org/10.1007/978-3-319-59569-6_37}, DOI={10.1007/978-3-319-59569-6_37}, booktitle={Natural Language Processing and Information Systems}, publisher={Springer International Publishing}, author={Rudrapal, Dwijen and Das, Amitava and Bhattacharya, B.}, year={2017}, pages={292–296} }\n",
+    "bibtexSource": {
+      "name": "Crossref / publisher DOI",
+      "url": "https://doi.org/10.1007/978-3-319-59569-6_37",
+      "fetchedAt": "2026-12-06"
+    },
+    "selected": false,
+    "topics": [],
+    "hidden": false
+  },
+  {
+    "id": "legacy:2017-understanding-psycho-sociological",
+    "title": "Understanding the Psycho-Sociological Vulnerability of ISIS Patronizers on Twitter",
+    "authors": [
+      "T. Maheshwari",
+      "A. Reganti",
+      "A. Das",
+      "T. Chakraborty",
+      "P. Kumaraguru"
+    ],
+    "year": 2017,
+    "month": null,
+    "type": "other",
+    "status": null,
+    "venue": "ASONAM 2017",
+    "location": null,
+    "links": {
+      "arxiv": null,
+      "pdf": null,
+      "doi": null,
+      "code": null,
+      "scholar": "https://scholar.google.com/scholar?q=%22Understanding%20the%20Psycho-Sociological%20Vulnerability%20of%20ISIS%20Patronizers%20on%20Twitter%22"
+    },
+    "verified": false,
+    "bibtex": null,
+    "bibtexSource": null,
+    "selected": false,
+    "topics": [],
+    "hidden": false
+  },
+  {
+    "id": "legacy:2016-comparing-level-code",
+    "title": "Comparing the Level of Code-Switching in Corpora",
+    "authors": [
+      "Björn Gambäck",
+      "Amitava Das"
+    ],
+    "year": 2016,
+    "month": 5,
+    "type": "workshop",
+    "status": "published",
+    "venue": "Proceedings of the Tenth International Conference on Language Resources and Evaluation (LREC'16)",
+    "location": "Portorož, Slovenia",
+    "links": {
+      "arxiv": null,
+      "pdf": "https://aclanthology.org/L16-1292.pdf",
+      "doi": "https://doi.org/10.63317/44kz259k9ivu",
+      "code": null,
+      "scholar": "https://scholar.google.com/scholar?q=%22Comparing%20the%20Level%20of%20Code-Switching%20in%20Corpora%22"
+    },
+    "verified": true,
+    "bibtex": "@inproceedings{gamback-das-2016-comparing,\n    title = \"Comparing the Level of Code-Switching in Corpora\",\n    author = {Gamb{\\\"a}ck, Bj{\\\"o}rn  and\n      Das, Amitava},\n    editor = \"Calzolari, Nicoletta  and\n      Choukri, Khalid  and\n      Declerck, Thierry  and\n      Goggi, Sara  and\n      Grobelnik, Marko  and\n      Maegaard, Bente  and\n      Mariani, Joseph  and\n      Mazo, Helene  and\n      Moreno, Asuncion  and\n      Odijk, Jan  and\n      Piperidis, Stelios\",\n    booktitle = \"Proceedings of the Tenth International Conference on Language Resources and Evaluation ({LREC}'16)\",\n    month = may,\n    year = \"2016\",\n    address = \"Portoro{\\v{z}}, Slovenia\",\n    publisher = \"European Language Resources Association (ELRA)\",\n    url = \"https://aclanthology.org/L16-1292/\",\n    pages = \"1850--1855\"\n}\n\n",
+    "bibtexSource": {
+      "name": "ACL Anthology",
+      "url": "https://aclanthology.org/L16-1292.bib",
+      "fetchedAt": "2026-12-06"
+    },
+    "selected": false,
+    "topics": [],
+    "hidden": false
+  },
+  {
+    "id": "legacy:2016-collecting-annotating-indian",
+    "title": "Collecting and Annotating Indian Social Media Code-Mixed Corpora",
+    "authors": [
+      "Anupam Jamatia",
+      "Björn Gambäck",
+      "Amitava Das"
+    ],
+    "year": 2016,
+    "month": null,
+    "type": "other",
+    "status": null,
+    "venue": "CICLING 2016",
+    "location": null,
+    "links": {
+      "arxiv": null,
+      "pdf": null,
+      "doi": "https://doi.org/10.1007/978-3-319-75487-1_32",
+      "code": null,
+      "scholar": "https://scholar.google.com/scholar?q=%22Collecting%20and%20Annotating%20Indian%20Social%20Media%20Code-Mixed%20Corpora%22"
+    },
+    "verified": true,
+    "bibtex": null,
+    "bibtexSource": null,
+    "selected": false,
+    "topics": [],
+    "hidden": false
+  },
+  {
+    "id": "legacy:2015-part-speech-tagging",
+    "title": "Part-of-Speech Tagging for Code-Mixed English-Hindi Twitter and Facebook Chat Messages",
+    "authors": [
+      "Anupam Jamatia",
+      "Björn Gambäck",
+      "Amitava Das"
+    ],
+    "year": 2015,
+    "month": 9,
+    "type": "workshop",
+    "status": "published",
+    "venue": "Proceedings of the International Conference Recent Advances in Natural Language Processing",
+    "location": "Hissar, Bulgaria",
+    "links": {
+      "arxiv": null,
+      "pdf": "https://aclanthology.org/R15-1033.pdf",
+      "doi": null,
+      "code": null,
+      "scholar": "https://scholar.google.com/scholar?q=%22Part-of-Speech%20Tagging%20for%20Code-Mixed%20English-Hindi%20Twitter%20and%20Facebook%20Chat%20Messages%22"
+    },
+    "verified": true,
+    "bibtex": "@inproceedings{jamatia-etal-2015-part,\n    title = \"Part-of-Speech Tagging for Code-Mixed {E}nglish-{H}indi {T}witter and {F}acebook Chat Messages\",\n    author = {Jamatia, Anupam  and\n      Gamb{\\\"a}ck, Bj{\\\"o}rn  and\n      Das, Amitava},\n    editor = \"Mitkov, Ruslan  and\n      Angelova, Galia  and\n      Bontcheva, Kalina\",\n    booktitle = \"Proceedings of the International Conference Recent Advances in Natural Language Processing\",\n    month = sep,\n    year = \"2015\",\n    address = \"Hissar, Bulgaria\",\n    publisher = \"INCOMA Ltd. Shoumen, BULGARIA\",\n    url = \"https://aclanthology.org/R15-1033/\",\n    pages = \"239--248\"\n}\n\n",
+    "bibtexSource": {
+      "name": "ACL Anthology",
+      "url": "https://aclanthology.org/R15-1033.bib",
+      "fetchedAt": "2026-12-06"
+    },
+    "selected": false,
+    "topics": [],
+    "hidden": false
+  },
+  {
+    "id": "legacy:2014-framework-health-behavior",
+    "title": "A Framework for Health Behavior Change using Companionable Robots",
+    "authors": [
+      "Bandita Sarma",
+      "Amitava Das",
+      "Rodney Nielsen"
+    ],
+    "year": 2014,
+    "month": 6,
+    "type": "workshop",
+    "status": "published",
+    "venue": "Proceedings of the 8th International Natural Language Generation Conference (INLG)",
+    "location": "Philadelphia, Pennsylvania, U.S.A.",
+    "links": {
+      "arxiv": null,
+      "pdf": "https://aclanthology.org/W14-4415.pdf",
+      "doi": "https://doi.org/10.3115/v1/W14-4415",
+      "code": null,
+      "scholar": "https://scholar.google.com/scholar?q=%22A%20Framework%20for%20Health%20Behavior%20Change%20using%20Companionable%20Robots%22"
+    },
+    "verified": true,
+    "bibtex": "@inproceedings{sarma-etal-2014-framework,\n    title = \"A Framework for Health Behavior Change using Companionable Robots\",\n    author = \"Sarma, Bandita  and\n      Das, Amitava  and\n      Nielsen, Rodney\",\n    editor = \"Mitchell, Margaret  and\n      McCoy, Kathleen  and\n      McDonald, David  and\n      Cahill, Aoife\",\n    booktitle = \"Proceedings of the 8th International Natural Language Generation Conference ({INLG})\",\n    month = jun,\n    year = \"2014\",\n    address = \"Philadelphia, Pennsylvania, U.S.A.\",\n    publisher = \"Association for Computational Linguistics\",\n    url = \"https://aclanthology.org/W14-4415/\",\n    doi = \"10.3115/v1/W14-4415\",\n    pages = \"103--107\"\n}\n\n",
+    "bibtexSource": {
+      "name": "ACL Anthology",
+      "url": "https://aclanthology.org/W14-4415.bib",
+      "fetchedAt": "2026-12-06"
+    },
+    "selected": false,
+    "topics": [],
+    "hidden": false
+  },
+  {
+    "id": "legacy:2014-code-mixing-social",
+    "title": "Code-Mixing in Social Media Text: The Last Language Identification Frontier?",
+    "authors": [
+      "Amitava Das",
+      "Björn Gambäck"
+    ],
+    "year": 2014,
+    "month": null,
+    "type": "other",
+    "status": null,
+    "venue": "Traitement Automatique des Langues (TAL)",
+    "location": null,
+    "links": {
+      "arxiv": null,
+      "pdf": null,
+      "doi": null,
+      "code": null,
+      "scholar": "https://scholar.google.com/scholar?q=%22Code-Mixing%20in%20Social%20Media%20Text%3A%20The%20Last%20Language%20Identification%20Frontier%3F%22"
+    },
+    "verified": false,
+    "bibtex": null,
+    "bibtexSource": null,
+    "selected": false,
+    "topics": [],
+    "hidden": false
+  },
+  {
+    "id": "legacy:2013-sentimental-eyes",
+    "title": "Sentimental Eyes!",
+    "authors": [
+      "Amitava Das",
+      "Björn Gambäck"
+    ],
+    "year": 2013,
+    "month": null,
+    "type": "chapter",
+    "status": "published",
+    "venue": "Human-Computer Interaction. Towards Intelligent and Implicit Interaction 2013",
+    "location": null,
+    "links": {
+      "arxiv": null,
+      "pdf": null,
+      "doi": "https://doi.org/10.1007/978-3-642-39342-6_34",
+      "code": null,
+      "scholar": "https://scholar.google.com/scholar?q=%22Sentimental%20Eyes!%22"
+    },
+    "verified": true,
+    "bibtex": " @inbook{Das_2013, title={Sentimental Eyes!}, ISBN={9783642393426}, ISSN={1611-3349}, url={http://dx.doi.org/10.1007/978-3-642-39342-6_34}, DOI={10.1007/978-3-642-39342-6_34}, booktitle={Human-Computer Interaction. Towards Intelligent and Implicit Interaction}, publisher={Springer Berlin Heidelberg}, author={Das, Amitava and Gambäck, Björn}, year={2013}, pages={310–318} }\n",
+    "bibtexSource": {
+      "name": "Crossref / publisher DOI",
+      "url": "https://doi.org/10.1007/978-3-642-39342-6_34",
+      "fetchedAt": "2026-12-06"
+    },
+    "selected": false,
+    "topics": [],
+    "hidden": false
+  },
+  {
+    "id": "legacy:2012-5w-structure-sentiment",
+    "title": "The 5W Structure for Sentiment Summarization-Visualization-Tracking",
+    "authors": [
+      "Amitava Das",
+      "Sivaji Bandyaopadhyay",
+      "Björn Gambäck"
+    ],
+    "year": 2012,
+    "month": null,
+    "type": "chapter",
+    "status": "published",
+    "venue": "Computational Linguistics and Intelligent Text Processing 2012",
+    "location": null,
+    "links": {
+      "arxiv": null,
+      "pdf": null,
+      "doi": "https://doi.org/10.1007/978-3-642-28604-9_44",
+      "code": null,
+      "scholar": "https://scholar.google.com/scholar?q=%22The%205W%20Structure%20for%20Sentiment%20Summarization-Visualization-Tracking%22"
+    },
+    "verified": true,
+    "bibtex": " @inbook{Das_2012, title={The 5W Structure for Sentiment Summarization-Visualization-Tracking}, ISBN={9783642286049}, ISSN={1611-3349}, url={http://dx.doi.org/10.1007/978-3-642-28604-9_44}, DOI={10.1007/978-3-642-28604-9_44}, booktitle={Computational Linguistics and Intelligent Text Processing}, publisher={Springer Berlin Heidelberg}, author={Das, Amitava and Bandyaopadhyay, Sivaji and Gambäck, Björn}, year={2012}, pages={540–555} }\n",
+    "bibtexSource": {
+      "name": "Crossref / publisher DOI",
+      "url": "https://doi.org/10.1007/978-3-642-28604-9_44",
+      "fetchedAt": "2026-12-06"
+    },
+    "selected": false,
+    "topics": [],
+    "hidden": false
+  },
+  {
+    "id": "legacy:2011-dr-sentiment-knows",
+    "title": "Dr Sentiment Knows Everything!",
+    "authors": [
+      "Amitava Das",
+      "Sivaji Bandyopadhyay"
+    ],
+    "year": 2011,
+    "month": 6,
+    "type": "workshop",
+    "status": "published",
+    "venue": "Proceedings of the ACL-HLT 2011 System Demonstrations",
+    "location": "Portland, Oregon",
+    "links": {
+      "arxiv": null,
+      "pdf": "https://aclanthology.org/P11-4009.pdf",
+      "doi": null,
+      "code": null,
+      "scholar": "https://scholar.google.com/scholar?q=%22Dr%20Sentiment%20Knows%20Everything!%22"
+    },
+    "verified": true,
+    "bibtex": "@inproceedings{das-bandyopadhyay-2011-dr,\n    title = \"Dr Sentiment Knows Everything!\",\n    author = \"Das, Amitava  and\n      Bandyopadhyay, Sivaji\",\n    editor = \"Kurohashi, Sadao\",\n    booktitle = \"Proceedings of the {ACL}-{HLT} 2011 System Demonstrations\",\n    month = jun,\n    year = \"2011\",\n    address = \"Portland, Oregon\",\n    publisher = \"Association for Computational Linguistics\",\n    url = \"https://aclanthology.org/P11-4009/\",\n    pages = \"50--55\"\n}\n\n",
+    "bibtexSource": {
+      "name": "ACL Anthology",
+      "url": "https://aclanthology.org/P11-4009.bib",
+      "fetchedAt": "2026-12-06"
+    },
+    "selected": false,
+    "topics": [],
+    "hidden": false
+  },
+  {
+    "id": "legacy:2011-psychosentiwordnet",
+    "title": "PsychoSentiWordNet",
+    "authors": [
+      "Amitava Das"
+    ],
+    "year": 2011,
+    "month": null,
+    "type": "other",
+    "status": null,
+    "venue": "Proceedings of ACL 2011",
+    "location": null,
+    "links": {
+      "arxiv": null,
+      "pdf": null,
+      "doi": null,
+      "code": null,
+      "scholar": "https://scholar.google.com/scholar?q=%22PsychoSentiWordNet%22"
+    },
+    "verified": false,
+    "bibtex": null,
+    "bibtexSource": null,
+    "selected": false,
+    "topics": [],
+    "hidden": false
+  },
+  {
+    "id": "legacy:2010-mimic-human-pragmatics",
+    "title": "Can We Mimic Human Pragmatics Knowledge in a Computational Lexicon?",
+    "authors": [
+      "Amitava Das"
+    ],
+    "year": 2010,
+    "month": null,
+    "type": "other",
+    "status": null,
+    "venue": "ICON 2010",
+    "location": null,
+    "links": {
+      "arxiv": null,
+      "pdf": null,
+      "doi": null,
+      "code": null,
+      "scholar": "https://scholar.google.com/scholar?q=%22Can%20We%20Mimic%20Human%20Pragmatics%20Knowledge%20in%20a%20Computational%20Lexicon%3F%22"
+    },
+    "verified": false,
+    "bibtex": null,
+    "bibtexSource": null,
+    "selected": false,
+    "topics": [],
+    "hidden": false
+  }
+]

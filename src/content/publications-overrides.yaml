@@ -1,0 +1,42 @@
+# Lab decisions layered on top of the generated publication list.
+# Keyed by publication id: a `legacy:...` id while the list comes from the
+# current site (seed mode), a Google Scholar citation_id after the first full sync.
+#
+# Fields (all optional):
+#   hide: true              duplicates, papers not by the lab, unaccepted submissions
+#   status / venue          "accepted" or "submitted" plus the venue name (written by a lab member only)
+#   selected: true          shows on the Home page (the 6 newest selected papers)
+#   topics: [..]            lower-case topic words; filter chips appear once any paper has one
+#   code: <url>             code repository
+#   match: { acl | dblp | doi | arxiv: <id> }   fix a wrong or missing match (re-verified by the same rule)
+#   BibTeX can never be typed in here: it only enters through a fetched source URL.
+
+# --- On the current home page ("Selected publications") ---
+legacy:2023-sepsis-catch-lies:
+  selected: true
+  note: Badged "ACL 25" on the old site but filed under 2023; check the sync report.
+legacy:2025-dpo-kernels-semantically:
+  selected: true
+  topics: [alignment]
+legacy:2025-yinyang-align-benchmarking:
+  selected: true
+  topics: [alignment]
+legacy:2025-exploring-abilities-large:
+  selected: true
+legacy:2024-counter-turing-test:
+  selected: true
+  topics: [detectability]
+legacy:2023-factify3m-benchmark-multimodal:
+  selected: true
+  topics: [hallucination]
+legacy:2023-troubling-emergence-hallucination:
+  selected: true
+  topics: [hallucination]
+legacy:2023-counter-turing-test:
+  selected: true
+  topics: [detectability]
+
+# --- Hidden until the lab confirms ---
+legacy:2025-peccavi-visual-paraphrase:
+  hide: true
+  note: The old site marks this "ICCV 25, submitted". Show it only once acceptance is confirmed.
