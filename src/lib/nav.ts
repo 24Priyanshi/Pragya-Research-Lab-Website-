@@ -1,8 +1,11 @@
-import { GROUPS, getContact, getFocusAreas, getMedia, getNews, getPeople, getProjects, getPublications } from './content';
+import { getFocusAreas, getMedia, getNews, getProjects, getPublications } from './content';
 import { distinctTopics } from './publications';
 import { countCards } from './stats';
 
-/** Dropdown contents for the header, built from the content files so they never go stale. */
+/**
+ * Dropdown contents for the header, built from the content files so they never go stale.
+ * A nav item without an entry here (People, Contact) is a plain link.
+ */
 export interface MenuLink {
   label: string;
   href: string;
@@ -27,14 +30,12 @@ const capitalise = (s: string) => s.charAt(0).toUpperCase() + s.slice(1);
 let cache: Promise<Record<string, MenuColumn[]>> | null = null;
 
 async function build(): Promise<Record<string, MenuColumn[]>> {
-  const [pubs, projects, focus, news, media, people, contact] = await Promise.all([
+  const [pubs, projects, focus, news, media] = await Promise.all([
     getPublications(),
     getProjects(),
     getFocusAreas(),
     getNews(),
     getMedia(),
-    getPeople(),
-    getContact(),
   ]);
   const years = [...new Set(pubs.map((p) => p.year))].sort((a, b) => b - a).slice(0, 5);
 
@@ -97,32 +98,6 @@ async function build(): Promise<Record<string, MenuColumn[]>> {
       {
         title: 'In the press',
         links: media.map((m) => ({ label: m.outlet, href: m.url, external: true })),
-      },
-    ],
-    '/people': GROUPS.map((group) => ({
-      title: group.chip,
-      links: people
-        .filter((p) => p.group === group.key && group.key !== 'alumni')
-        .map((p) => ({ label: p.name, href: `/people/${p.slug}` })),
-    })),
-    '/contact': [
-      {
-        title: 'Reach us',
-        links: [
-          { label: 'Contact details', href: '/contact' },
-          { label: 'Work with us', href: '/contact#work' },
-          { label: 'Email', href: `mailto:${contact.email}` },
-          { label: 'Open in Google Maps', href: contact.mapsUrl, external: true },
-        ],
-      },
-      {
-        title: 'Follow',
-        links: [
-          { label: 'LinkedIn', href: contact.socials.linkedin, external: true },
-          { label: 'Google Scholar', href: contact.socials.scholar, external: true },
-          { label: 'X', href: contact.socials.x, external: true },
-          { label: 'YouTube', href: contact.socials.youtube, external: true },
-        ],
       },
     ],
   };

@@ -118,6 +118,15 @@ const sheetLinks = nav.filter((item) => item.label !== 'Search' && item.label !=
         {
           sheetLinks.map((item) => (
             <li>
+              {!menu[item.href]?.length ? (
+                <a
+                  href={item.href}
+                  class:list={['sheet-link', isCurrent(item.href) && 'current']}
+                  aria-current={isCurrent(item.href) ? 'page' : undefined}
+                >
+                  {item.label}
+                </a>
+              ) : (
               <details class="group">
                 <summary class:list={['sheet-link', isCurrent(item.href) && 'current']}>
                   {item.label}
@@ -127,7 +136,7 @@ const sheetLinks = nav.filter((item) => item.label !== 'Search' && item.label !=
                   <a href={item.href} aria-current={isCurrent(item.href) ? 'page' : undefined}>
                     {item.href === '/' ? 'Go to home page' : `All ${item.label.toLowerCase()}`}
                   </a>
-                  {(menu[item.href] ?? []).map((column) => (
+                  {menu[item.href].map((column) => (
                     <>
                       <p class="column-title">{column.title}</p>
                       {column.links.map((link) => (
@@ -137,6 +146,7 @@ const sheetLinks = nav.filter((item) => item.label !== 'Search' && item.label !=
                   ))}
                 </div>
               </details>
+              )}
             </li>
           ))
         }
