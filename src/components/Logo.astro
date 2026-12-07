@@ -20,7 +20,7 @@ const mark = findImage('brand', 'logo-mark');
 <a href="/" class:list={['logo', className]} aria-label={`${name}, home`}>
   {
     full ? (
-      <Image src={full} alt="" height={32} class="logo-img" loading="eager" />
+      <Image src={full} alt={`${name} home`} height={40} width={Math.round((40 * full.width) / full.height)} densities={[1, 2]} class="logo-img full" loading="eager" />
     ) : mark ? (
       <>
         <Image src={mark} alt="" width={32} height={32} class="logo-img" loading="eager" />
@@ -48,6 +48,11 @@ const mark = findImage('brand', 'logo-mark');
   .logo-img {
     height: var(--space-8);
     width: auto;
+  }
+
+  .full {
+    height: var(--space-10);
+    border-radius: var(--radius-button);
   }
 
   .wordmark {
