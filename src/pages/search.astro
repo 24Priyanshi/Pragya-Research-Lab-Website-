@@ -10,6 +10,7 @@ import SearchResultsStyles from '../components/SearchResultsStyles.astro';
     <form class="head" role="search" action="/search" method="get">
       <label class="visually-hidden" for="page-search">Search the site</label>
       <input id="page-search" class="search-field" type="search" name="q" placeholder="Search title, author, name or topic" autocomplete="off" />
+      <button type="submit" class="visually-hidden">Search</button>
     </form>
     <p class="eyebrow status" id="page-status" role="status" aria-live="polite">Search papers, people, projects and news.</p>
     <div id="page-results"></div>
