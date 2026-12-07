@@ -3,6 +3,8 @@
  * dist/pagefind/. The Pagefind script loads only when a search is first used,
  * so pages that never open search never download it.
  */
+import { stripBase } from './paths';
+
 interface SubResult {
   title: string;
   url: string;
@@ -46,7 +48,7 @@ interface Hit {
 }
 
 function groupOf(url: string): string | null {
-  const path = new URL(url, window.location.origin).pathname;
+  const path = stripBase(new URL(url, window.location.origin).pathname);
   return GROUPS.find((g) => path === g.prefix || path.startsWith(`${g.prefix}/`))?.label ?? null;
 }
 

@@ -96,10 +96,12 @@ const alumniLine = (p: (typeof people)[number]) =>
   </script>
 
   <script>
+    import { withBase } from '../../lib/paths';
+
     // Old links such as /people/#amitava-das now lead to that person's own page.
     const slug = decodeURIComponent(window.location.hash.slice(1));
     if (slug && document.querySelector(`[data-person-card="${CSS.escape(slug)}"]`)) {
-      window.location.replace(`/people/${slug}/`);
+      window.location.replace(withBase(`/people/${slug}/`));
     }
   </script>
 </BaseLayout>

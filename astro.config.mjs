@@ -3,7 +3,7 @@ import tailwindcss from '@tailwindcss/vite';
 import sitemap from '@astrojs/sitemap';
 import icon from 'astro-icon';
 
-import { createReadStream, existsSync, statSync } from 'node:fs';
+import { createReadStream, existsSync, readdirSync, readFileSync, statSync, writeFileSync } from 'node:fs';
 import { extname, join, normalize } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
@@ -25,18 +25,49 @@ function devSearchIndex() {
   };
 }
 
-// The public address is read from the environment so the lab lead can change
-// it (custom domain or not) without editing code. Default: GitHub Pages user site.
+// Where the site is published. The deploy workflow fills both from the GitHub Pages
+// settings, so moving to a custom domain needs no code change. Locally: the top level.
 const site = process.env.SITE_URL || 'https://pragyaai.github.io';
+const trimmed = (process.env.BASE_PATH || '').replace(/^\/+|\/+$/g, '');
+const base = trimmed ? `/${trimmed}/` : '/';
+
+/**
+ * When the site lives in a sub-folder (https://name.github.io/repo/), links written
+ * as "/publications" in pages and content need that folder in front. Done once here,
+ * on the built HTML, so nobody has to remember it when writing content.
+ */
+function prefixLinks() {
+  const walk = (dir) =>
+    readdirSync(dir, { withFileTypes: true }).flatMap((e) =>
+      e.isDirectory() ? walk(join(dir, e.name)) : e.name.endsWith('.html') ? [join(dir, e.name)] : [],
+    );
+  return {
+    name: 'prefix-links',
+    hooks: {
+      'astro:build:done': ({ dir }) => {
+        if (base === '/') return;
+        for (const file of walk(fileURLToPath(dir))) {
+          const html = readFileSync(file, 'utf8').replace(
+            /(\s(?:href|src|action|poster|data-audio)=")(\/(?!\/)[^"]*)"/g,
+            (all, attr, url) => (url.startsWith(base) ? all : `${attr}${base}${url.slice(1)}"`),
+          );
+          writeFileSync(file, html);
+        }
+      },
+    },
+  };
+}
 
 export default defineConfig({
   site,
+  base,
   output: 'static',
   build: { format: 'directory', inlineStylesheets: 'always' },
   trailingSlash: 'ignore',
   integrations: [
     icon(),
     devSearchIndex(),
+    prefixLinks(),
     sitemap({ filter: (page) => !page.includes('/search') }),
   ],
   vite: {
