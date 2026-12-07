@@ -27,7 +27,7 @@ const { title, description = site.description, ogImage = '/og-default.png', json
 
 const fullTitle = title === site.name ? `${site.name} | ${site.institution}` : `${title} | ${site.name}`;
 const canonical = new URL(Astro.url.pathname, Astro.site ?? site.url).href;
-const imageUrl = new URL(ogImage, Astro.site ?? site.url).href;
+const imageUrl = new URL(`${import.meta.env.BASE_URL.replace(/\/$/, '')}${ogImage}`, Astro.site ?? site.url).href;
 ---
 
 <!doctype html>

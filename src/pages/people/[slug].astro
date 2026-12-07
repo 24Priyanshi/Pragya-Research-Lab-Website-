@@ -25,12 +25,14 @@ const photo = findImage('people', person.slug, person.photo);
 const links = personLinks(person.links);
 const group = GROUPS.find((g) => g.key === person.group)!;
 
+const pageUrl = new URL(Astro.url.pathname, Astro.site).href;
+
 const jsonLd = [
   {
     '@context': 'https://schema.org',
     '@type': 'Person',
-    '@id': `${site.url}/people/${person.slug}/`,
-    url: `${site.url}/people/${person.slug}/`,
+    '@id': pageUrl,
+    url: pageUrl,
     name: person.name,
     jobTitle: person.role,
     ...(person.affiliation ? { affiliation: { '@type': 'Organization', name: person.affiliation } } : {}),
