@@ -50,7 +50,7 @@ const work = marked.parse(contact.workWithUs, { async: false }) as string;
       </section>
     </div>
 
-    <section class="work" aria-labelledby="work-h">
+    <section class="work" id="work" aria-labelledby="work-h">
       <h2 id="work-h" class="work-title">Work with us</h2>
       <div class="prose" set:html={work} />
     </section>
