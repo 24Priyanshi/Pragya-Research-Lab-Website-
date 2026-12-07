@@ -1,0 +1,211 @@
+---
+import { Image } from 'astro:assets';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import CiteDialog from '../../components/CiteDialog.astro';
+import IconLink from '../../components/IconLink.astro';
+import Placeholder from '../../components/Placeholder.astro';
+import PublicationCard from '../../components/PublicationCard.astro';
+import { paperHasPerson } from '../../lib/authors';
+import { GROUPS, getPeople, getPublications, getSite } from '../../lib/content';
+import { findImage } from '../../lib/images';
+import { linkLabel, personLinks } from '../../lib/people';
+
+export async function getStaticPaths() {
+  const people = await getPeople();
+  return people.map((person) => ({ params: { slug: person.slug }, props: { person } }));
+}
+
+const { person } = Astro.props;
+const site = await getSite();
+const people = (await getPeople()).map(({ slug, name, aliases }) => ({ slug, name, aliases }));
+const papers = (await getPublications()).filter((p) =>
+  paperHasPerson(p.authors, { slug: person.slug, name: person.name, aliases: person.aliases }),
+);
+const photo = findImage('people', person.slug, person.photo);
+const links = personLinks(person.links);
+const group = GROUPS.find((g) => g.key === person.group)!;
+
+const jsonLd = [
+  {
+    '@context': 'https://schema.org',
+    '@type': 'Person',
+    '@id': `${site.url}/people/${person.slug}/`,
+    url: `${site.url}/people/${person.slug}/`,
+    name: person.name,
+    jobTitle: person.role,
+    ...(person.affiliation ? { affiliation: { '@type': 'Organization', name: person.affiliation } } : {}),
+    ...(person.links.scholar ? { sameAs: [person.links.scholar] } : {}),
+  },
+];
+---
+
+<BaseLayout
+  title={person.name}
+  description={`${person.name}, ${person.role} at ${site.name}.`}
+  jsonLd={jsonLd}
+  indexed
+>
+  <article class="container-page page">
+    <p class="crumb" data-pagefind-ignore><a href={`/people/#${group.key}`}>← {group.label}</a></p>
+
+    <div class="profile">
+      <div class="side">
+        <div class="photo">
+          {
+            photo ? (
+              <Image
+                src={photo}
+                alt={`Photo of ${person.name}`}
+                widths={[280, 560, 800]}
+                sizes="280px"
+                loading="eager"
+                class="img"
+                style={`object-position: ${person.photoPosition}`}
+              />
+            ) : (
+              <Placeholder kind="person" label={person.name} slot={`people/${person.slug}`} />
+            )
+          }
+        </div>
+        {
+          links.length > 0 && (
+            <ul class="icons" aria-label={`Links for ${person.name}`}>
+              {links.map((item) => (
+                <li>
+                  <IconLink href={item.href} icon={item.icon} label={linkLabel(person.name, item)} />
+                </li>
+              ))}
+            </ul>
+          )
+        }
+      </div>
+
+      <div class="info">
+        <h1 class="page-title">{person.name}</h1>
+        <p class="role">{person.role}</p>
+        {person.affiliation && <p class="aff">{person.affiliation}</p>}
+        {person.coAdvisor && <p class="aff">(Co-advised with {person.coAdvisor})</p>}
+        {person.bio && <p class="lede bio">{person.bio}</p>}
+        {
+          person.tags.length > 0 && (
+            <ul class="tags" aria-label="Research interests">
+              {person.tags.map((t) => (
+                <li>{t}</li>
+              ))}
+            </ul>
+          )
+        }
+      </div>
+    </div>
+
+    {
+      papers.length > 0 && (
+        <section class="papers" data-pagefind-ignore>
+          <h2>Papers with the lab</h2>
+          <div class="list">
+            {papers.map((pub) => (
+              <PublicationCard pub={pub} people={people} compact />
+            ))}
+          </div>
+        </section>
+      )
+    }
+  </article>
+  <CiteDialog />
+</BaseLayout>
+
+<style>
+  .page {
+    padding-block: var(--space-8) var(--space-12);
+  }
+
+  .crumb {
+    margin-bottom: var(--space-8);
+    font-size: var(--fs-small);
+  }
+
+  .profile {
+    display: grid;
+    gap: var(--space-8);
+  }
+
+  .side {
+    display: grid;
+    justify-items: center;
+    align-content: start;
+    gap: var(--space-4);
+  }
+
+  .photo {
+    width: var(--photo-drawer);
+    max-width: 100%;
+    aspect-ratio: 1;
+  }
+
+  .photo :global(.img) {
+    width: 100%;
+    height: 100%;
+    border-radius: var(--radius-photo);
+    object-fit: cover;
+  }
+
+  .icons,
+  .tags {
+    display: flex;
+    flex-wrap: wrap;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .role {
+    margin-top: var(--space-3);
+    font-size: var(--fs-lede);
+    color: var(--text-strong);
+  }
+
+  .aff {
+    color: var(--text-muted);
+  }
+
+  .bio {
+    margin-top: var(--space-6);
+  }
+
+  .tags {
+    gap: var(--space-2);
+    margin-top: var(--space-6);
+  }
+
+  .tags li {
+    padding: var(--space-1) var(--space-3);
+    border-radius: var(--radius-tag);
+    background-color: var(--tag-bg);
+    color: var(--gyan);
+    font-size: var(--fs-tag);
+  }
+
+  .papers {
+    margin-top: var(--space-16);
+    padding-top: var(--space-10);
+    border-top: var(--border-w) solid var(--border);
+  }
+
+  .papers h2 {
+    margin-bottom: var(--space-6);
+    font-size: var(--fs-h3);
+    letter-spacing: 0;
+  }
+
+  .list {
+    display: grid;
+    gap: var(--space-4);
+  }
+
+  @media (min-width: 768px) {
+    .profile {
+      grid-template-columns: var(--photo-drawer) 1fr;
+      gap: var(--space-12);
+    }
+  }
+</style>
