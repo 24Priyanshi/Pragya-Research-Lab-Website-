@@ -85,7 +85,7 @@ export function bindSearch(ui: SearchUI): { run(query: string): Promise<void> } 
 
     if (!pagefind) {
       ui.status.textContent =
-        'Search works on the built site. Run npm run build and npm run preview to try it.';
+        'Search index not found. Run npm run build once, then try again.';
       return;
     }
 
