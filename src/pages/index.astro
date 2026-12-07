@@ -42,11 +42,19 @@ const jsonLd = [
 
 <BaseLayout title={site.name} description={site.description} jsonLd={jsonLd}>
   <!-- 1. Intro (Precog layout) -->
-  <section class="intro container-page">
+  <section class="intro container-page" id="about">
     <div class="art">
       {
         artwork ? (
-          <Image src={artwork} alt="Pragya Lab artwork" width={480} loading="eager" class="art-img" />
+          <Image
+            src={artwork}
+            alt="Pyramid diagram: knowledge (Gyan) is the foundation and wisdom (Pragya) is the summit, with AI and AGI on the way up."
+            widths={[240, 360, 480]}
+            sizes="(min-width: 768px) 360px, 240px"
+            loading="eager"
+            fetchpriority="high"
+            class="art-img"
+          />
         ) : (
           <Placeholder kind="image" label={site.intro.imageLabel} slot="brand/lab-artwork" portrait />
         )
@@ -77,7 +85,7 @@ const jsonLd = [
   </section>
 
   <!-- 3. Latest News (Precog layout) -->
-  <section class="section news">
+  <section class="section news" id="news">
     <div class="container-page grid">
       <div class="list">
         <h2>Latest News</h2>
@@ -110,7 +118,7 @@ const jsonLd = [
   </section>
 
   <!-- 4. Civilizing AI band (EleutherAI "Focus Areas") -->
-  <section class="band">
+  <section class="band" id="civilizing-ai">
     <div class="container-page">
       <h2>Civilizing AI</h2>
       <p class="lede">
@@ -135,7 +143,7 @@ const jsonLd = [
   <!-- 5. Selected Publications (Precog) -->
   {
     selected.length > 0 && (
-      <section class="section selected">
+      <section class="section selected" id="selected">
         <div class="container-page">
           <h2>Selected Publications</h2>
           <div class="pub-list">
@@ -151,7 +159,7 @@ const jsonLd = [
   }
 
   <!-- 6. In the press -->
-  <section class="section press">
+  <section class="section press" id="press">
     <div class="container-page">
       <h2 class="press-title">In the press</h2>
       <ul class="logos">
@@ -193,7 +201,10 @@ const jsonLd = [
 
   :global(.art-img) {
     width: 100%;
+    max-width: calc(var(--space-1) * 90);
     height: auto;
+    margin-inline: auto;
+    border-radius: var(--radius-card);
   }
 
   .copy h1 {
@@ -275,6 +286,12 @@ const jsonLd = [
     padding-block: var(--section-y);
     background-color: var(--surface-2);
     border-top: var(--border-w) solid var(--border);
+  }
+
+  /* Orange is below 4.5:1 on the navy band, so the link uses the heading colour. */
+  .band .more a {
+    color: var(--text-strong);
+    text-decoration: underline;
   }
 
   .band .lede {
