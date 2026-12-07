@@ -59,13 +59,15 @@ const imageUrl = new URL(ogImage, Astro.site ?? site.url).href;
     <!-- Sets the theme before first paint so a reload never flashes the other theme. -->
     <script is:inline>
       (function () {
-        var root = document.documentElement;
-        var theme = 'dark';
+        const root = document.documentElement;
+        let theme = 'dark';
         try {
-          var stored = localStorage.getItem('pragya-theme');
+          const stored = localStorage.getItem('pragya-theme');
           if (stored === 'light' || stored === 'dark') theme = stored;
           else if (stored === 'system') theme = matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
-        } catch (e) {}
+        } catch {
+          /* storage blocked: keep the default */
+        }
         root.setAttribute('data-theme', theme);
         root.classList.add('js');
       })();

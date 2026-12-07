@@ -48,6 +48,6 @@ export function aclIsMainVenue(id: string): boolean {
 }
 
 export function aclIdFromUrl(url: string): string | null {
-  const m = url.match(/aclanthology\.org\/([A-Za-z0-9.\-]+?)(?:\.pdf|\.bib)?\/?$/);
+  const m = url.match(/aclanthology\.org\/([A-Za-z0-9.-]+?)(?:\.pdf|\.bib)?\/?$/);
   return m ? m[1] : null;
 }
