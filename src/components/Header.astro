@@ -3,6 +3,7 @@ import { Icon } from 'astro-icon/components';
 import Logo from './Logo.astro';
 import ThemeToggle from './ThemeToggle.astro';
 import Button from './Button.astro';
+import { buildMenu } from '../lib/nav';
 
 interface Props {
   name: string;
@@ -17,10 +18,10 @@ function isCurrent(href: string): boolean {
   return path === href || path.startsWith(`${href}/`);
 }
 
+const menu = await buildMenu();
 const search = nav.find((item) => item.label === 'Search');
 const contact = nav.find((item) => item.label === 'Contact');
 const sheetLinks = nav.filter((item) => item.label !== 'Search' && item.label !== 'Contact');
-const barLinks = nav.filter((item) => item.label !== 'Search' && item.label !== 'Contact');
 ---
 
 <header class="site-header">
@@ -30,39 +31,59 @@ const barLinks = nav.filter((item) => item.label !== 'Search' && item.label !== 
     <nav class="desktop-nav" aria-label="Primary">
       <ul>
         {
-          barLinks.map((item) => (
-            <li>
-              <a
-                href={item.href}
-                class:list={['nav-link', isCurrent(item.href) && 'current']}
-                aria-current={isCurrent(item.href) ? 'page' : undefined}
-              >
-                {item.label}
-              </a>
-            </li>
-          ))
-        }
-        {
-          search && (
-            <li>
-              <button type="button" class="nav-link search-trigger" data-search-open>
-                <Icon name="lucide:search" class="glyph" />
-                <span>Search</span>
-              </button>
-            </li>
-          )
-        }
-        {
-          contact && (
-            <li>
-              <Button
-                href={contact.href}
-                aria-current={isCurrent(contact.href) ? 'page' : undefined}
-                class="contact-btn"
-              >
-                {contact.label}
-              </Button>
-            </li>
+          nav.map((item) =>
+            item === search ? (
+              <li class="item">
+                <button type="button" class="nav-link search-trigger" data-search-open>
+                  <Icon name="lucide:search" class="glyph" />
+                  <span>Search</span>
+                </button>
+              </li>
+            ) : (
+              <li class="item" data-menu-item>
+                {item === contact ? (
+                  <Button href={item.href} aria-current={isCurrent(item.href) ? 'page' : undefined} class="contact-btn">
+                    {item.label}
+                  </Button>
+                ) : (
+                  <a
+                    href={item.href}
+                    class:list={['nav-link', isCurrent(item.href) && 'current']}
+                    aria-current={isCurrent(item.href) ? 'page' : undefined}
+                  >
+                    {item.label}
+                  </a>
+                )}
+                {menu[item.href]?.length > 0 && (
+                  <>
+                    <button
+                      type="button"
+                      class="toggle"
+                      data-menu-toggle
+                      aria-expanded="false"
+                      aria-controls={`menu-${item.label.toLowerCase()}`}
+                      aria-label={`${item.label} menu`}
+                    >
+                      <Icon name="lucide:chevron-down" class="chevron" />
+                    </button>
+                    <div class="panel" id={`menu-${item.label.toLowerCase()}`}>
+                      {menu[item.href].map((column, i) => (
+                        <div class="column">
+                          <p class:list={['column-title', `tone-${i % 3}`]}>{column.title}</p>
+                          <ul>
+                            {column.links.map((link) => (
+                              <li>
+                                <a href={link.href} rel={link.external ? 'noopener' : undefined}>{link.label}</a>
+                              </li>
+                            ))}
+                          </ul>
+                        </div>
+                      ))}
+                    </div>
+                  </>
+                )}
+              </li>
+            ),
           )
         }
       </ul>
@@ -97,13 +118,25 @@ const barLinks = nav.filter((item) => item.label !== 'Search' && item.label !== 
         {
           sheetLinks.map((item) => (
             <li>
-              <a
-                href={item.href}
-                class:list={['sheet-link', isCurrent(item.href) && 'current']}
-                aria-current={isCurrent(item.href) ? 'page' : undefined}
-              >
-                {item.label}
-              </a>
+              <details class="group">
+                <summary class:list={['sheet-link', isCurrent(item.href) && 'current']}>
+                  {item.label}
+                  <Icon name="lucide:chevron-down" class="chevron" />
+                </summary>
+                <div class="sub">
+                  <a href={item.href} aria-current={isCurrent(item.href) ? 'page' : undefined}>
+                    {item.href === '/' ? 'Go to home page' : `All ${item.label.toLowerCase()}`}
+                  </a>
+                  {(menu[item.href] ?? []).map((column) => (
+                    <>
+                      <p class="column-title">{column.title}</p>
+                      {column.links.map((link) => (
+                        <a href={link.href} rel={link.external ? 'noopener' : undefined}>{link.label}</a>
+                      ))}
+                    </>
+                  ))}
+                </div>
+              </details>
             </li>
           ))
         }
@@ -132,6 +165,7 @@ const barLinks = nav.filter((item) => item.label !== 'Search' && item.label !== 
   }
 
   .bar {
+    position: relative;
     display: flex;
     align-items: center;
     justify-content: space-between;
@@ -142,15 +176,116 @@ const barLinks = nav.filter((item) => item.label !== 'Search' && item.label !== 
   .desktop-nav {
     display: none;
     margin-left: auto;
+    height: 100%;
   }
 
-  .desktop-nav ul {
+  .desktop-nav > ul {
     display: flex;
-    align-items: center;
-    gap: var(--space-6);
+    gap: var(--space-3);
+    height: 100%;
     list-style: none;
     margin: 0;
     padding: 0;
+  }
+
+  .item {
+    display: flex;
+    align-items: center;
+    height: 100%;
+  }
+
+  .toggle {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: var(--space-6);
+    height: var(--hit-area);
+    padding: 0;
+    border: 0;
+    border-radius: var(--radius-button);
+    background: transparent;
+    color: var(--text-muted);
+  }
+
+  .toggle:hover,
+  .item.open .toggle {
+    color: var(--accent);
+  }
+
+  .chevron,
+  .toggle :global(.chevron) {
+    width: var(--space-4);
+    height: var(--space-4);
+  }
+
+  .item.open .toggle :global(.chevron) {
+    transform: rotate(180deg);
+  }
+
+  /* Dropdown panel: hangs from the header, aligned with the content's right edge. */
+  .panel {
+    position: absolute;
+    top: 100%;
+    right: var(--gutter);
+    display: none;
+    grid-auto-flow: column;
+    grid-auto-columns: minmax(0, max-content);
+    gap: var(--space-10);
+    max-width: calc(100% - var(--gutter) * 2);
+    max-height: calc(100vh - var(--header-h) - var(--space-4));
+    overflow-y: auto;
+    padding: var(--space-6);
+    border: var(--border-w) solid var(--border);
+    border-radius: var(--radius-card);
+    background-color: var(--surface);
+    box-shadow: var(--shadow-lift);
+    z-index: var(--z-header);
+  }
+
+  .item.open .panel,
+  :global(html:not(.js)) .item:hover .panel,
+  :global(html:not(.js)) .item:focus-within .panel {
+    display: grid;
+  }
+
+  .column {
+    min-width: calc(var(--space-1) * 36);
+    max-width: calc(var(--space-1) * 70);
+  }
+
+  .column ul {
+    display: grid;
+    gap: var(--space-2);
+    margin: var(--space-3) 0 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .column a {
+    display: block;
+    color: var(--text);
+    font-size: var(--fs-small);
+    line-height: var(--lh-tight);
+    padding-block: var(--space-1);
+  }
+
+  .column a:hover {
+    color: var(--accent);
+    text-decoration: none;
+  }
+
+  .column-title {
+    font-size: var(--fs-small);
+    font-weight: var(--fw-bold);
+    color: var(--text-strong);
+  }
+
+  .tone-0 {
+    color: var(--gyan);
+  }
+
+  .tone-1 {
+    color: var(--accent);
   }
 
   .nav-link {
@@ -267,7 +402,11 @@ const barLinks = nav.filter((item) => item.label !== 'Search' && item.label !== 
   }
 
   .sheet-link {
-    display: block;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    cursor: pointer;
+    list-style: none;
     padding: var(--space-4) 0;
     border-bottom: var(--border-w) solid var(--border);
     color: var(--text-strong);
@@ -277,13 +416,43 @@ const barLinks = nav.filter((item) => item.label !== 'Search' && item.label !== 
     text-decoration: none;
   }
 
+  .sheet-link::-webkit-details-marker {
+    display: none;
+  }
+
   .sheet-link.current {
     color: var(--accent);
+  }
+
+  .group[open] :global(.chevron) {
+    transform: rotate(180deg);
+  }
+
+  .sub {
+    display: grid;
+    gap: var(--space-1);
+    padding: var(--space-3) 0 var(--space-4) var(--space-4);
+  }
+
+  .sub a {
+    padding-block: var(--space-2);
+    color: var(--text);
+  }
+
+  .sub .column-title {
+    margin-top: var(--space-3);
+    color: var(--gyan);
   }
 
   .sheet-nav :global(.sheet-contact) {
     width: 100%;
     margin-top: var(--space-6);
+  }
+
+  @media (min-width: 1280px) {
+    .desktop-nav > ul {
+      gap: var(--space-5);
+    }
   }
 
   @media (min-width: 1024px) {
@@ -322,6 +491,64 @@ const barLinks = nav.filter((item) => item.label !== 'Search' && item.label !== 
   opener?.addEventListener('click', open);
   dialog?.querySelector('[data-menu-close]')?.addEventListener('click', close);
   dialog?.querySelectorAll('a').forEach((a) => a.addEventListener('click', close));
+
+  /* Desktop dropdowns: open on hover or with the chevron button; Esc and outside clicks close. */
+  const items = [...document.querySelectorAll<HTMLElement>('[data-menu-item]')];
+  let closeTimer: number | undefined;
+
+  /** Hang the panel under its own menu item, pulled left only as far as needed to stay on screen. */
+  function place(item: HTMLElement) {
+    const panel = item.querySelector<HTMLElement>('.panel');
+    const bar = panel?.offsetParent as HTMLElement | null;
+    if (!panel || !bar) return;
+    panel.style.left = '';
+    panel.style.right = '';
+    const edge = parseFloat(getComputedStyle(bar).paddingRight);
+    const width = panel.offsetWidth;
+    const barBox = bar.getBoundingClientRect();
+    const wanted = item.getBoundingClientRect().left - barBox.left;
+    panel.style.left = `${Math.max(edge, Math.min(wanted, barBox.width - edge - width))}px`;
+    panel.style.right = 'auto';
+  }
+
+  function show(active: HTMLElement | null) {
+    window.clearTimeout(closeTimer);
+    items.forEach((item) => {
+      const on = item === active;
+      item.classList.toggle('open', on);
+      item.querySelector('[data-menu-toggle]')?.setAttribute('aria-expanded', String(on));
+    });
+    if (active) place(active);
+  }
+
+  items.forEach((item) => {
+    item.addEventListener('pointerenter', (e) => {
+      if (e.pointerType === 'mouse') show(item);
+    });
+    item.addEventListener('pointerleave', (e) => {
+      if (e.pointerType === 'mouse') closeTimer = window.setTimeout(() => show(null), 150);
+    });
+    item.querySelector('[data-menu-toggle]')?.addEventListener('click', (e) => {
+      const byMouse = (e as PointerEvent).pointerType === 'mouse';
+      show(!byMouse && item.classList.contains('open') ? null : item);
+    });
+    item.addEventListener('focusout', (e) => {
+      if (item.classList.contains('open') && !item.contains(e.relatedTarget as Node | null)) show(null);
+    });
+    item.querySelectorAll('.panel a').forEach((a) => a.addEventListener('click', () => show(null)));
+  });
+
+  document.addEventListener('keydown', (e) => {
+    if (e.key !== 'Escape') return;
+    const open = items.find((item) => item.classList.contains('open'));
+    if (!open) return;
+    if (open.contains(document.activeElement)) open.querySelector<HTMLElement>('[data-menu-toggle]')?.focus();
+    show(null);
+  });
+
+  document.addEventListener('click', (e) => {
+    if (!items.some((item) => item.contains(e.target as Node))) show(null);
+  });
 
   // Leaving the mobile layout while the sheet is open closes it.
   window.matchMedia('(min-width: 1024px)').addEventListener('change', (e) => {
