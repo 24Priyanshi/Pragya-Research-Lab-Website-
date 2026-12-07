@@ -13,7 +13,7 @@ export type ThemeChoice = 'light' | 'dark' | 'system';
 export type ResolvedTheme = 'light' | 'dark';
 
 export const STORAGE_KEY = 'pragya-theme';
-const DEFAULT_THEME: ThemeChoice = 'dark';
+const DEFAULT_THEME: ThemeChoice = 'light';
 
 const listeners = new Set<(theme: ResolvedTheme) => void>();
 const media = () => window.matchMedia('(prefers-color-scheme: dark)');

@@ -31,7 +31,7 @@ const imageUrl = new URL(ogImage, Astro.site ?? site.url).href;
 ---
 
 <!doctype html>
-<html lang="en" data-theme="dark">
+<html lang="en" data-theme="light">
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
@@ -60,7 +60,7 @@ const imageUrl = new URL(ogImage, Astro.site ?? site.url).href;
     <script is:inline>
       (function () {
         const root = document.documentElement;
-        let theme = 'dark';
+        let theme = 'light';
         try {
           const stored = localStorage.getItem('pragya-theme');
           if (stored === 'light' || stored === 'dark') theme = stored;

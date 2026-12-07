@@ -155,8 +155,7 @@
   }
 }
 
-/* ---------- 3. Dark theme (default) ---------- */
-:root,
+/* ---------- 3. Dark theme ---------- */
 :root[data-theme='dark'] {
   color-scheme: dark;
   --bg: var(--brand-ink);
@@ -175,7 +174,8 @@
   --overlay: rgb(5 10 15 / 0.72);
 }
 
-/* ---------- 4. Light theme (warm) ---------- */
+/* ---------- 4. Light theme (warm, default) ---------- */
+:root,
 :root[data-theme='light'] {
   color-scheme: light;
   --bg: var(--brand-paper);

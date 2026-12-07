@@ -54,12 +54,12 @@ try {
 
 console.log('\npa11y (WCAG 2 AA), both themes');
 for (const path of ALL) {
-  for (const theme of ['dark', 'light']) {
+  for (const theme of ['light', 'dark']) {
     const result = await pa11y(BASE + path, {
       standard: 'WCAG2AA',
       chromeLaunchConfig: { executablePath: chromePath },
       // Each run is a fresh profile; pick the theme by setting the attribute the head script writes.
-      actions: theme === 'light' ? ['click element [data-theme-toggle]', 'wait for element html[data-theme="light"] to be added'] : [],
+      actions: theme === 'dark' ? ['click element [data-theme-toggle]', 'wait for element html[data-theme="dark"] to be added'] : [],
       wait: 600,
     });
     const errors = result.issues.filter((i) => i.type === 'error');
