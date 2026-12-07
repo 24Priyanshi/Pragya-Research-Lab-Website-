@@ -32,6 +32,10 @@ if (!(await up())) {
 }
 if (!(await up())) throw new Error('Preview server did not start. Run `npm run build` first.');
 
+if ((await (await fetch(BASE)).text()).includes('/@vite/client')) {
+  throw new Error('Port 4321 is serving `npm run dev`. Stop it first: scores are only meaningful on the built site.');
+}
+
 mkdirSync('audit-report', { recursive: true });
 let failed = false;
 const chrome = await launch({ chromePath, chromeFlags: ['--headless=new'] });
