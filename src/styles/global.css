@@ -3,7 +3,7 @@
 /*
  * Tailwind 4 is wired to the theme provider (tokens.css) and to nothing else.
  * The built-in palette, font sizes, radii and shadows are reset, so a class
- * like `bg-blue-500` does not exist. Arbitrary values (`bg-[#fff]`, `p-[13px]`)
+ * like `bg-blue-500` does not exist. Arbitrary bracket values
  * are rejected by `npm run lint`.
  */
 @theme inline {
