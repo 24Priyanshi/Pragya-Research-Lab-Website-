@@ -32,6 +32,8 @@ const sheetLinks = nav.filter((item) => item.label !== 'Search' && item.label !=
       <ul>
         {
           nav.map((item) =>
+            /* SEARCH is hidden from the navbar. To bring it back, replace the line
+               `item === search ? null : (` below with this block:
             item === search ? (
               <li class="item">
                 <button type="button" class="nav-link search-trigger" data-search-open>
@@ -40,6 +42,8 @@ const sheetLinks = nav.filter((item) => item.label !== 'Search' && item.label !=
                 </button>
               </li>
             ) : (
+            */
+            item === search ? null : (
               <li class="item" data-menu-item>
                 {item === contact ? (
                   <Button href={item.href} aria-current={isCurrent(item.href) ? 'page' : undefined} class="contact-btn">
@@ -90,9 +94,11 @@ const sheetLinks = nav.filter((item) => item.label !== 'Search' && item.label !=
     </nav>
 
     <div class="actions">
+      {/* SEARCH is hidden from the navbar (phones). Uncomment to bring it back.
       <button type="button" class="icon-btn mobile-only" data-search-open aria-label="Search">
         <Icon name="lucide:search" class="glyph" />
       </button>
+      */}
       <ThemeToggle />
       <button
         type="button"
