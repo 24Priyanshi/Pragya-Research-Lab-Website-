@@ -36,36 +36,42 @@ const links = personLinks(person.links);
     }
   </div>
 
-  <h3 id={person.slug} class="name">
-    <a class="open" href={`/people/${person.slug}`}>{person.name}</a>
-  </h3>
-  <p class="role">{person.role}</p>
-  {person.affiliation && <p class="aff">{person.affiliation}</p>}
-  {person.coAdvisor && <p class="aff">(Co-advised with {person.coAdvisor})</p>}
+  <!-- Above the line: who they are. -->
+  <div class="who" data-equal="who">
+    <h3 id={person.slug} class="name">
+      <a class="open" href={`/people/${person.slug}`}>{person.name}</a>
+    </h3>
+    <p class="role">{person.role}</p>
+    {person.affiliation && <p class="aff">{person.affiliation}</p>}
+    {person.coAdvisor && <p class="aff">(Co-advised with {person.coAdvisor})</p>}
+  </div>
 
-  {
-    links.length > 0 && (
-      <ul class="icons" aria-label={`Links for ${person.name}`}>
-        {links.map((item) => (
-          <li>
-            <IconLink href={item.href} icon={item.icon} label={linkLabel(person.name, item)} />
-          </li>
-        ))}
-      </ul>
-    )
-  }
+  <!-- Below the line: links and interests. -->
+  <div class="extra" data-equal="extra">
+    {
+      links.length > 0 && (
+        <ul class="icons" aria-label={`Links for ${person.name}`}>
+          {links.map((item) => (
+            <li>
+              <IconLink href={item.href} icon={item.icon} label={linkLabel(person.name, item)} />
+            </li>
+          ))}
+        </ul>
+      )
+    }
 
-  {
-    person.tags.length > 0 && (
-      <ul class="tags" aria-label="Research interests">
-        {person.tags.slice(0, 3).map((t) => (
-          <li>
-            <Tag label={t} />
-          </li>
-        ))}
-      </ul>
-    )
-  }
+    {
+      person.tags.length > 0 && (
+        <ul class="tags" aria-label="Research interests">
+          {person.tags.slice(0, 3).map((t) => (
+            <li>
+              <Tag label={t} />
+            </li>
+          ))}
+        </ul>
+      )
+    }
+  </div>
 </article>
 
 <style>
@@ -75,7 +81,10 @@ const links = personLinks(person.links);
     flex-direction: column;
     align-items: center;
     gap: var(--space-1);
-    padding: var(--space-4);
+    /* one width for every card: the photo plus a small margin on each side */
+    width: calc(var(--photo-card) + var(--space-6));
+    flex: none;
+    padding: var(--space-4) var(--space-3);
     border-radius: var(--radius-card);
     text-align: center;
     transition:
@@ -150,6 +159,25 @@ const links = personLinks(person.links);
     color: var(--text-muted);
     font-size: var(--fs-small);
     line-height: var(--lh-tight);
+  }
+
+  .who {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: var(--space-1);
+    width: 100%;
+  }
+
+  .extra {
+    width: 100%;
+    margin-top: var(--space-3);
+    padding-top: var(--space-3);
+    border-top: var(--border-w) solid var(--border);
+  }
+
+  .extra > :first-child {
+    margin-top: 0;
   }
 
   .icons,

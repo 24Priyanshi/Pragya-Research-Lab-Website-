@@ -65,6 +65,37 @@ const alumniLine = (p: (typeof people)[number]) =>
     }
   </div>
   <script>
+    /*
+     * Same height for every card: the block above the line and the block below it
+     * each take the height of the tallest one on this screen, so
+     * the lines and card edges align. Nothing is a fixed number; it is measured
+     * again when the width changes. Without JavaScript, cards in a row still match.
+     */
+    const parts = ['who', 'extra'];
+
+    function equalise() {
+      for (const part of parts) {
+        const blocks = [...document.querySelectorAll<HTMLElement>(`[data-equal="${part}"]`)];
+        blocks.forEach((b) => (b.style.minHeight = ''));
+        const tallest = Math.max(0, ...blocks.map((b) => b.getBoundingClientRect().height));
+        blocks.forEach((b) => (b.style.minHeight = `${tallest}px`));
+      }
+    }
+
+    equalise();
+    void document.fonts.ready.then(equalise);
+
+    let width = window.innerWidth;
+    let timer: number | undefined;
+    window.addEventListener('resize', () => {
+      if (window.innerWidth === width) return;
+      width = window.innerWidth;
+      window.clearTimeout(timer);
+      timer = window.setTimeout(equalise, 100);
+    });
+  </script>
+
+  <script>
     // Old links such as /people/#amitava-das now lead to that person's own page.
     const slug = decodeURIComponent(window.location.hash.slice(1));
     if (slug && document.querySelector(`[data-person-card="${CSS.escape(slug)}"]`)) {
@@ -118,7 +149,7 @@ const alumniLine = (p: (typeof people)[number]) =>
 
   .grid {
     display: grid;
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
     gap: calc(var(--space-1) * 14) var(--space-8);
     margin: 0;
     padding: 0;
@@ -128,7 +159,7 @@ const alumniLine = (p: (typeof people)[number]) =>
   .grid > li {
     display: flex;
     justify-content: center;
-    align-items: flex-start;
+    align-items: stretch;
   }
 
   .alumni-sub {
@@ -147,25 +178,25 @@ const alumniLine = (p: (typeof people)[number]) =>
 
   @media (min-width: 480px) {
     .grid {
-      grid-template-columns: repeat(2, 1fr);
+      grid-template-columns: repeat(2, minmax(0, 1fr));
     }
   }
 
   @media (min-width: 768px) {
     .grid {
-      grid-template-columns: repeat(3, 1fr);
+      grid-template-columns: repeat(3, minmax(0, 1fr));
     }
   }
 
   @media (min-width: 1024px) {
     .grid {
-      grid-template-columns: repeat(4, 1fr);
+      grid-template-columns: repeat(4, minmax(0, 1fr));
     }
   }
 
   @media (min-width: 1280px) {
     .grid {
-      grid-template-columns: repeat(5, 1fr);
+      grid-template-columns: repeat(5, minmax(0, 1fr));
     }
   }
 </style>
