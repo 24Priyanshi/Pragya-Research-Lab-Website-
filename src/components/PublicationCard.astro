@@ -48,8 +48,8 @@ const bibData = cite
   data-topics={pub.topics.join('|')}
   data-search={search}
 >
-  <div class="meta">
-    <KindLabel kind={typeLabel(pub.type)} tone="accent" />
+  <div class="meta" data-pagefind-ignore>
+    {pub.type !== 'other' && <KindLabel kind={typeLabel(pub.type)} tone="accent" />}
     <span class="year">{pub.year}</span>
   </div>
 
@@ -58,22 +58,8 @@ const bibData = cite
       {href ? <a href={href} rel="noopener">{pub.title}</a> : pub.title}
     </h3>
 
-    <p class="authors">
-      {
-        authors.map((a, i) => (
-          <>
-            {a.slug ? (
-              <a class="lab-author" href={`/people/#${a.slug}`}>
-                {a.name}
-              </a>
-            ) : (
-              a.name
-            )}
-            {i < authors.length - 1 ? ', ' : ''}
-          </>
-        ))
-      }
-    </p>
+    <!-- kept on one line so no space appears before the commas -->
+    <p class="authors">{authors.map((a, i) => (<>{i > 0 && ', '}{a.slug ? <a class="lab-author" href={`/people/${a.slug}`}>{a.name}</a> : a.name}</>))}</p>
 
     {(venueLine || status) && (
       <p class="venue">
@@ -84,7 +70,7 @@ const bibData = cite
 
     {
       (pub.links.arxiv || pub.links.pdf || pub.links.doi || pub.links.code || cite) && (
-        <div class="actions">
+        <div class="actions" data-pagefind-ignore>
           {pub.links.arxiv && <a class="act" href={pub.links.arxiv} rel="noopener">arXiv</a>}
           {pub.links.pdf && <a class="act" href={pub.links.pdf} rel="noopener">PDF</a>}
           {pub.links.doi && <a class="act" href={pub.links.doi} rel="noopener">DOI</a>}
