@@ -4,7 +4,7 @@ import { parse as parseYaml } from 'yaml';
 import { applyOverrides, type PublicationOverride } from '../src/lib/publications';
 import { bibMatchesPaper, parseBib, type ParsedBib } from './lib/bibtex';
 import { httpGet } from './lib/http';
-import { hasAuthor, normalizeTitle, titlesMatch, tokenSetSimilarity, verifyCandidate } from './match';
+import { normalizeTitle, titlesMatch, verifyCandidate, yearsMatch } from './match';
 import { aclBibSource, aclIsMainVenue, aclPdf, aclVenueLabel } from './sources/acl';
 import { arxivAbs, arxivBibSource, arxivComment, arxivPdf, normalizeArxivId } from './sources/arxiv';
 import { dblpBibSource, isDblpPreprint } from './sources/dblp';
@@ -167,10 +167,6 @@ function venueFrom(source: BibSource, f: Fetched, ids: Ids, year: number): strin
   return null;
 }
 
-function stripSuffix(url: string): string {
-  return url;
-}
-
 function unverifiedRecord(entry: ListEntry): PublicationRecord {
   return {
     id: entry.id,
@@ -324,7 +320,7 @@ export async function resolveEntry(
     location: bib?.source.name === 'ACL Anthology' ? bib.parsed.address : null,
     links: {
       arxiv: arxivId ? arxivAbs(arxivId) : null,
-      pdf: stripSuffix(pdf ?? '') || null,
+      pdf,
       doi: doi && !isArxivDoi(doi) ? doiUrl(doi) : null,
       code: null,
       scholar: entry.scholarLink ?? scholarSearchUrl(entry.title),
@@ -399,10 +395,36 @@ export interface RunOptions {
   sourceLabel: 'legacy-site' | 'google-scholar';
 }
 
+/**
+ * First full sync after seed mode: pair each `legacy:` id with its Scholar
+ * citation_id (same title and year rule) so the lab's overrides carry over.
+ */
+export function mapLegacyIds(previous: PublicationRecord[], list: ListEntry[]) {
+  const legacy = previous.filter((p) => p.id.startsWith('legacy:'));
+  const pairs: Array<{ from: string; to: string }> = [];
+  const taken = new Set<string>();
+  for (const old of legacy) {
+    const found = list.find((e) => !taken.has(e.id) && titlesMatch(old.title, e.title) && yearsMatch(old.year, e.year));
+    if (!found) continue;
+    taken.add(found.id);
+    pairs.push({ from: old.id, to: found.id });
+  }
+  const paired = new Set(pairs.map((p) => p.from));
+  return {
+    pairs,
+    onlyOld: legacy.filter((p) => !paired.has(p.id)).map((p) => `${p.title} (\`${p.id}\`)`),
+    onlyScholar: legacy.length ? list.filter((e) => !taken.has(e.id)).map((e) => `${e.title} (\`${e.id}\`)`) : [],
+  };
+}
+
 export async function runPipeline(options: RunOptions): Promise<void> {
   const aliases = loadAliases();
   const overrides = loadOverrides();
   const previous = loadPrevious();
+  const mapping = options.mode === 'sync' ? mapLegacyIds(previous, options.list) : null;
+  for (const { from, to } of mapping?.pairs ?? []) {
+    if (overrides[from] && !overrides[to]) overrides[to] = overrides[from];
+  }
   const today = new Date().toISOString().slice(0, 10);
   const { list } = options;
 
@@ -444,7 +466,30 @@ export async function runPipeline(options: RunOptions): Promise<void> {
     PATHS.meta,
     JSON.stringify({ syncedAt: today, source: options.sourceLabel, count: records.length }, null, 2) + '\n',
   );
-  writeFileSync(PATHS.report, buildReport({ options, today, previous, records, results: kept, merged, overrides }));
+  let report = buildReport({ options, today, previous, records, results: kept, merged, overrides });
+  if (mapping && (mapping.pairs.length || mapping.onlyOld.length)) {
+    const current = loadOverrides();
+    const bullets = (items: string[]) => (items.length ? items.map((i) => `- ${i}`) : ['None.']);
+    const renames = mapping.pairs.filter((m) => current[m.from]).map((m) => `\`${m.from}\` -> \`${m.to}\``);
+    report += [
+      '',
+      '## Move from seed ids to Scholar ids',
+      '',
+      'Rename these keys in `src/content/publications-overrides.yaml`, otherwise later edits there will not apply:',
+      '',
+      ...bullets(renames),
+      '',
+      '### Only in the old list',
+      '',
+      ...bullets(mapping.onlyOld),
+      '',
+      '### Only on Google Scholar',
+      '',
+      ...bullets(mapping.onlyScholar),
+      '',
+    ].join('\n');
+  }
+  writeFileSync(PATHS.report, report);
 
   const cite = records.filter((r) => r.bibtex).length;
   const unverified = records.filter((r) => !r.verified).length;
@@ -562,5 +607,3 @@ function buildReport(ctx: {
   }
   return out.join('\n');
 }
-
-export { hasAuthor, tokenSetSimilarity };
