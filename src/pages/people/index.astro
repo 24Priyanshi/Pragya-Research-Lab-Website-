@@ -1,19 +1,9 @@
 ---
-import BaseLayout from '../layouts/BaseLayout.astro';
-import PersonCard from '../components/PersonCard.astro';
-import PersonDrawer from '../components/PersonDrawer.astro';
-import { GROUPS, getPeople, getPublications, getSite } from '../lib/content';
-import { paperHasPerson } from '../lib/authors';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import PersonCard from '../../components/PersonCard.astro';
+import { GROUPS, getPeople } from '../../lib/content';
 
-const site = await getSite();
 const people = await getPeople();
-const pubs = await getPublications();
-
-function papersFor(person: (typeof people)[number]) {
-  return pubs
-    .filter((p) => paperHasPerson(p.authors, { slug: person.slug, name: person.name, aliases: person.aliases }))
-    .map((p) => ({ anchor: p.anchor, title: p.title, year: p.year }));
-}
 
 const groups = GROUPS.map((g) => ({
   ...g,
@@ -25,27 +15,11 @@ const phd = alumni.filter((p) => /ph\.?\s?d/i.test(p.alumni?.degree ?? ''));
 const other = alumni.filter((p) => !phd.includes(p));
 const alumniLine = (p: (typeof people)[number]) =>
   [p.name, p.alumni?.degree, p.alumni?.year].filter(Boolean).join(', ') + (p.alumni?.next ? ` → ${p.alumni.next}` : '');
-
-const jsonLd = [
-  {
-    '@context': 'https://schema.org',
-    '@graph': people
-      .filter((p) => p.group !== 'alumni')
-      .map((p) => ({
-        '@type': 'Person',
-        '@id': `${site.url}/people/#${p.slug}`,
-        name: p.name,
-        jobTitle: p.role,
-        ...(p.affiliation ? { affiliation: { '@type': 'Organization', name: p.affiliation } } : {}),
-        ...(p.links.scholar ? { sameAs: [p.links.scholar] } : {}),
-      })),
-  },
-];
 ---
 
-<BaseLayout title="People" description="The people of Pragya Lab: faculty, mentors, collaborators and students." jsonLd={jsonLd} indexed>
+<BaseLayout title="People" description="The people of Pragya Lab: faculty, mentors, collaborators and students.">
   <div class="container-page page">
-    <header class="top" data-pagefind-ignore>
+    <header class="top">
       <h1 class="page-title">People</h1>
       <p class="lede">The researchers, mentors and collaborators who make up Pragya Lab.</p>
       <nav class="chips" aria-label="Jump to a group">
@@ -62,7 +36,7 @@ const jsonLd = [
             <ul class="grid">
               {g.members.map((person) => (
                 <li>
-                  <PersonCard person={person} papers={papersFor(person)} />
+                  <PersonCard person={person} />
                 </li>
               ))}
             </ul>
@@ -90,7 +64,13 @@ const jsonLd = [
       )
     }
   </div>
-  <PersonDrawer />
+  <script>
+    // Old links such as /people/#amitava-das now lead to that person's own page.
+    const slug = decodeURIComponent(window.location.hash.slice(1));
+    if (slug && document.querySelector(`[data-person-card="${CSS.escape(slug)}"]`)) {
+      window.location.replace(`/people/${slug}/`);
+    }
+  </script>
 </BaseLayout>
 
 <style>

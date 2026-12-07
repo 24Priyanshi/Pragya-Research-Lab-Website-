@@ -13,7 +13,7 @@ const { slug, name, file, position = '50% 30%' } = Astro.props;
 const photo = findImage('people', slug, file);
 ---
 
-<a class="avatar" href={`/people/#${slug}`}>
+<a class="avatar" href={`/people/${slug}`}>
   <span class="pic">
     {
       photo ? (

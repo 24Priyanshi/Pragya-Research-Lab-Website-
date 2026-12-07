@@ -9,11 +9,9 @@ import type { Person } from '../lib/content';
 
 interface Props {
   person: Person;
-  /** publications whose authors include this person ("Papers with the lab") */
-  papers: Array<{ anchor: string; title: string; year: number }>;
 }
 
-const { person, papers } = Astro.props;
+const { person } = Astro.props;
 const photo = findImage('people', person.slug, person.photo);
 const links = personLinks(person.links);
 ---
@@ -39,7 +37,7 @@ const links = personLinks(person.links);
   </div>
 
   <h3 id={person.slug} class="name">
-    <button type="button" class="open" data-open-person={person.slug}>{person.name}</button>
+    <a class="open" href={`/people/${person.slug}`}>{person.name}</a>
   </h3>
   <p class="role">{person.role}</p>
   {person.affiliation && <p class="aff">{person.affiliation}</p>}
@@ -68,48 +66,6 @@ const links = personLinks(person.links);
       </ul>
     )
   }
-
-  <!-- Full details; the drawer shows a copy of this block. -->
-  <div class="detail" hidden data-detail>
-    <p class="d-aff" data-d-aff>{[person.affiliation, person.coAdvisor ? `Co-advised with ${person.coAdvisor}` : null].filter(Boolean).join(' · ')}</p>
-    {person.bio && <p class="d-bio">{person.bio}</p>}
-    {
-      person.tags.length > 0 && (
-        <ul class="d-tags" aria-label="Research interests">
-          {person.tags.map((t) => (
-            <li>
-              <span class="d-tag">{t}</span>
-            </li>
-          ))}
-        </ul>
-      )
-    }
-    {
-      links.length > 0 && (
-        <ul class="d-links">
-          {links.map((item) => (
-            <li>
-              <a href={item.href} rel="noopener">{item.site}</a>
-            </li>
-          ))}
-        </ul>
-      )
-    }
-    {
-      papers.length > 0 && (
-        <div class="d-papers">
-          <h4>Papers with the lab</h4>
-          <ul>
-            {papers.map((p) => (
-              <li>
-                <a href={`/publications/#${p.anchor}`}>{p.title}</a> <span>({p.year})</span>
-              </li>
-            ))}
-          </ul>
-        </div>
-      )
-    }
-  </div>
 </article>
 
 <style>
@@ -183,6 +139,7 @@ const links = personLinks(person.links);
 
   .open:hover {
     color: var(--accent);
+    text-decoration: none;
   }
 
   .role {
@@ -214,9 +171,5 @@ const links = personLinks(person.links);
   .tags {
     gap: var(--space-2);
     margin-top: var(--space-3);
-  }
-
-  .detail {
-    display: none;
   }
 </style>
