@@ -18,3 +18,29 @@ body::before {
 :root[data-theme] .band {
   background-image: var(--band-bg);
 }
+
+/* Raised cards: no hard outline, a lit top edge and layered shadows. */
+:root[data-theme] :is(.pub, .area, .card, .head-card, .frame) {
+  border-color: var(--card-line);
+  background-color: var(--surface);
+  background-image: var(--card-bg);
+  box-shadow: var(--shadow-card);
+}
+
+:root[data-theme] .counts {
+  border-color: var(--card-line);
+  box-shadow: var(--shadow-card);
+}
+
+:root[data-theme] :is(.pub, .area, .card) {
+  transition:
+    transform var(--hover-transition) var(--ease-hover),
+    box-shadow var(--hover-transition) var(--ease-hover);
+}
+
+@media (hover: hover) {
+  :root[data-theme] :is(.pub, .area, .card):hover {
+    transform: translateY(var(--lift));
+    box-shadow: var(--shadow-card-hover);
+  }
+}
