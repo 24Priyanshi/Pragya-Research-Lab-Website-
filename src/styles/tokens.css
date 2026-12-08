@@ -127,6 +127,7 @@
   --logo-filter-hover: grayscale(0);
   --aspect-image: 16 / 10;
   --aspect-portrait: 4 / 5;
+  --aspect-placeholder-phone: 5 / 2; /* shorter empty-image boxes on phones */
 }
 
 @media (min-width: 768px) {

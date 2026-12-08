@@ -94,7 +94,7 @@ const jsonLd = [
         </ul>
         <p class="more"><a href="/news">See more →</a></p>
       </div>
-      <figure class="spot">
+      <figure class:list={['spot', !spotlight && 'empty']}>
         <div class="frame">
           {
             spotlight ? (
@@ -418,9 +418,51 @@ const jsonLd = [
     }
   }
 
+  /* Phones: one centred column. */
   @media (max-width: 767px) {
+    .intro {
+      justify-items: center;
+      gap: var(--space-6);
+      padding-block: var(--space-6) var(--space-10);
+      text-align: center;
+    }
+
     .art {
-      max-width: calc(var(--space-1) * 60);
+      width: 100%;
+      max-width: calc(var(--space-1) * 72);
+    }
+
+    .copy {
+      width: 100%;
+    }
+
+    .say {
+      justify-content: center;
+    }
+
+    .about {
+      margin-inline: auto;
+    }
+
+    .buttons {
+      display: grid;
+    }
+
+    .stats,
+    .press-title {
+      text-align: center;
+    }
+
+    /* An empty "latest news" picture only wastes a screen on a phone. */
+    .spot.empty {
+      display: none;
+    }
+
+    .logos {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      justify-items: center;
+      text-align: center;
     }
   }
 </style>

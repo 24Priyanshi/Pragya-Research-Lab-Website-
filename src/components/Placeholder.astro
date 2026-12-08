@@ -130,4 +130,18 @@ const initials = label
     line-height: 1;
     letter-spacing: var(--ls-display);
   }
+
+  @media (max-width: 767px) {
+    .ph-image,
+    .ph-image.portrait {
+      aspect-ratio: var(--aspect-placeholder-phone);
+    }
+
+    .ph-media {
+      height: auto;
+      font-size: var(--fs-body);
+      line-height: var(--lh-tight);
+      white-space: normal;
+    }
+  }
 </style>

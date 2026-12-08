@@ -196,4 +196,15 @@ const bibData = cite
       gap: var(--space-2);
     }
   }
+
+  /* Home and other short lists on phones: long author lists stop after two lines. */
+  @media (max-width: 767px) {
+    .compact .authors {
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      line-clamp: 2;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+    }
+  }
 </style>
