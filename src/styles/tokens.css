@@ -144,6 +144,14 @@
   }
 }
 
+/* Phones: smaller people cards so two fit side by side */
+@media (max-width: 639px) {
+  :root {
+    --photo-card: 120px;
+    --fs-name: 18px;
+  }
+}
+
 /* Mobile type scale (< 768 px) */
 @media (max-width: 767px) {
   :root {

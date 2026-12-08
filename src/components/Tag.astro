@@ -11,7 +11,7 @@ const { label, class: className } = Astro.props;
 <style>
   .tag {
     display: inline-block;
-    max-width: var(--tag-max-w);
+    max-width: min(var(--tag-max-w), 100%);
     padding: var(--space-1) var(--space-3);
     border-radius: var(--radius-tag);
     background-color: var(--tag-bg);
