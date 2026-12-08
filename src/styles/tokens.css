@@ -181,6 +181,21 @@
   --tag-bg: var(--brand-navy);
   --header-bg: rgb(11 22 32 / 0.8);
   --overlay: rgb(5 10 15 / 0.72);
+
+  /* Depth: soft light behind the page, cards that sit above it */
+  --page-glow:
+    radial-gradient(60rem 42rem at 8% -8%, rgb(209 137 88 / 0.2), transparent 62%),
+    radial-gradient(56rem 46rem at 100% 22%, rgb(27 68 98 / 0.65), transparent 65%),
+    radial-gradient(52rem 40rem at 30% 108%, rgb(209 137 88 / 0.12), transparent 60%);
+  --card-bg: linear-gradient(158deg, rgb(40 68 92 / 0.55), transparent 55%);
+  --card-line: rgb(254 231 201 / 0.09);
+  --shadow-card:
+    inset 0 1px 0 rgb(254 231 201 / 0.07), 0 2px 4px rgb(0 0 0 / 0.3),
+    0 14px 28px -10px rgb(0 0 0 / 0.55), 0 32px 56px -28px rgb(0 0 0 / 0.65);
+  --shadow-card-hover:
+    inset 0 1px 0 rgb(254 231 201 / 0.12), 0 4px 8px rgb(0 0 0 / 0.3),
+    0 24px 44px -12px rgb(0 0 0 / 0.65), 0 44px 72px -30px rgb(209 137 88 / 0.3);
+  --band-bg: linear-gradient(135deg, var(--brand-navy), rgb(27 68 98 / 0.55) 55%, rgb(154 82 38 / 0.4));
 }
 
 /* ---------- 4. Light theme (warm, default) ---------- */
@@ -201,4 +216,18 @@
   --tag-bg: var(--brand-cream);
   --header-bg: rgb(255 248 238 / 0.85);
   --overlay: rgb(11 22 32 / 0.5);
+
+  --page-glow:
+    radial-gradient(60rem 42rem at 8% -8%, rgb(209 137 88 / 0.28), transparent 62%),
+    radial-gradient(56rem 46rem at 102% 24%, rgb(27 68 98 / 0.13), transparent 65%),
+    radial-gradient(60rem 44rem at 25% 108%, rgb(254 207 150 / 0.55), transparent 62%);
+  --card-bg: linear-gradient(158deg, rgb(255 255 255 / 0), rgb(254 231 201 / 0.42));
+  --card-line: rgb(154 82 38 / 0.08);
+  --shadow-card:
+    inset 0 1px 0 rgb(255 255 255 / 0.9), 0 2px 4px rgb(87 48 20 / 0.07),
+    0 14px 28px -10px rgb(87 48 20 / 0.2), 0 32px 56px -28px rgb(87 48 20 / 0.3);
+  --shadow-card-hover:
+    inset 0 1px 0 rgb(255 255 255 / 0.9), 0 4px 8px rgb(87 48 20 / 0.08),
+    0 24px 44px -12px rgb(87 48 20 / 0.28), 0 44px 72px -30px rgb(154 82 38 / 0.45);
+  --band-bg: linear-gradient(135deg, var(--brand-cream), #fddcb4 60%, #f6c79a);
 }

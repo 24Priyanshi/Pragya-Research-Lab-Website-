@@ -1,0 +1,20 @@
+/*
+ * Depth layer: the soft gradient behind every page and the raised look of cards.
+ * Values come from tokens.css; delete this import to return to flat panels.
+ */
+body {
+  background-color: transparent;
+}
+
+body::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  background-image: var(--page-glow);
+  pointer-events: none;
+}
+
+:root[data-theme] .band {
+  background-image: var(--band-bg);
+}
