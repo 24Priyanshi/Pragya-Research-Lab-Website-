@@ -130,4 +130,16 @@ const links = site.nav.filter((item) => item.label !== 'Search');
       grid-template-columns: 1.4fr 1fr 1fr;
     }
   }
+
+  /* Phones: page links in three columns instead of one long list. */
+  @media (max-width: 767px) {
+    .grid {
+      gap: var(--space-8);
+    }
+
+    nav ul {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: var(--space-3);
+    }
+  }
 </style>

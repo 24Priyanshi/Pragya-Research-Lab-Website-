@@ -215,5 +215,10 @@ const links = personLinks(person.links);
     .role {
       font-size: var(--fs-small);
     }
+
+    /* two interests on the card keeps cards short; the person's page lists all */
+    .tags li:nth-child(n + 3) {
+      display: none;
+    }
   }
 </style>
