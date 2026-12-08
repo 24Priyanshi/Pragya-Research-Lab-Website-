@@ -125,6 +125,7 @@
   --card-intrinsic: 200px; /* reserved height for off-screen cards (content-visibility) */
   --logo-filter-rest: grayscale(1);
   --logo-filter-hover: grayscale(0);
+  --stage-h: clamp(210px, 36vw, 420px); /* height of the floating 3D logo */
   --aspect-image: 16 / 10;
   --aspect-portrait: 4 / 5;
   --aspect-placeholder-phone: 5 / 2; /* shorter empty-image boxes on phones */

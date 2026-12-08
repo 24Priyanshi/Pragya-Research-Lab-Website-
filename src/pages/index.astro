@@ -3,6 +3,7 @@ import { Image } from 'astro:assets';
 import BaseLayout from '../layouts/BaseLayout.astro';
 import Button from '../components/Button.astro';
 import AudioButton from '../components/AudioButton.astro';
+import Logo3D from '../components/Logo3D.astro';
 import Stat from '../components/Stat.astro';
 import NewsItem from '../components/NewsItem.astro';
 import SiteImage from '../components/SiteImage.astro';
@@ -41,6 +42,11 @@ const jsonLd = [
 ---
 
 <BaseLayout title={site.name} description={site.description} jsonLd={jsonLd}>
+  <!-- The floating 3D-printed logo, first thing on the page -->
+  <div class="container-page">
+    <Logo3D label="Pragya logo" />
+  </div>
+
   <!-- 1. Intro (Precog layout) -->
   <section class="intro container-page" id="about">
     <div class="art">
@@ -428,6 +434,7 @@ const jsonLd = [
     }
 
     .art {
+      order: 2;
       width: 100%;
       max-width: calc(var(--space-1) * 72);
     }

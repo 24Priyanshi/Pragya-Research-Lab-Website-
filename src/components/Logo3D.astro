@@ -1,0 +1,73 @@
+---
+/**
+ * The levitating 3D-printed logo at the front of the Home page. The flat logo is
+ * shown first and stays if WebGL or JavaScript is unavailable.
+ */
+import { Image } from 'astro:assets';
+import { findImage } from '../lib/images';
+
+interface Props {
+  label: string;
+}
+const { label } = Astro.props;
+const logo = findImage('brand', 'logo');
+---
+
+{
+  logo && (
+    <div class="stage" data-logo3d={logo.src}>
+      <Image src={logo} alt={label} class="flat" loading="eager" />
+      <canvas role="img" aria-label={`${label}, shown as a floating 3D print`} />
+    </div>
+  )
+}
+
+<style>
+  .stage {
+    position: relative;
+    width: 100%;
+    height: var(--stage-h);
+  }
+
+  canvas,
+  .stage :global(.flat) {
+    position: absolute;
+  }
+
+  canvas {
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    visibility: hidden;
+    touch-action: pan-y;
+  }
+
+  .stage :global(.flat) {
+    top: 50%;
+    left: 50%;
+    width: min(70%, calc(var(--space-1) * 104));
+    height: auto;
+    transform: translate(-50%, -50%);
+    border-radius: var(--radius-card);
+    box-shadow: var(--shadow-card);
+  }
+
+  .stage:global(.ready) canvas {
+    visibility: visible;
+  }
+
+  .stage:global(.ready) :global(.flat) {
+    visibility: hidden;
+  }
+</style>
+
+<script>
+  import { mountLogo3d } from '../lib/logo3d';
+
+  document.querySelectorAll<HTMLElement>('[data-logo3d]').forEach((stage) => {
+    const canvas = stage.querySelector('canvas');
+    if (canvas) {
+      mountLogo3d(stage, canvas, stage.dataset.logo3d!).catch(() => stage.classList.remove('ready'));
+    }
+  });
+</script>

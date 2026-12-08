@@ -34,3 +34,9 @@ Updated 7 Dec 2026. The design is in `Pragya Lab Website — System Design.md`.
 - The doc asks for at most 2 font files per page but names four families: two are preloaded, mono and Devanagari load only where used.
 - Search needs JavaScript; without it `/search` links to the list pages.
 - Papers without a verified type have no type label and appear only under "All".
+
+## Added 8 Dec 2026
+
+- Phone layout pass: centred home, two people per row (two tags each on the card), empty news picture hidden on phones.
+- Gradient backdrop and raised cards (`src/styles/depth.css`).
+- Floating 3D-printed logo at the top of Home (`src/lib/logo3d.ts`); the flat logo is the fallback. Lighthouse/pa11y not re-run since.
