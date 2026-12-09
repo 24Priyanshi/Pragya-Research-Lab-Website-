@@ -13,7 +13,6 @@ import CiteDialog from '../components/CiteDialog.astro';
 import { findImage } from '../lib/images';
 import { getMedia, getNews, getPeople, getPublications, getSite } from '../lib/content';
 import { selectedPublications } from '../lib/publications';
-import { homeStats } from '../lib/stats';
 
 const site = await getSite();
 const pubs = await getPublications();
@@ -21,7 +20,6 @@ const news = await getNews();
 const media = await getMedia();
 const people = (await getPeople()).map(({ slug, name, aliases }) => ({ slug, name, aliases }));
 
-const stats = homeStats(pubs);
 const latest = news.slice(0, 3);
 const spotlight = news.find((n) => findImage('news', n.slug, n.image));
 const selected = selectedPublications(pubs, 6);
@@ -79,14 +77,6 @@ const jsonLd = [
         <Button href="/contact" variant="secondary">{site.intro.buttons.secondary}</Button>
       </div>
     </div>
-  </section>
-
-  <!-- 2. Stat strip -->
-  <section class="stats container-page" aria-label="Lab in numbers">
-    <Stat value={stats.publications} label="Publications" />
-    <Stat value={stats.conferencePapers} label="Conference papers" />
-    <Stat value={stats.journalArticles} label="Journal articles" />
-    <Stat value={stats.yearsOfResearch} label="Years of research" />
   </section>
 
   <!-- 3. Latest News (Precog layout) -->
