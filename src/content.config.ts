@@ -85,7 +85,6 @@ const site = defineCollection({
     ipa: z.string(),
     audio: z.string(),
     intro: z.object({
-      imageLabel: z.string(),
       buttons: z.object({ primary: z.string(), secondary: z.string() }),
     }),
     nav: z.array(z.object({ label: z.string(), href: z.string() })),
