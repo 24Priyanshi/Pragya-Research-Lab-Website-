@@ -11,7 +11,7 @@ import pa11y from 'pa11y';
 
 const BASE = 'http://localhost:4321';
 const SCORED = ['/', '/people/', '/publications/'];
-const ALL = [...SCORED, '/projects/', '/news/', '/contact/', '/search/', '/people/amitava-das/'];
+const ALL = [...SCORED, '/research/', '/news/', '/contact/', '/search/', '/people/amitava-das/'];
 const MIN = 95;
 
 const chromePath = [
