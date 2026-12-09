@@ -136,6 +136,16 @@ const contact = defineCollection({
   }),
 });
 
+const research = defineCollection({
+  loader: file('src/content/research.yaml', {
+    parser: (text) => parseYaml(text) as Array<Record<string, unknown>>,
+  }),
+  schema: z.object({
+    name: z.string(),
+    topics: z.array(z.object({ id: z.string(), name: z.string() })).default([]),
+  }),
+});
+
 const focusAreas = defineCollection({
   loader: file('src/content/focus-areas.yaml', {
     parser: (text) =>
@@ -241,6 +251,7 @@ export const collections = {
   projects,
   site,
   contact,
+  research,
   focusAreas,
   media,
   publicationsOverrides,

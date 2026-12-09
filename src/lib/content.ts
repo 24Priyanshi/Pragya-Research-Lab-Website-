@@ -7,6 +7,7 @@ import {
   type PublicationRecord,
 } from './publications';
 import { pubAnchor } from './publications';
+import type { Area } from './research';
 
 /** Single place where pages read lab content. Everything is validated by src/content.config.ts. */
 
@@ -85,6 +86,11 @@ export async function getProjects() {
         Number(a.status === 'completed') - Number(b.status === 'completed') ||
         a.order - b.order,
     );
+}
+
+export async function getResearch(): Promise<Area[]> {
+  const entries = await getCollection('research');
+  return entries.map((e) => ({ id: e.id, name: e.data.name, topics: e.data.topics }));
 }
 
 export async function getFocusAreas() {
