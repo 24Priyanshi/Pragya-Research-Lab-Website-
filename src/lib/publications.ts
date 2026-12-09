@@ -113,7 +113,7 @@ export function venueBadge(pub: PublicationRecord): string {
   const yy = String(pub.year).slice(-2);
   const venue = (pub.venue ?? '').replace(/^(in\s+)?proceedings of\s+/i, '').trim();
   if (!venue) return String(pub.year);
-  if (/\d{4}/.test(venue)) return venue.replace(/\d{2}(\d{2})/, '$1');
+  if (/\b\d{4}\b/.test(venue)) return venue.replace(/\b\d{2}(\d{2})\b/, '$1');
   return `${venue} ${yy}`;
 }
 
