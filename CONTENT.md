@@ -9,7 +9,7 @@ Create `src/content/people/<slug>.yaml` (slug = lower-case name with dashes, e.g
 ```yaml
 name: Priya Sharma
 aliases: [P. Sharma]        # other spellings used on papers
-group: student              # faculty | mentor | collaborator | student | alumni
+group: student              # faculty | mentor | collaborator | student | undergraduate | alumni
 role: Ph.D. Student
 affiliation: BITS Pilani, Goa
 coAdvisor:                  # optional
