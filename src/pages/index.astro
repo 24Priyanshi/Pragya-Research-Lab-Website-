@@ -77,7 +77,7 @@ const jsonLd = [
           <div class="pub-list">
             {selected.map((pub) => {
               const view = pubs.find((p) => p.id === pub.id)!;
-              return <PublicationCard pub={view} people={people} compact />;
+              return <PublicationCard pub={view} people={people} />;
             })}
           </div>
           <p class="more"><a href="/publications">All publications →</a></p>
