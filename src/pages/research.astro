@@ -1,0 +1,90 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { getResearch } from '../lib/content';
+import { topicsOf } from '../lib/research';
+
+const areas = await getResearch();
+---
+
+<BaseLayout title="Research" description="Research areas of Pragya Lab: NLP, multimodality, foundation models, alignment and more." indexed>
+  <div class="container-page page">
+    <h1 class="page-title">Research</h1>
+    <p class="lede">Select a topic to see its publications.</p>
+
+    <div class="areas">
+      {
+        areas.map((area) => (
+          <section class="area" id={area.id} aria-labelledby={`${area.id}-h`}>
+            <h2 id={`${area.id}-h`}>
+              {area.topics.length === 0 ? (
+                <a href={`/publications?topic=${area.id}`}>{area.name}</a>
+              ) : (
+                area.name
+              )}
+            </h2>
+            {area.topics.length > 0 && (
+              <ul>
+                {topicsOf(area).map((topic) => (
+                  <li>
+                    <a href={`/publications?topic=${topic.id}`}>{topic.name}</a>
+                  </li>
+                ))}
+              </ul>
+            )}
+          </section>
+        ))
+      }
+    </div>
+  </div>
+</BaseLayout>
+
+<style>
+  .page {
+    padding-block: var(--space-12);
+  }
+
+  .lede {
+    margin-top: var(--space-3);
+    color: var(--text-muted);
+  }
+
+  .areas {
+    display: grid;
+    gap: var(--space-8) var(--space-12);
+    margin-top: var(--space-10);
+  }
+
+  .area {
+    padding-top: var(--space-4);
+    border-top: var(--rule-w) solid var(--text-strong);
+  }
+
+  .area h2 {
+    font-size: var(--fs-h3);
+    letter-spacing: 0;
+  }
+
+  .area h2 a {
+    color: var(--text-strong);
+  }
+
+  .area ul {
+    display: grid;
+    gap: var(--space-2);
+    margin: var(--space-4) 0 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  @media (min-width: 768px) {
+    .areas {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+
+  @media (min-width: 1024px) {
+    .areas {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+  }
+</style>
