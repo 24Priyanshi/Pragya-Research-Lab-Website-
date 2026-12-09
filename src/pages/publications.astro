@@ -2,37 +2,29 @@
 import BaseLayout from '../layouts/BaseLayout.astro';
 import PublicationCard from '../components/PublicationCard.astro';
 import CiteDialog from '../components/CiteDialog.astro';
-import { formatDate, getPeople, getPublications, getSyncMeta } from '../lib/content';
-import { distinctTopics, bestLink } from '../lib/publications';
-import { countCards, tabKey } from '../lib/stats';
+import { getPeople, getPublications, getResearch } from '../lib/content';
+import { bestLink } from '../lib/publications';
+import { areasOfTopics, topicIndex } from '../lib/research';
 
 const pubs = await getPublications();
 const people = (await getPeople()).map(({ slug, name, aliases }) => ({ slug, name, aliases }));
-const meta = getSyncMeta();
+const research = await getResearch();
+const index = topicIndex(research);
 
-const cards = countCards(pubs);
+// Each paper sits in the group of its first topic; papers without a topic go last.
+const groups = research
+  .map((area) => ({
+    id: area.id,
+    name: area.name,
+    items: pubs.filter((p) => areasOfTopics(p.topics, index)[0]?.id === area.id),
+  }))
+  .filter((g) => g.items.length > 0);
+const unsorted = pubs.filter((p) => areasOfTopics(p.topics, index).length === 0);
+if (unsorted.length > 0) groups.push({ id: 'other', name: 'Other publications', items: unsorted });
+
 const years = [...new Set(pubs.map((p) => p.year))].sort((a, b) => b - a);
-const topics = distinctTopics(pubs);
-
-const TABS = [
-  { key: 'conference', label: 'Conferences' },
-  { key: 'journal', label: 'Journals' },
-  { key: 'workshop', label: 'Workshops' },
-  { key: 'preprint', label: 'Preprints' },
-  { key: 'book', label: 'Books' },
-].filter((t) => pubs.some((p) => tabKey(p.type) === t.key));
-
-const STATUSES = [
-  { key: 'published', label: 'Published' },
-  { key: 'accepted', label: 'Accepted' },
-  { key: 'submitted', label: 'Submitted' },
-  { key: 'preprint', label: 'Preprint' },
-].filter((s) => pubs.some((p) => p.status === s.key));
-
-const intro =
-  meta.source === 'google-scholar'
-    ? "Papers, journal articles and preprints from Pragya Lab, synced from Prof. Amitava Das's Google Scholar profile."
-    : "Papers, journal articles and preprints from Pragya Lab, listed from the lab's earlier website until the Google Scholar sync is switched on.";
+const usedAreas = research.filter((a) => pubs.some((p) => areasOfTopics(p.topics, index).includes(a)));
+const topicNames = Object.fromEntries([...index.entries()].map(([id, v]) => [id, v.topic.name]));
 
 const jsonLd = [
   {
@@ -51,39 +43,22 @@ const jsonLd = [
 
 <BaseLayout
   title="Publications"
-  description="Searchable library of Pragya Lab's papers, journal articles and preprints."
+  description="Publications of Pragya Lab, grouped by research area."
   jsonLd={jsonLd}
   indexed
 >
-  <div class="container-page page" data-library>
-    <header class="head-card">
-      <p class="eyebrow">Publications</p>
-      <h1 class="page-title">Publications</h1>
-      <p class="lede">{intro}</p>
-      <p class="updated">Last updated {formatDate(meta.syncedAt)}</p>
-    </header>
+  <div class="container-page page" data-library data-topic-names={JSON.stringify(topicNames)}>
+    <h1 class="page-title">Publications</h1>
+    <p class="lede">Papers from Pragya Lab, grouped by research area.</p>
 
-    {
-      cards.length > 0 && (
-        <ul class="counts" aria-label="Publications by type" data-pagefind-ignore>
-          {cards.map((c) => (
-            <li class="count">
-              <span class="num">{c.count}</span>
-              <span class="lbl">{c.label}</span>
-            </li>
-          ))}
-        </ul>
-      )
-    }
-
-    <section class="toolbar" aria-label="Filter publications" data-toolbar data-pagefind-ignore>
+    <section class="toolbar" aria-label="Filter publications" data-pagefind-ignore>
       <div class="row">
-        <label class="visually-hidden" for="pub-q">Search title, author, venue, year</label>
+        <label class="visually-hidden" for="pub-q">Search title, author, venue, year, topic</label>
         <input
           id="pub-q"
           class="search-field field"
           type="search"
-          placeholder="Search title, author, venue, year"
+          placeholder="Search title, author, venue, year, topic"
           autocomplete="off"
           spellcheck="false"
           data-q
@@ -95,50 +70,35 @@ const jsonLd = [
         </select>
       </div>
 
-      <div class="pills" role="group" aria-label="Type">
-        <button type="button" class="pill" data-type-btn="" aria-pressed="true">All</button>
+      <div class="chips" role="group" aria-label="Research area">
+        <button type="button" class="chip" data-area-btn="" aria-pressed="true">All areas</button>
         {
-          TABS.map((t) => (
-            <button type="button" class="pill" data-type-btn={t.key} aria-pressed="false">
-              {t.label}
+          usedAreas.map((a) => (
+            <button type="button" class="chip" data-area-btn={a.id} aria-pressed="false">
+              {a.name}
             </button>
           ))
         }
       </div>
 
-      {
-        STATUSES.length > 0 && (
-          <div class="chips" role="group" aria-label="Status">
-            {STATUSES.map((s) => (
-              <button type="button" class="chip" data-status-btn={s.key} aria-pressed="false">
-                {s.label}
-              </button>
-            ))}
-          </div>
-        )
-      }
-
-      {
-        topics.length > 0 && (
-          <div class="chips" role="group" aria-label="Topic">
-            {topics.map((t) => (
-              <button type="button" class="chip" data-topic-btn={t} aria-pressed="false">
-                {t}
-              </button>
-            ))}
-          </div>
-        )
-      }
-
+      <p class="active" data-topic-note hidden>
+        Topic: <strong data-topic-name></strong>
+      </p>
       <p class="entries">
-        <span data-count aria-live="polite">{pubs.length} entries</span>
         <a href="/publications" class="clear" data-clear hidden>Clear filters</a>
       </p>
     </section>
 
-    <div class="list">
-      {pubs.map((pub) => <PublicationCard pub={pub} people={people} />)}
-    </div>
+    {
+      groups.map((group) => (
+        <section class="group" data-group id={`area-${group.id}`} aria-labelledby={`g-${group.id}`}>
+          <h2 id={`g-${group.id}`} class="group-title">{group.name}</h2>
+          <div class="list">
+            {group.items.map((pub) => <PublicationCard pub={pub} people={people} />)}
+          </div>
+        </section>
+      ))
+    }
     <p class="empty" data-empty hidden>No papers match these filters.</p>
   </div>
   <CiteDialog />
@@ -149,60 +109,9 @@ const jsonLd = [
     padding-block: var(--space-12) var(--space-8);
   }
 
-  .head-card {
-    padding: var(--space-8);
-    border: var(--border-w) solid var(--border);
-    border-radius: var(--radius-card);
-    background-color: var(--surface);
-  }
-
-  .head-card .lede {
-    margin-top: var(--space-4);
-  }
-
-  .updated {
+  .lede {
     margin-top: var(--space-3);
     color: var(--text-muted);
-    font-size: var(--fs-small);
-  }
-
-  .counts {
-    display: grid;
-    grid-template-columns: repeat(2, 1fr);
-    gap: var(--border-w);
-    margin: var(--space-6) 0 0;
-    padding: 0;
-    list-style: none;
-    border: var(--border-w) solid var(--border);
-    border-radius: var(--radius-card);
-    background-color: var(--border);
-    overflow: hidden;
-  }
-
-  .count {
-    display: grid;
-    align-content: start;
-    gap: var(--space-1);
-    padding: var(--space-5);
-    background-color: var(--surface);
-  }
-
-  /* With an odd number of cards the last one fills its row on phones. */
-  .count:last-child:nth-child(odd) {
-    grid-column: span 2;
-  }
-
-  .num {
-    font-family: var(--font-display);
-    font-size: var(--fs-count);
-    font-weight: var(--fw-bold);
-    line-height: 1;
-    color: var(--accent);
-  }
-
-  .lbl {
-    color: var(--text-muted);
-    font-size: var(--fs-small);
   }
 
   .toolbar {
@@ -212,7 +121,6 @@ const jsonLd = [
   }
 
   :global(html:not(.js)) .toolbar .row,
-  :global(html:not(.js)) .toolbar .pills,
   :global(html:not(.js)) .toolbar .chips {
     display: none;
   }
@@ -220,7 +128,7 @@ const jsonLd = [
   .row {
     display: grid;
     gap: var(--space-3);
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
   }
 
   .field {
@@ -236,14 +144,12 @@ const jsonLd = [
     font-family: var(--font-body);
   }
 
-  .pills,
   .chips {
     display: flex;
     flex-wrap: wrap;
     gap: var(--space-2);
   }
 
-  .pill,
   .chip {
     padding: var(--space-2) var(--space-4);
     border: var(--border-w) solid var(--border);
@@ -251,87 +157,70 @@ const jsonLd = [
     background: transparent;
     color: var(--text-strong);
     font-size: var(--fs-small);
-    font-weight: var(--fw-semibold);
+    font-weight: var(--fw-medium);
     transition:
       background-color var(--hover-transition) var(--ease-hover),
       border-color var(--hover-transition) var(--ease-hover);
   }
 
-  .pill:hover,
   .chip:hover {
-    border-color: var(--accent);
-  }
-
-  .pill[aria-pressed='true'] {
-    background-color: var(--accent-fill);
-    border-color: var(--accent-fill);
-    color: var(--on-accent);
-  }
-
-  .chip {
-    text-transform: capitalize;
-    font-weight: var(--fw-medium);
-    color: var(--text);
+    border-color: var(--text-strong);
   }
 
   .chip[aria-pressed='true'] {
-    background-color: var(--tag-bg);
-    border-color: var(--gyan);
-    color: var(--gyan);
+    background-color: var(--text-strong);
+    border-color: var(--text-strong);
+    color: var(--bg);
+  }
+
+  .active {
+    color: var(--text);
   }
 
   .entries {
-    display: flex;
-    gap: var(--space-4);
-    color: var(--text-muted);
     font-size: var(--fs-small);
+  }
+
+  .group {
+    margin-top: var(--space-12);
+  }
+
+  .group[hidden] {
+    display: none;
+  }
+
+  .group-title {
+    margin-bottom: var(--space-5);
+    padding-bottom: var(--space-3);
+    border-bottom: var(--rule-w) solid var(--text-strong);
+    font-size: var(--fs-h3);
+    letter-spacing: 0;
   }
 
   .list {
     display: grid;
     gap: var(--space-4);
-    margin-top: var(--space-4);
   }
 
   .empty {
-    margin-top: var(--space-6);
+    margin-top: var(--space-8);
     color: var(--text-muted);
   }
 
   @media (min-width: 768px) {
-    .counts {
-      grid-template-columns: repeat(auto-fit, minmax(0, 1fr));
-      grid-auto-flow: column;
-    }
-
-    .count:last-child:nth-child(odd) {
-      grid-column: auto;
-    }
-
     .row {
-      grid-template-columns: 1fr calc(var(--space-1) * 44);
+      grid-template-columns: minmax(0, 1fr) calc(var(--space-1) * 44);
     }
   }
 
-  /* Phones: filter buttons fill each row evenly instead of wrapping raggedly. */
   @media (max-width: 767px) {
     .page {
       padding-block: var(--space-6) var(--space-8);
     }
 
-    .head-card {
-      padding: var(--space-5);
-    }
-
-    .count {
-      padding: var(--space-4);
-      text-align: center;
-    }
-
-    .pill,
     .chip {
-      flex: 1 1 28%;
-      padding-inline: var(--space-2);
+      flex: 1 1 40%;
+      text-align: center;
     }
   }
 </style>
@@ -340,21 +229,22 @@ const jsonLd = [
   const root = document.querySelector<HTMLElement>('[data-library]');
   if (root) {
     const cards = [...root.querySelectorAll<HTMLElement>('[data-pub]')];
+    const groups = [...root.querySelectorAll<HTMLElement>('[data-group]')];
     const q = root.querySelector<HTMLInputElement>('[data-q]')!;
     const year = root.querySelector<HTMLSelectElement>('[data-year]')!;
-    const count = root.querySelector<HTMLElement>('[data-count]')!;
     const clear = root.querySelector<HTMLAnchorElement>('[data-clear]')!;
     const empty = root.querySelector<HTMLElement>('[data-empty]')!;
-    const typeBtns = [...root.querySelectorAll<HTMLButtonElement>('[data-type-btn]')];
-    const statusBtns = [...root.querySelectorAll<HTMLButtonElement>('[data-status-btn]')];
-    const topicBtns = [...root.querySelectorAll<HTMLButtonElement>('[data-topic-btn]')];
+    const topicNote = root.querySelector<HTMLElement>('[data-topic-note]')!;
+    const topicName = root.querySelector<HTMLElement>('[data-topic-name]')!;
+    const areaBtns = [...root.querySelectorAll<HTMLButtonElement>('[data-area-btn]')];
+    const names = JSON.parse(root.dataset.topicNames ?? '{}') as Record<string, string>;
 
-    const state = { q: '', year: '', type: '', status: '', topic: '' };
+    const state = { q: '', year: '', area: '', topic: '' };
 
     const fold = (s: string) =>
       s
         .normalize('NFD')
-        .replace(/[̀-ͯ]/g, '')
+        .replace(/[\u0300-\u036f]/g, '')
         .toLowerCase()
         .replace(/[^a-z0-9\s]/g, ' ')
         .replace(/\s+/g, ' ')
@@ -364,8 +254,7 @@ const jsonLd = [
       const p = new URLSearchParams(window.location.search);
       state.q = p.get('q') ?? '';
       state.year = p.get('year') ?? '';
-      state.type = p.get('type') ?? '';
-      state.status = p.get('status') ?? '';
+      state.area = p.get('area') ?? '';
       state.topic = p.get('topic') ?? '';
     }
 
@@ -381,26 +270,28 @@ const jsonLd = [
     function syncControls() {
       q.value = state.q;
       year.value = state.year;
-      typeBtns.forEach((b) => b.setAttribute('aria-pressed', String((b.dataset.typeBtn ?? '') === state.type)));
-      statusBtns.forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.statusBtn === state.status)));
-      topicBtns.forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.topicBtn === state.topic)));
+      areaBtns.forEach((b) => b.setAttribute('aria-pressed', String((b.dataset.areaBtn ?? '') === state.area)));
+      topicNote.hidden = !state.topic;
+      topicName.textContent = names[state.topic] ?? state.topic;
     }
 
     function apply() {
       const needle = fold(state.q);
-      let shown = 0;
       for (const card of cards) {
         const d = card.dataset;
-        const ok =
+        card.hidden = !(
           (!needle || (d.search ?? '').includes(needle)) &&
           (!state.year || d.year === state.year) &&
-          (!state.type || d.type === state.type) &&
-          (!state.status || d.status === state.status) &&
-          (!state.topic || (d.topics ?? '').split('|').includes(state.topic));
-        card.hidden = !ok;
-        if (ok) shown++;
+          (!state.area || (d.areas ?? '').split('|').includes(state.area)) &&
+          (!state.topic || (d.topics ?? '').split('|').includes(state.topic))
+        );
       }
-      count.textContent = `${shown} ${shown === 1 ? 'entry' : 'entries'}`;
+      let shown = 0;
+      for (const group of groups) {
+        const any = [...group.querySelectorAll<HTMLElement>('[data-pub]')].some((c) => !c.hidden);
+        group.hidden = !any;
+        if (any) shown++;
+      }
       empty.hidden = shown !== 0;
       clear.hidden = !Object.values(state).some(Boolean);
       writeUrl();
@@ -418,30 +309,17 @@ const jsonLd = [
       state.year = year.value;
       apply();
     });
-    typeBtns.forEach((b) =>
+    areaBtns.forEach((b) =>
       b.addEventListener('click', () => {
-        state.type = b.dataset.typeBtn ?? '';
-        syncControls();
-        apply();
-      }),
-    );
-    statusBtns.forEach((b) =>
-      b.addEventListener('click', () => {
-        state.status = state.status === b.dataset.statusBtn ? '' : (b.dataset.statusBtn ?? '');
-        syncControls();
-        apply();
-      }),
-    );
-    topicBtns.forEach((b) =>
-      b.addEventListener('click', () => {
-        state.topic = state.topic === b.dataset.topicBtn ? '' : (b.dataset.topicBtn ?? '');
+        state.area = b.dataset.areaBtn ?? '';
+        state.topic = '';
         syncControls();
         apply();
       }),
     );
     clear.addEventListener('click', (e) => {
       e.preventDefault();
-      Object.assign(state, { q: '', year: '', type: '', status: '', topic: '' });
+      Object.assign(state, { q: '', year: '', area: '', topic: '' });
       syncControls();
       apply();
     });
