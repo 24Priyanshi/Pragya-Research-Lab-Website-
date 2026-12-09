@@ -12,16 +12,13 @@
 
 /* ---------- 1. Brand primitives ---------- */
 :root {
-  --brand-orange: #d18958; /* logo orange  rgb(209, 137, 88)  */
-  --brand-orange-deep: #9a5226; /* readable orange on light surfaces */
-  --brand-cream: #fee7c9; /* logo cream   rgb(254, 231, 201) */
-  --brand-navy: #1b4462; /* Gyan navy    rgb(27, 68, 98)    */
-  --brand-navy-light: #8fb3cf;
-  --brand-ink: #0b1620; /* navy-tinted near-black */
-  --brand-ink-raised: #132433;
-  --brand-ink-line: #22384a;
-  --brand-paper: #fff8ee;
-  --brand-paper-line: #ead9c2;
+  --brand-plum: #421542; /* the logo's violet tile */
+  --brand-plum-deep: #2e0e2e;
+  --brand-plum-soft: #d9c2e6; /* plum, lightened for dark backgrounds */
+  --brand-cream: #f5e6cd; /* the logo's lettering */
+  --brand-gold: #c9a15b;
+  --brand-ink: #1f1f23; /* near-black text */
+  --brand-white: #ffffff;
 }
 
 /* ---------- 2. Non-colour tokens (shared by both themes) ---------- */
