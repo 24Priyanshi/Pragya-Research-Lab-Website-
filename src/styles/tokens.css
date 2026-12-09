@@ -56,6 +56,7 @@
   --ls-kind: 0.08em;
 
   --fw-light: 300;
+  --fw-heading: var(--fw-bold);
   --fw-regular: 400;
   --fw-medium: 500;
   --fw-semibold: 600;
@@ -233,11 +234,12 @@
   --rank-text: #4a3200;
 }
 
-/* ---------- 5. Home page (html.classic): MURGe-Lab style ----------
+/* ---------- 5. Site theme: MURGe-Lab style ----------
  * Raleway (light headings, upper-case menu) over Open Sans text, and a soft
  * paper background instead of pure white, which is easier on the eyes.
+ * Declared after sections 2-4 so these values win.
  */
-.classic {
+:root {
   --font-display: 'Raleway Variable', 'Raleway', system-ui, sans-serif;
   --font-body: 'Open Sans Variable', 'Open Sans', system-ui, -apple-system, 'Segoe UI', sans-serif;
   --nav-font: var(--font-display);
@@ -248,17 +250,19 @@
   --fs-display: 40px;
   --fs-h2: 30px;
   --fs-body: 16px;
+  --fw-heading: var(--fw-light);
+  --ls-display: 0;
 }
 
 @media (max-width: 767px) {
-  .classic {
+  :root {
     --fs-display: 30px;
     --fs-h2: 24px;
     --fs-body: 15px;
   }
 }
 
-:root.classic:not([data-theme='dark']) {
+:root:not([data-theme='dark']) {
   --bg: #f5f3ee;
   --surface: #fbfaf7;
   --surface-2: #ebe8e1;
