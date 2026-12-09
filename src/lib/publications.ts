@@ -105,6 +105,40 @@ export function bestLink(pub: PublicationRecord): string | null {
   return pdf ?? arxiv ?? doi ?? scholar ?? null;
 }
 
+/**
+ * Short text for the box on the left of an entry: venue and two-digit year,
+ * e.g. "EMNLP 23", "Findings of EACL 24", "arXiv 24".
+ */
+export function venueBadge(pub: PublicationRecord): string {
+  const yy = String(pub.year).slice(-2);
+  const venue = (pub.venue ?? '').replace(/^(in\s+)?proceedings of\s+/i, '').trim();
+  if (!venue) return String(pub.year);
+  if (/\d{4}/.test(venue)) return venue.replace(/\d{2}(\d{2})/, '$1');
+  return `${venue} ${yy}`;
+}
+
+export interface LinkBlock {
+  key: 'pdf' | 'arxiv' | 'doi' | 'project' | 'code';
+  label: string;
+  href: string;
+}
+
+/**
+ * The link buttons of an entry, in fixed order. A button exists only when its
+ * address does, so a paper shows more buttons as the lab adds material.
+ */
+export function linkBlocks(pub: PublicationRecord): LinkBlock[] {
+  const l = pub.links;
+  const all: Array<[LinkBlock['key'], string, string | null | undefined]> = [
+    ['pdf', 'PDF', l.pdf],
+    ['arxiv', 'arXiv', l.arxiv],
+    ['doi', 'DOI', l.doi],
+    ['project', 'Project', l.project],
+    ['code', 'Code', l.code],
+  ];
+  return all.flatMap(([key, label, href]) => (href ? [{ key, label, href }] : []));
+}
+
 const TYPE_LABEL: Record<PubType, string> = {
   conference: 'Conference',
   journal: 'Journal',
