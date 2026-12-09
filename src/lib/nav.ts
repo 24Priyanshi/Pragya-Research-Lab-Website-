@@ -1,6 +1,5 @@
-import { getFocusAreas, getMedia, getNews, getProjects, getPublications } from './content';
-import { distinctTopics } from './publications';
-import { countCards } from './stats';
+import { getNews, getPublications, getResearch } from './content';
+import { topicsOf } from './research';
 
 /**
  * Dropdown contents for the header, built from the content files so they never go stale.
@@ -17,74 +16,47 @@ export interface MenuColumn {
   links: MenuLink[];
 }
 
-const TYPE_NAMES: Record<string, string> = {
-  conference: 'Conferences',
-  journal: 'Journals',
-  workshop: 'Workshops',
-  preprint: 'Preprints',
-  book: 'Books',
-};
-
-const capitalise = (s: string) => s.charAt(0).toUpperCase() + s.slice(1);
-
 let cache: Promise<Record<string, MenuColumn[]>> | null = null;
 
 async function build(): Promise<Record<string, MenuColumn[]>> {
-  const [pubs, projects, focus, news, media] = await Promise.all([
-    getPublications(),
-    getProjects(),
-    getFocusAreas(),
-    getNews(),
-    getMedia(),
-  ]);
+  const [pubs, research, news] = await Promise.all([getPublications(), getResearch(), getNews()]);
   const years = [...new Set(pubs.map((p) => p.year))].sort((a, b) => b - a).slice(0, 5);
+  const nlp = research.find((a) => a.id === 'nlp');
+  const multimodal = research.find((a) => a.id === 'multimodality');
+  const others = research.filter((a) => a !== nlp && a !== multimodal);
 
   const menu: Record<string, MenuColumn[]> = {
     '/': [
       {
-        title: 'The lab',
+        title: 'On this page',
         links: [
-          { label: 'About Pragya', href: '/#about' },
-          { label: 'Civilizing AI', href: '/#civilizing-ai' },
-        ],
-      },
-      {
-        title: 'Highlights',
-        links: [
+          { label: 'About', href: '/#about' },
+          { label: 'Research', href: '/#research' },
           { label: 'Latest news', href: '/#news' },
           { label: 'Selected publications', href: '/#selected' },
-          { label: 'In the press', href: '/#press' },
         ],
       },
     ],
     '/publications': [
       {
-        title: 'By type',
-        links: countCards(pubs).map((c) => ({
-          label: TYPE_NAMES[c.key] ?? c.label,
-          href: `/publications?type=${c.key}`,
-        })),
-      },
-      {
-        title: 'By topic',
-        links: distinctTopics(pubs).map((t) => ({
-          label: capitalise(t),
-          href: `/publications?topic=${encodeURIComponent(t)}`,
-        })),
+        title: 'By research area',
+        links: research.map((a) => ({ label: a.name, href: `/publications?area=${a.id}` })),
       },
       {
         title: 'By year',
         links: years.map((y) => ({ label: String(y), href: `/publications?year=${y}` })),
       },
     ],
-    '/projects': [
+    '/research': [
+      ...(nlp
+        ? [{ title: nlp.name, links: topicsOf(nlp).map((t) => ({ label: t.name, href: `/publications?topic=${t.id}` })) }]
+        : []),
+      ...(multimodal
+        ? [{ title: multimodal.name, links: topicsOf(multimodal).map((t) => ({ label: t.name, href: `/publications?topic=${t.id}` })) }]
+        : []),
       {
-        title: 'Research projects',
-        links: projects.map((p) => ({ label: p.title, href: `/projects/${p.slug}` })),
-      },
-      {
-        title: 'Civilizing AI indices',
-        links: focus.map((f) => ({ label: `${f.code}: ${f.name}`, href: `/projects/${f.project}` })),
+        title: 'More areas',
+        links: others.map((a) => ({ label: a.name, href: `/research#${a.id}` })),
       },
     ],
     '/news': [
@@ -94,10 +66,6 @@ async function build(): Promise<Record<string, MenuColumn[]>> {
           label: n.title,
           href: n.hasBody ? `/news/${n.slug}` : `/news#${n.slug}`,
         })),
-      },
-      {
-        title: 'In the press',
-        links: media.map((m) => ({ label: m.outlet, href: m.url, external: true })),
       },
     ],
   };
