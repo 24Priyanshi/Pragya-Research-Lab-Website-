@@ -50,24 +50,9 @@ Optional longer text. If there is text here, the item gets its own page.
 
 Image (optional): `src/assets/news/<slug>.jpg` (slug without the date).
 
-## Add a project
+## Research areas
 
-Create `src/content/projects/<slug>.md`:
-
-```markdown
----
-title: Project name
-summary: One or two sentences for the card.
-status: active              # active | completed
-order: 6
-team: [amitava-das]         # people slugs
-topic: hallucination        # shows papers with this topic; or use publications: [ids]
-links: {}                   # code / dataset / demo
----
-The description, in Markdown.
-```
-
-Image: `src/assets/projects/<slug>.jpg` (16:10).
+`src/content/research.yaml` lists the areas and topics shown on the Research page, in the menus and as groups on the Publications page. Add a topic there, then give papers that topic (below).
 
 ## Publications
 
@@ -76,7 +61,13 @@ Never edit `src/data/publications.json` by hand. It is written by:
 - `npm run seed:publications` (from the lab's current site, no keys)
 - `npm run sync:publications` (from Google Scholar, needs `SERPAPI_KEY` in a local `.env`)
 
-Then read `scripts/out/sync-report.md`. Lab decisions (hide, selected for Home, topics, accepted/submitted status, code link, fixing a match) go in `src/content/publications-overrides.yaml`; the comments at the top of that file explain each field.
+Then read `scripts/out/sync-report.md`. Lab decisions go in `src/content/publications-overrides.yaml` (the comments at the top explain each field):
+
+- `topics: [hallucination]` puts a paper in a research group (the first topic decides the group; ids come from `research.yaml`).
+- `rank: A*` shows the boxed venue rank. `project: <url>` adds a Project button, `code: <url>` a Code button.
+- `selected: true` shows it on the Home page, `hide: true` removes it.
+
+An entry shows only the buttons it has material for (Abs, PDF, arXiv, DOI, Project, Code, Cite).
 
 ## Other text
 
@@ -84,10 +75,9 @@ Then read `scripts/out/sync-report.md`. Lab decisions (hide, selected for Home, 
 | --- | --- |
 | `src/content/site.yaml` | name, about text, mission, menu |
 | `src/content/contact.yaml` | email, address, social links, "Work with us" |
-| `src/content/focus-areas.yaml` | the four indices |
-| `src/content/media.yaml` | press coverage (logos: `src/assets/media/<outlet-slug>.svg`) |
+| `src/content/research.yaml` | research areas and topics |
 
-Lab logo: `src/assets/brand/logo.<ext>`. Home artwork: `src/assets/brand/lab-artwork.<ext>` (replace the current file to update it).
+Lab logo: `src/assets/brand/logo.png` (letters in a lighter colour on a solid plate; the 3D logo on Home is built from it).
 
 The header dropdown menus are built automatically from these files. To list images still missing: `npm run build` then `npm run check:placeholders`.
 
