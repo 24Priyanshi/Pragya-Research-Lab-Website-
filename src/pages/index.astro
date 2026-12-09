@@ -3,16 +3,16 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 import Button from '../components/Button.astro';
 import AudioButton from '../components/AudioButton.astro';
 import Logo3D from '../components/Logo3D.astro';
-import Stat from '../components/Stat.astro';
 import NewsItem from '../components/NewsItem.astro';
 import PublicationCard from '../components/PublicationCard.astro';
 import CiteDialog from '../components/CiteDialog.astro';
-import { getNews, getPeople, getPublications, getSite } from '../lib/content';
+import { getNews, getPeople, getPublications, getResearch, getSite } from '../lib/content';
 import { selectedPublications } from '../lib/publications';
 
 const site = await getSite();
 const pubs = await getPublications();
 const news = await getNews();
+const research = await getResearch();
 const people = (await getPeople()).map(({ slug, name, aliases }) => ({ slug, name, aliases }));
 
 const latest = news.slice(0, 3);
@@ -32,12 +32,6 @@ const jsonLd = [
 ---
 
 <BaseLayout title={site.name} description={site.description} jsonLd={jsonLd}>
-  <!-- The floating 3D-printed logo, first thing on the page -->
-  <div class="container-page">
-    <Logo3D label="Pragya logo" />
-  </div>
-
-  <!-- 1. Intro (Precog layout) -->
   <section class="intro container-page" id="about">
     <div class="copy">
       <h1>{site.name}</h1>
@@ -53,27 +47,36 @@ const jsonLd = [
         <Button href="/contact" variant="secondary">{site.intro.buttons.secondary}</Button>
       </div>
     </div>
-  </section>
-
-  <!-- 3. Latest News (Precog layout) -->
-  <section class="section news" id="news">
-    <div class="container-page grid">
-      <div class="list">
-        <h2>Latest News</h2>
-        <ul class="news-list">
-          {latest.map((item) => <NewsItem item={item} />)}
-        </ul>
-        <p class="more"><a href="/news">See more →</a></p>
-      </div>
+    <div class="logo">
+      <Logo3D label="Pragya logo" />
     </div>
   </section>
 
-  <!-- 5. Selected Publications (Precog) -->
+  <section class="section" id="research">
+    <div class="container-page">
+      <h2>Research</h2>
+      <ul class="areas">
+        {research.map((area) => <li><a href={`/research#${area.id}`}>{area.name}</a></li>)}
+      </ul>
+      <p class="more"><a href="/research">All research topics →</a></p>
+    </div>
+  </section>
+
+  <section class="section news" id="news">
+    <div class="container-page">
+      <h2>Latest news</h2>
+      <ul class="news-list">
+        {latest.map((item) => <NewsItem item={item} />)}
+      </ul>
+      <p class="more"><a href="/news">See more →</a></p>
+    </div>
+  </section>
+
   {
     selected.length > 0 && (
-      <section class="section selected" id="selected">
+      <section class="section" id="selected">
         <div class="container-page">
-          <h2>Selected Publications</h2>
+          <h2>Selected publications</h2>
           <div class="pub-list">
             {selected.map((pub) => {
               const view = pubs.find((p) => p.id === pub.id)!;
@@ -85,28 +88,24 @@ const jsonLd = [
       </section>
     )
   }
-
   <CiteDialog />
 </BaseLayout>
 
 <style>
+  h2 {
+    font-size: var(--fs-h3);
+    letter-spacing: 0;
+  }
+
   .intro {
     display: grid;
-    gap: var(--space-8);
-    padding-block: var(--space-12);
+    gap: var(--space-6);
     align-items: center;
+    padding-block: var(--space-8) var(--space-12);
   }
 
-  .art {
-    max-width: calc(var(--space-1) * 60);
-  }
-
-  :global(.art-img) {
-    width: 100%;
-    max-width: calc(var(--space-1) * 90);
-    height: auto;
-    margin-inline: auto;
-    border-radius: var(--radius-card);
+  .logo {
+    order: -1;
   }
 
   .copy h1 {
@@ -127,13 +126,13 @@ const jsonLd = [
     color: var(--text-strong);
   }
 
-  .ipa {
+  .ipa,
+  .where {
     color: var(--text-muted);
   }
 
   .where {
     margin-top: var(--space-3);
-    color: var(--text-muted);
   }
 
   .about {
@@ -147,16 +146,26 @@ const jsonLd = [
     margin-top: var(--space-8);
   }
 
-  .stats {
+  .areas {
     display: grid;
-    grid-template-columns: repeat(2, 1fr);
-    gap: var(--space-8) var(--space-6);
-    padding-bottom: var(--section-y);
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: var(--space-2) var(--space-6);
+    margin: var(--space-6) 0 0;
+    padding: 0;
+    list-style: none;
   }
 
-  .grid {
-    display: grid;
-    gap: var(--space-10);
+  .areas a {
+    display: block;
+    padding-block: var(--space-2);
+    border-bottom: var(--border-w) solid var(--border);
+    color: var(--text-strong);
+    font-weight: var(--fw-semibold);
+  }
+
+  .areas a:hover {
+    color: var(--accent);
+    text-decoration: none;
   }
 
   .news-list {
@@ -166,206 +175,35 @@ const jsonLd = [
     border-top: var(--border-w) solid var(--border);
   }
 
+  .pub-list {
+    display: grid;
+    gap: var(--space-4);
+    margin-top: var(--space-6);
+  }
+
   .more {
     margin-top: var(--space-4);
     font-weight: var(--fw-semibold);
   }
 
-  .frame {
-    padding: var(--space-3);
-    border: var(--border-w) solid var(--border);
-    border-radius: var(--radius-card);
-    background-color: var(--surface);
-  }
-
-  figcaption {
-    margin-top: var(--space-3);
-    color: var(--text-muted);
-    font-size: var(--fs-small);
-  }
-
-  .band {
-    padding-block: var(--section-y);
-    background-color: var(--surface-2);
-    border-top: var(--border-w) solid var(--border);
-  }
-
-  /* Orange is below 4.5:1 on the navy band, so the link uses the heading colour. */
-  .band .more a {
-    color: var(--text-strong);
-    text-decoration: underline;
-  }
-
-  .band .lede {
-    margin-top: var(--space-4);
-  }
-
-  .areas {
-    display: grid;
-    grid-template-columns: 1fr;
-    gap: var(--space-4);
-    margin: var(--space-10) 0 0;
-    padding: 0;
-    list-style: none;
-  }
-
-  .area {
-    padding: var(--space-6);
-    border: var(--border-w) solid var(--border);
-    border-radius: var(--radius-card);
-    background-color: var(--surface);
-  }
-
-  .code {
-    font-family: var(--font-display);
-    font-size: var(--fs-h3);
-    font-weight: var(--fw-bold);
-    color: var(--accent);
-  }
-
-  .area h3 {
-    margin-top: var(--space-2);
-    font-size: var(--fs-body);
-  }
-
-  .measures {
-    margin-top: var(--space-3);
-    color: var(--text-muted);
-    font-size: var(--fs-small);
-  }
-
-  .pub-list {
-    display: grid;
-    gap: var(--space-4);
-    margin-top: var(--space-8);
-  }
-
-  .press-title {
-    font-size: var(--fs-h3);
-  }
-
-  .logos {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    gap: var(--space-6) var(--space-10);
-    margin: var(--space-6) 0 0;
-    padding: 0;
-    list-style: none;
-  }
-
-  .outlet {
-    display: inline-flex;
-    align-items: center;
-    min-height: var(--hit-area);
-    color: var(--text-muted);
-    filter: var(--logo-filter-rest);
-    transition:
-      filter var(--hover-transition) var(--ease-hover),
-      color var(--hover-transition) var(--ease-hover);
-  }
-
-  .outlet:hover {
-    color: var(--text-strong);
-    filter: var(--logo-filter-hover);
-    text-decoration: none;
-  }
-
-  :global(.logo-img) {
-    height: var(--space-8);
-    width: auto;
-  }
-
-  @media (min-width: 640px) {
-    .areas {
-      grid-template-columns: repeat(2, 1fr);
-    }
-  }
-
   @media (min-width: 768px) {
     .intro {
-      grid-template-columns: repeat(12, 1fr);
+      grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
       gap: var(--space-10);
     }
 
-    .art {
-      grid-column: span 5;
-      max-width: none;
-    }
-
-    .copy {
-      grid-column: span 7;
-    }
-
-    .stats {
-      grid-template-columns: repeat(4, 1fr);
-    }
-  }
-
-  @media (min-width: 1024px) {
-    .grid {
-      grid-template-columns: repeat(12, 1fr);
-    }
-
-    .list {
-      grid-column: span 7;
-    }
-
-    .spot {
-      grid-column: span 5;
+    .logo {
+      order: 0;
     }
 
     .areas {
-      grid-template-columns: repeat(4, 1fr);
+      grid-template-columns: repeat(3, minmax(0, 1fr));
     }
   }
 
-  /* Phones: one centred column. */
   @media (max-width: 767px) {
-    .intro {
-      justify-items: center;
-      gap: var(--space-6);
-      padding-block: var(--space-6) var(--space-10);
-      text-align: center;
-    }
-
-    .art {
-      order: 2;
-      width: 100%;
-      max-width: calc(var(--space-1) * 72);
-    }
-
-    .copy {
-      width: 100%;
-    }
-
-    .say {
-      justify-content: center;
-    }
-
-    .about {
-      margin-inline: auto;
-    }
-
     .buttons {
       display: grid;
-    }
-
-    .stats,
-    .press-title {
-      text-align: center;
-    }
-
-    /* An empty "latest news" picture only wastes a screen on a phone. */
-    .spot.empty {
-      display: none;
-    }
-
-    .logos {
-      display: grid;
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      justify-items: center;
-      text-align: center;
     }
   }
 </style>
