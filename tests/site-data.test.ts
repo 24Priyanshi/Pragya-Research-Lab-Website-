@@ -55,6 +55,7 @@ describe('derived data', () => {
     expect(venueBadge(make({ venue: 'Neurocomputing', year: 2024 }))).toBe('Neurocomputing 24');
     expect(venueBadge(make({ venue: 'In Proceedings of ACL 2025', year: 2025 }))).toBe('ACL 25');
     expect(venueBadge(make({ venue: null, year: 2019 }))).toBe('2019');
+    expect(venueBadge(make({ venue: 'the 6th Workshop on Computational Approaches to Linguistic Code-Switching', type: 'workshop', year: 2023 }))).toBe('Workshop 23');
   });
 
   it('shows a link button only when its address exists', () => {

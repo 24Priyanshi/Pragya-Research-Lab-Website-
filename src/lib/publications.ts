@@ -113,6 +113,9 @@ export function venueBadge(pub: PublicationRecord): string {
   const yy = String(pub.year).slice(-2);
   const venue = (pub.venue ?? '').replace(/^(in\s+)?proceedings of\s+/i, '').trim();
   if (!venue) return String(pub.year);
+  // A long name (a workshop title, a journal) would not fit the box: show its kind instead.
+  // The full name stays on the venue line of the entry.
+  if (venue.length > 26) return pub.type === 'other' ? String(pub.year) : `${typeLabel(pub.type)} ${yy}`;
   if (/\b\d{4}\b/.test(venue)) return venue.replace(/\b\d{2}(\d{2})\b/, '$1');
   return `${venue} ${yy}`;
 }
