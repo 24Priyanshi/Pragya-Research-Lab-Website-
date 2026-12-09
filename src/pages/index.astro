@@ -1,5 +1,4 @@
 ---
-import { Image } from 'astro:assets';
 import BaseLayout from '../layouts/BaseLayout.astro';
 import Button from '../components/Button.astro';
 import AudioButton from '../components/AudioButton.astro';
@@ -11,13 +10,12 @@ import Placeholder from '../components/Placeholder.astro';
 import PublicationCard from '../components/PublicationCard.astro';
 import CiteDialog from '../components/CiteDialog.astro';
 import { findImage } from '../lib/images';
-import { getMedia, getNews, getPeople, getPublications, getSite } from '../lib/content';
+import { getNews, getPeople, getPublications, getSite } from '../lib/content';
 import { selectedPublications } from '../lib/publications';
 
 const site = await getSite();
 const pubs = await getPublications();
 const news = await getNews();
-const media = await getMedia();
 const people = (await getPeople()).map(({ slug, name, aliases }) => ({ slug, name, aliases }));
 
 const latest = news.slice(0, 3);
@@ -112,32 +110,6 @@ const jsonLd = [
     )
   }
 
-  <!-- 6. In the press -->
-  <section class="section press" id="press">
-    <div class="container-page">
-      <h2 class="press-title">In the press</h2>
-      <ul class="logos">
-        {
-          media.map((m) => {
-            const logo = findImage('media', m.slug, m.logo);
-            return (
-              <li>
-                <a class="outlet" href={m.url} rel="noopener" aria-label={`${m.outlet}: ${m.title}`} title={m.title}>
-                  {
-                    logo ? (
-                      <Image src={logo} alt="" height={32} class="logo-img" />
-                    ) : (
-                      <Placeholder kind="media" label={m.outlet} slot={`media/${m.slug}`} />
-                    )
-                  }
-                </a>
-              </li>
-            );
-          })
-        }
-      </ul>
-    </div>
-  </section>
   <CiteDialog />
 </BaseLayout>
 
