@@ -32,7 +32,7 @@ intro:
 nav:
   - { label: Home, href: / }
   - { label: Publications, href: /publications }
-  - { label: Projects, href: /projects }
+  - { label: Research, href: /research }
   - { label: News, href: /news }
   - { label: People, href: /people }
   - { label: Search, href: /search }

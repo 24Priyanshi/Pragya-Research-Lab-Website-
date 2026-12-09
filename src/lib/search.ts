@@ -37,7 +37,7 @@ function loadPagefind(): Promise<PagefindApi | null> {
 const GROUPS: Array<{ label: string; prefix: string }> = [
   { label: 'Publications', prefix: '/publications' },
   { label: 'People', prefix: '/people' },
-  { label: 'Projects', prefix: '/projects' },
+  { label: 'Research', prefix: '/research' },
   { label: 'News', prefix: '/news' },
 ];
 
