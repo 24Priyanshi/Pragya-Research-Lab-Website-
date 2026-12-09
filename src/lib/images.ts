@@ -6,15 +6,12 @@ import type { ImageMetadata } from 'astro';
  * null and the caller renders <Placeholder>. No code or data change is needed
  * to swap a placeholder for a real file.
  */
-export type ImageKind = 'people' | 'projects' | 'news' | 'media' | 'brand';
+export type ImageKind = 'people' | 'news' | 'media' | 'brand';
 
 type Module = { default: ImageMetadata };
 
 const registry: Record<ImageKind, Record<string, Module>> = {
   people: import.meta.glob<Module>('/src/assets/people/*.{jpg,jpeg,png,webp}', { eager: true }),
-  projects: import.meta.glob<Module>('/src/assets/projects/*.{jpg,jpeg,png,webp,svg}', {
-    eager: true,
-  }),
   news: import.meta.glob<Module>('/src/assets/news/*.{jpg,jpeg,png,webp}', { eager: true }),
   media: import.meta.glob<Module>('/src/assets/media/*.{svg,png,webp,jpg}', { eager: true }),
   brand: import.meta.glob<Module>('/src/assets/brand/*.{svg,png,webp,jpg}', { eager: true }),

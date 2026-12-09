@@ -76,26 +76,9 @@ export async function getNews(): Promise<NewsItem[]> {
     .sort((a, b) => b.date.getTime() - a.date.getTime());
 }
 
-/* ---------- Projects ---------- */
-export async function getProjects() {
-  const entries = await getCollection('projects');
-  return entries
-    .map((entry) => ({ ...entry.data, slug: entry.id, entry }))
-    .sort(
-      (a, b) =>
-        Number(a.status === 'completed') - Number(b.status === 'completed') ||
-        a.order - b.order,
-    );
-}
-
 export async function getResearch(): Promise<Area[]> {
   const entries = await getCollection('research');
   return entries.map((e) => ({ id: e.id, name: e.data.name, topics: e.data.topics }));
-}
-
-export async function getFocusAreas() {
-  const entries = await getCollection('focusAreas');
-  return entries.map((e) => e.data);
 }
 
 export async function getMedia() {

@@ -63,31 +63,6 @@ const news = defineCollection({
     .strict(),
 });
 
-/* ---------- Projects ---------- */
-const projects = defineCollection({
-  loader: glob({ pattern: '*.md', base: './src/content/projects' }),
-  schema: z
-    .object({
-      title: z.string().min(1),
-      summary: z.string().min(1),
-      status: z.enum(['active', 'completed']),
-      image: z.string().nullish(),
-      imageLabel: z.string().nullish(),
-      order: z.number().default(100),
-      team: z.array(z.string()).default([]),
-      publications: z.array(z.string()).default([]),
-      topic: z.string().nullish(),
-      links: z
-        .object({
-          code: optionalUrl,
-          dataset: optionalUrl,
-          demo: optionalUrl,
-        })
-        .default({}),
-    })
-    .strict(),
-});
-
 /* ---------- Single-file collections ---------- */
 /** Wraps one YAML document as a one-entry collection so it gets a schema like everything else. */
 function singleYaml(path: string, id: string) {
@@ -143,22 +118,6 @@ const research = defineCollection({
   schema: z.object({
     name: z.string(),
     topics: z.array(z.object({ id: z.string(), name: z.string() })).default([]),
-  }),
-});
-
-const focusAreas = defineCollection({
-  loader: file('src/content/focus-areas.yaml', {
-    parser: (text) =>
-      (parseYaml(text) as Array<Record<string, unknown>>).map((item) => ({
-        id: String(item.code),
-        ...item,
-      })),
-  }),
-  schema: z.object({
-    code: z.string(),
-    name: z.string(),
-    measures: z.string(),
-    project: z.string(),
   }),
 });
 
@@ -248,11 +207,9 @@ const publications = defineCollection({
 export const collections = {
   people,
   news,
-  projects,
   site,
   contact,
   research,
-  focusAreas,
   media,
   publicationsOverrides,
   publications,
