@@ -216,10 +216,20 @@ function compile(gl: WebGLRenderingContext, type: number, source: string): WebGL
   const shader = gl.createShader(type)!;
   gl.shaderSource(shader, source);
   gl.compileShader(shader);
-  if (!gl.getShaderParameter(shader, gl.COMPILE_STATUS)) {
-    throw new Error(gl.getShaderInfoLog(shader) ?? 'shader failed');
-  }
   return shader;
+}
+
+/** Waits for the driver to finish compiling without freezing the page, where it allows. */
+async function whenLinked(gl: WebGLRenderingContext, program: WebGLProgram): Promise<boolean> {
+  const ext = gl.getExtension('KHR_parallel_shader_compile');
+  if (ext) {
+    await new Promise<void>((resolve) => {
+      const poll = () =>
+        gl.getProgramParameter(program, ext.COMPLETION_STATUS_KHR) ? resolve() : requestAnimationFrame(poll);
+      poll();
+    });
+  }
+  return Boolean(gl.getProgramParameter(program, gl.LINK_STATUS));
 }
 
 /** Starts the floating print inside `stage`. If WebGL is unavailable the flat logo stays. */
@@ -236,7 +246,7 @@ export async function mountLogo3d(stage: HTMLElement, canvas: HTMLCanvasElement,
   gl.attachShader(program, compile(gl, gl.VERTEX_SHADER, VERTEX));
   gl.attachShader(program, compile(gl, gl.FRAGMENT_SHADER, FRAGMENT));
   gl.linkProgram(program);
-  if (!gl.getProgramParameter(program, gl.LINK_STATUS)) return;
+  if (!(await whenLinked(gl, program))) return;
   gl.useProgram(program);
 
   const buffer = gl.createBuffer();
