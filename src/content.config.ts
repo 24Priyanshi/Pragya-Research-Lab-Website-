@@ -159,6 +159,8 @@ const publicationsOverrides = defineCollection({
       selected: z.boolean().optional(),
       topics: z.array(z.string()).optional(),
       code: z.string().url().optional(),
+      project: z.string().url().optional(),
+      rank: z.enum(['A*', 'A', 'B', 'C']).optional(),
       match: z
         .object({
           acl: z.string().optional(),
@@ -189,8 +191,12 @@ const publications = defineCollection({
         doi: z.string().url().nullable(),
         code: z.string().url().nullable(),
         scholar: z.string().url().nullable(),
+        project: z.string().url().nullish(),
       }),
       verified: z.boolean(),
+      rank: z.enum(['A*', 'A', 'B', 'C']).nullish(),
+      note: z.string().nullish(),
+      abstract: z.string().nullish(),
       bibtex: z.string().nullable(),
       bibtexSource: z
         .object({ name: z.string(), url: z.string().url(), fetchedAt: z.string() })

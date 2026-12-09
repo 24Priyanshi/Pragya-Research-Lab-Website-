@@ -22,8 +22,15 @@ export interface PublicationRecord {
     doi: string | null;
     code: string | null;
     scholar: string | null;
+    /** page that presents the work (project page, blog post, demo) */
+    project?: string | null;
   };
   verified: boolean;
+  /** venue rank as the lab lists it: A*, A, B or C */
+  rank?: string | null;
+  /** extra label such as "Oral" or "Poster" */
+  note?: string | null;
+  abstract?: string | null;
   bibtex: string | null;
   bibtexSource: { name: string; url: string; fetchedAt: string } | null;
   selected: boolean;
@@ -39,6 +46,8 @@ export interface PublicationOverride {
   selected?: boolean;
   topics?: string[];
   code?: string;
+  project?: string;
+  rank?: string;
 }
 
 /** Layers the lab's overrides on top of the generated record. */
@@ -56,7 +65,12 @@ export function applyOverrides(
       venue: o.venue ?? pub.venue,
       selected: o.selected ?? pub.selected,
       topics: o.topics ?? pub.topics,
-      links: { ...pub.links, code: o.code ?? pub.links.code },
+      rank: o.rank ?? pub.rank ?? null,
+      links: {
+        ...pub.links,
+        code: o.code ?? pub.links.code,
+        project: o.project ?? pub.links.project ?? null,
+      },
     };
   });
 }
