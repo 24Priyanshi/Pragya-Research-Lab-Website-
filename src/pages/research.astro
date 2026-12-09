@@ -8,29 +8,33 @@ const areas = await getResearch();
 
 <BaseLayout title="Research" description="Research areas of Pragya Lab: NLP, multimodality, foundation models, alignment and more." indexed>
   <div class="container-page page">
-    <h1 class="page-title">Research</h1>
-    <p class="lede">Select a topic to see its publications.</p>
+    <div class="head">
+      <div>
+        <h1 class="page-title">Research</h1>
+        <p class="lede">Select a topic to see its publications.</p>
+      </div>
+      <button type="button" class="motion" data-motion data-label-pause="Pause motion" data-label-play="Play motion">Pause motion</button>
+    </div>
 
     <div class="areas">
       {
         areas.map((area) => (
           <section class="area" id={area.id} aria-labelledby={`${area.id}-h`}>
-            <h2 id={`${area.id}-h`}>
-              {area.topics.length === 0 ? (
-                <a href={`/publications?topic=${area.id}`}>{area.name}</a>
-              ) : (
-                area.name
+            {area.background && <canvas class="bg" data-bg={area.background} aria-hidden="true" />}
+            <div class="text">
+              <h2 id={`${area.id}-h`}>
+                {area.topics.length === 0 ? <a href={`/publications?topic=${area.id}`}>{area.name}</a> : area.name}
+              </h2>
+              {area.topics.length > 0 && (
+                <ul>
+                  {topicsOf(area).map((topic) => (
+                    <li>
+                      <a href={`/publications?topic=${topic.id}`}>{topic.name}</a>
+                    </li>
+                  ))}
+                </ul>
               )}
-            </h2>
-            {area.topics.length > 0 && (
-              <ul>
-                {topicsOf(area).map((topic) => (
-                  <li>
-                    <a href={`/publications?topic=${topic.id}`}>{topic.name}</a>
-                  </li>
-                ))}
-              </ul>
-            )}
+            </div>
           </section>
         ))
       }
@@ -43,20 +47,68 @@ const areas = await getResearch();
     padding-block: var(--space-12);
   }
 
+  .head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: end;
+    justify-content: space-between;
+    gap: var(--space-4);
+  }
+
   .lede {
     margin-top: var(--space-3);
     color: var(--text-muted);
   }
 
+  .motion {
+    min-height: var(--hit-area);
+    padding-inline: var(--space-4);
+    border: var(--border-w) solid var(--border);
+    border-radius: var(--radius-button);
+    background: transparent;
+    color: var(--text-strong);
+    font-size: var(--fs-small);
+    font-weight: var(--fw-semibold);
+    cursor: pointer;
+  }
+
+  .motion:hover {
+    border-color: var(--accent);
+    color: var(--accent);
+  }
+
+  .motion:focus-visible {
+    outline: var(--focus-w) solid var(--accent);
+    outline-offset: var(--space-1);
+  }
+
   .areas {
     display: grid;
-    gap: var(--space-8) var(--space-12);
     margin-top: var(--space-10);
   }
 
   .area {
-    padding-top: var(--space-4);
+    position: relative;
+    min-height: var(--band-min-h);
+    padding-block: var(--space-6) var(--space-8);
     border-top: var(--rule-w) solid var(--text-strong);
+    overflow: hidden;
+  }
+
+  .area:last-child {
+    border-bottom: var(--border-w) solid var(--border);
+  }
+
+  .bg {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+  }
+
+  .text {
+    position: relative;
   }
 
   .area h2 {
@@ -70,21 +122,32 @@ const areas = await getResearch();
 
   .area ul {
     display: grid;
-    gap: var(--space-2);
+    gap: var(--space-2) var(--space-6);
     margin: var(--space-4) 0 0;
     padding: 0;
     list-style: none;
   }
 
-  @media (min-width: 768px) {
-    .areas {
-      grid-template-columns: repeat(2, minmax(0, 1fr));
+  /* On phones the text spans the band, so the animation sits further back. */
+  @media (max-width: 767px) {
+    .bg {
+      opacity: var(--anim-dim-phone);
     }
   }
 
-  @media (min-width: 1024px) {
-    .areas {
-      grid-template-columns: repeat(3, minmax(0, 1fr));
+  @media (min-width: 768px) {
+    .text {
+      width: var(--band-text-w);
+    }
+
+    .area ul {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
     }
   }
 </style>
+
+<script>
+  import { mountResearchBackgrounds } from '../lib/research-bg';
+
+  mountResearchBackgrounds(document.querySelector<HTMLButtonElement>('[data-motion]'));
+</script>

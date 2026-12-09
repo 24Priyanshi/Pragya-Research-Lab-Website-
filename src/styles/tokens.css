@@ -139,6 +139,15 @@
   --aside-stage-h: clamp(140px, 16vw, 220px);
   --aside-w: 320px;
   --link-rule: 1px dotted;
+
+  /* Research page: section bands with an animation behind them */
+  --band-min-h: 260px;
+  --band-text-w: 52%;
+  --anim-ink: var(--accent);
+  --anim-accent: var(--brand-gold);
+  --anim-muted: var(--text-muted);
+  --anim-line: var(--border);
+  --anim-dim-phone: 0.55;
 }
 
 @media (min-width: 768px) {

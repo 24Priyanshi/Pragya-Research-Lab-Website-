@@ -1,6 +1,7 @@
 import { defineCollection, z } from 'astro:content';
 import { file, glob } from 'astro/loaders';
 import { parse as parseYaml } from 'yaml';
+import { SCENES } from './lib/research-bg';
 
 /** A link that may be left empty in YAML (`github:` with nothing after it). */
 const optionalUrl = z.string().url().nullish();
@@ -118,6 +119,7 @@ const research = defineCollection({
   }),
   schema: z.object({
     name: z.string(),
+    background: z.enum(SCENES).optional(),
     topics: z.array(z.object({ id: z.string(), name: z.string() })).default([]),
   }),
 });

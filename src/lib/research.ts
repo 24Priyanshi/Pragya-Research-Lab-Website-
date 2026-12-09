@@ -8,6 +8,8 @@ export interface Area {
   id: string;
   name: string;
   topics: Topic[];
+  /** animation behind the area's section on the Research page */
+  background?: string;
 }
 
 /** An area with no topics of its own is itself the only topic. */

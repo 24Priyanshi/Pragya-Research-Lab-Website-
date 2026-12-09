@@ -1,9 +1,12 @@
 # Research areas and their topics, as given by Prof. Das. This list drives the
 # Research page, the menus and the groups on the Publications page.
 # A paper joins a topic through `topics: [topic-id]` in publications-overrides.yaml.
+# `background` picks the section's animation on the Research page:
+# attn, morph, ripple, lego, needles, boids or arm (see src/lib/research-bg.ts).
 # An area with no topics of its own (Alignment, ...) is itself the topic id.
 - id: nlp
   name: NLP
+  background: attn
   topics:
     - { id: sentiment-analysis, name: Sentiment analysis }
     - { id: machine-translation, name: Machine translation }
@@ -15,6 +18,7 @@
     - { id: code-mixing, name: Code-mixing }
 - id: multimodality
   name: Multimodality
+  background: morph
   topics:
     - { id: memes, name: Memes }
     - { id: multimodal-fake-news, name: Multimodal fake news }
@@ -22,18 +26,23 @@
     - { id: image-video-watermarking, name: Image and video watermarking }
 - id: physics-inspired-neural-networks
   name: Physics-inspired neural networks
+  background: ripple
   topics: []
 - id: foundation-models
   name: Foundation models
+  background: lego
   topics:
     - { id: fruit-fly-brain, name: Fruit fly brain }
     - { id: language-lego, name: Language Lego }
 - id: alignment
   name: Alignment
+  background: needles
   topics: []
 - id: anthropomorphism
   name: Anthropomorphism
+  background: boids
   topics: []
 - id: physical-ai
   name: Physical AI
+  background: arm
   topics: []

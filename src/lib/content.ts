@@ -79,7 +79,7 @@ export async function getNews(): Promise<NewsItem[]> {
 
 export async function getResearch(): Promise<Area[]> {
   const entries = await getCollection('research');
-  return entries.map((e) => ({ id: e.id, name: e.data.name, topics: e.data.topics }));
+  return entries.map((e) => ({ id: e.id, name: e.data.name, topics: e.data.topics, background: e.data.background }));
 }
 
 /* ---------- Publications ---------- */
