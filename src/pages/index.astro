@@ -23,7 +23,6 @@ const people = (await getPeople()).map(({ slug, name, aliases }) => ({ slug, nam
 const latest = news.slice(0, 3);
 const spotlight = news.find((n) => findImage('news', n.slug, n.image));
 const selected = selectedPublications(pubs, 6);
-const artwork = findImage('brand', 'lab-artwork');
 
 const jsonLd = [
   {
@@ -46,23 +45,6 @@ const jsonLd = [
 
   <!-- 1. Intro (Precog layout) -->
   <section class="intro container-page" id="about">
-    <div class="art">
-      {
-        artwork ? (
-          <Image
-            src={artwork}
-            alt="Pyramid diagram: knowledge (Gyan) is the foundation and wisdom (Pragya) is the summit, with AI and AGI on the way up."
-            widths={[240, 360, 480]}
-            sizes="(min-width: 768px) 360px, 240px"
-            loading="eager"
-            fetchpriority="high"
-            class="art-img"
-          />
-        ) : (
-          <Placeholder kind="image" label={site.intro.imageLabel} slot="brand/lab-artwork" portrait />
-        )
-      }
-    </div>
     <div class="copy">
       <h1>{site.name}</h1>
       <div class="say">
