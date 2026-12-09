@@ -48,6 +48,7 @@ export const GROUPS = [
   { key: 'mentor', label: 'Fellows & Mentors', chip: 'Mentors' },
   { key: 'collaborator', label: 'Collaborators', chip: 'Collaborators' },
   { key: 'student', label: 'Students', chip: 'Students' },
+  { key: 'undergraduate', label: 'Undergraduate Student Researchers', chip: 'Undergraduates' },
   { key: 'alumni', label: 'Alumni', chip: 'Alumni' },
 ] as const;
 
