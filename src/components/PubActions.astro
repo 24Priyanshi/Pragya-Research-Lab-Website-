@@ -1,0 +1,74 @@
+---
+/**
+ * The button row of a publication entry: Abs, PDF, arXiv, DOI, Project, Code, Cite.
+ * Each button exists only when its material exists, so entries grow as the lab
+ * adds links. Used by every list of papers.
+ */
+import { linkBlocks, type PublicationRecord } from '../lib/publications';
+
+interface Props {
+  pub: PublicationRecord;
+  cite: boolean;
+}
+const { pub, cite } = Astro.props;
+const blocks = linkBlocks(pub);
+const hasAbstract = Boolean(pub.abstract);
+---
+
+{
+  (hasAbstract || blocks.length > 0 || cite) && (
+    <div class="actions" data-pagefind-ignore>
+      {hasAbstract && (
+        <button type="button" class="act abs-btn" data-abs aria-expanded="false">
+          Abs
+        </button>
+      )}
+      {blocks.map((b) => (
+        <a class="act" href={b.href} rel="noopener">
+          {b.label}
+        </a>
+      ))}
+      {cite && (
+        <button type="button" class="act cite-btn" data-cite aria-label={`Cite: ${pub.title}`}>
+          Cite
+        </button>
+      )}
+    </div>
+  )
+}
+
+<style>
+  .actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-2);
+    margin-top: var(--space-4);
+  }
+
+  .act {
+    padding: var(--space-1) var(--space-4);
+    border: var(--border-w) solid var(--text-strong);
+    border-radius: var(--radius-button);
+    background: transparent;
+    color: var(--text-strong);
+    font-size: var(--fs-small);
+    font-weight: var(--fw-semibold);
+    line-height: var(--lh-tight);
+    transition:
+      background-color var(--hover-transition) var(--ease-hover),
+      color var(--hover-transition) var(--ease-hover);
+  }
+
+  .act:hover,
+  .abs-btn[aria-expanded='true'] {
+    background-color: var(--text-strong);
+    color: var(--bg);
+    text-decoration: none;
+  }
+
+  /* Abs and Cite need JavaScript; without it the abstract is simply shown and Cite is not. */
+  :global(html:not(.js)) .abs-btn,
+  :global(html:not(.js)) .cite-btn {
+    display: none;
+  }
+</style>
