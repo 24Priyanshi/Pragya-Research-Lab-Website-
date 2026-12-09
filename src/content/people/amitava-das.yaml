@@ -8,7 +8,7 @@ photo: null   # drop src/assets/people/amitava-das.jpg to replace the initials p
 photoPosition: 50% 30%
 isPI: true
 order: 1
-tags: [Civilizing AI, Neural DNA, Hallucination]
+tags: [NLP, Multimodality, Alignment]   # from the research areas Prof. Das listed
 bio: >-
   Professor at BITS Goa. Former Research Associate Professor, AIISC, USA.
 links:
