@@ -120,26 +120,6 @@ const research = defineCollection({
   }),
 });
 
-const media = defineCollection({
-  loader: file('src/content/media.yaml', {
-    parser: (text) =>
-      (parseYaml(text) as Array<Record<string, unknown>>).map((item) => ({
-        id: String(item.outlet)
-          .toLowerCase()
-          .replace(/[^a-z0-9]+/g, '-')
-          .replace(/^-|-$/g, ''),
-        ...item,
-      })),
-  }),
-  schema: z.object({
-    outlet: z.string(),
-    logo: z.string().nullish(),
-    title: z.string(),
-    url: z.string().url(),
-    date: z.string().nullish(),
-  }),
-});
-
 /* ---------- Publications ---------- */
 const publicationsOverrides = defineCollection({
   loader: file('src/content/publications-overrides.yaml', {
@@ -215,7 +195,6 @@ export const collections = {
   site,
   contact,
   research,
-  media,
   publicationsOverrides,
   publications,
 };

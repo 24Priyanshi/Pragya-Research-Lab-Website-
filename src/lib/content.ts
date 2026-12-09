@@ -81,11 +81,6 @@ export async function getResearch(): Promise<Area[]> {
   return entries.map((e) => ({ id: e.id, name: e.data.name, topics: e.data.topics }));
 }
 
-export async function getMedia() {
-  const entries = await getCollection('media');
-  return entries.map((e) => ({ ...e.data, slug: e.id }));
-}
-
 /* ---------- Publications ---------- */
 export type PublicationView = PublicationRecord & { anchor: string };
 
