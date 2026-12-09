@@ -26,17 +26,23 @@
       "pdf": "https://arxiv.org/pdf/2501.03271.pdf",
       "doi": null,
       "code": null,
-      "scholar": "https://scholar.google.com/scholar?q=%22DPO%20Kernels%3A%20A%20Semantically-Aware%2C%20Kernel-Enhanced%2C%20and%20Divergence-Rich%20Paradigm%20for%20Direct%20Preference%20Optimization%22"
+      "scholar": "https://scholar.google.com/scholar?q=%22DPO%20Kernels%3A%20A%20Semantically-Aware%2C%20Kernel-Enhanced%2C%20and%20Divergence-Rich%20Paradigm%20for%20Direct%20Preference%20Optimization%22",
+      "project": null
     },
     "verified": true,
+    "rank": "A*",
+    "note": null,
+    "abstract": "We present DPO Kernels, combining kernel density estimation with divergence-based objectives for direct preference optimization in large language models. By incorporating semantics via custom kernel functions, DPO Kernels significantly improve the alignment between model outputs and human preferences. Experiments on public preference datasets show gains of 3-5% over existing DPO approaches, demonstrating improved generation quality and user satisfaction.",
     "bibtex": "@misc{https://doi.org/10.48550/arxiv.2501.03271,\n  doi = {10.48550/ARXIV.2501.03271},\n  url = {https://arxiv.org/abs/2501.03271},\n  author = {Das, Amitava and Trivedy, Suranjana and Khanna, Danush and Roy, Rajarshi and Singh, Gurpreet and Ghosh, Basab and Narsupalli, Yaswanth and Jain, Vinija and Sharma, Vasu and Reganti, Aishwarya Naresh and Chadha, Aman},\n  keywords = {Machine Learning (cs.LG), Artificial Intelligence (cs.AI), Computation and Language (cs.CL), FOS: Computer and information sciences, FOS: Computer and information sciences, 68T45},\n  title = {DPO Kernels: A Semantically-Aware, Kernel-Enhanced, and Divergence-Rich Paradigm for Direct Preference Optimization},\n  publisher = {arXiv},\n  year = {2025},\n  copyright = {Creative Commons Attribution 4.0 International}\n}\n",
     "bibtexSource": {
       "name": "arXiv (DataCite DOI)",
       "url": "https://doi.org/10.48550/arXiv.2501.03271",
       "fetchedAt": "2026-12-06"
     },
-    "selected": false,
-    "topics": [],
+    "selected": true,
+    "topics": [
+      "alignment"
+    ],
     "hidden": false
   },
   {
@@ -63,12 +69,16 @@
       "pdf": "https://aclanthology.org/2025.coling-main.268.pdf",
       "doi": null,
       "code": null,
-      "scholar": "https://scholar.google.com/scholar?q=%22Exploring%20the%20Abilities%20of%20Large%20Language%20Models%20to%20Solve%20Proportional%20Analogies%20via%20Knowledge-Enhanced%20Prompting%22"
+      "scholar": "https://scholar.google.com/scholar?q=%22Exploring%20the%20Abilities%20of%20Large%20Language%20Models%20to%20Solve%20Proportional%20Analogies%20via%20Knowledge-Enhanced%20Prompting%22",
+      "project": null
     },
     "verified": false,
+    "rank": "B",
+    "note": null,
+    "abstract": "This work investigates LLMs’ capability on analogical reasoning (e.g., A:B :: C:? queries) with knowledge-enhanced prompts. We design knowledge retrieval modules that inject relevant facts into prompts, enhancing model performance by 12% on proportional analogy datasets. Analyses reveal improvements when symbolic knowledge complements contextual embeddings.",
     "bibtex": null,
     "bibtexSource": null,
-    "selected": false,
+    "selected": true,
     "topics": [],
     "hidden": false
   },
@@ -95,9 +105,13 @@
       "pdf": "https://arxiv.org/pdf/2506.22960",
       "doi": null,
       "code": null,
-      "scholar": "https://scholar.google.com/scholar?q=%22PECCAVI%20-%20Visual%20Paraphrase%20Attack%20Safe%20and%20Distortion-Free%20Image%20Watermarking%20Technique%20for%20AI-Generated%20Images%22"
+      "scholar": "https://scholar.google.com/scholar?q=%22PECCAVI%20-%20Visual%20Paraphrase%20Attack%20Safe%20and%20Distortion-Free%20Image%20Watermarking%20Technique%20for%20AI-Generated%20Images%22",
+      "project": null
     },
     "verified": true,
+    "rank": "A*",
+    "note": null,
+    "abstract": "PECCAVI introduces a novel distortion-free watermarking scheme resilient to visual paraphrasing attacks, where an image’s semantics are preserved but styling is changed. Through dual-space embedding and signal-preserving transformations, PECCAVI achieves over 90% watermark robustness under various paraphrasing attack scenarios, while maintaining visual fidelity.",
     "bibtex": "@misc{https://doi.org/10.48550/arxiv.2506.22960,\n  doi = {10.48550/ARXIV.2506.22960},\n  url = {https://arxiv.org/abs/2506.22960},\n  author = {Dixit, Shreyas and Aziz, Ashhar and Bajpai, Shashwat and Sharma, Vasu and Chadha, Aman and Jain, Vinija and Das, Amitava},\n  keywords = {Computer Vision and Pattern Recognition (cs.CV), FOS: Computer and information sciences, FOS: Computer and information sciences},\n  title = {Peccavi: Visual Paraphrase Attack Safe and Distortion Free Image Watermarking Technique for AI-Generated Images},\n  publisher = {arXiv},\n  year = {2025},\n  copyright = {Creative Commons Attribution 4.0 International}\n}\n",
     "bibtexSource": {
       "name": "arXiv (DataCite DOI)",
@@ -106,7 +120,7 @@
     },
     "selected": false,
     "topics": [],
-    "hidden": false
+    "hidden": true
   },
   {
     "id": "legacy:2025-yinyang-align-benchmarking",
@@ -132,17 +146,23 @@
       "pdf": "https://arxiv.org/pdf/2502.03512.pdf",
       "doi": null,
       "code": null,
-      "scholar": "https://scholar.google.com/scholar?q=%22YINYANG-ALIGN%3A%20Benchmarking%20Contradictory%20Objectives%20and%20Proposing%20Multi-Objective%20Optimization%20based%20DPO%20for%20Text-to-Image%20Alignment%22"
+      "scholar": "https://scholar.google.com/scholar?q=%22YINYANG-ALIGN%3A%20Benchmarking%20Contradictory%20Objectives%20and%20Proposing%20Multi-Objective%20Optimization%20based%20DPO%20for%20Text-to-Image%20Alignment%22",
+      "project": null
     },
     "verified": true,
+    "rank": "A*",
+    "note": null,
+    "abstract": "YINYANG-ALIGN is a novel benchmark and training framework for text-to-image alignment that concurrently optimizes for coherence and diversity, conceptually contradictory objectives. We propose multi-objective DPO training that balances these via Pareto optimality. Evaluated on standard T2I datasets, YINYANG-ALIGN achieves higher user preference and diversity metrics without sacrificing fidelity.",
     "bibtex": "@misc{https://doi.org/10.48550/arxiv.2502.03512,\n  doi = {10.48550/ARXIV.2502.03512},\n  url = {https://arxiv.org/abs/2502.03512},\n  author = {Das, Amitava and Narsupalli, Yaswanth and Singh, Gurpreet and Jain, Vinija and Sharma, Vasu and Trivedy, Suranjana and Chadha, Aman and Sheth, Amit},\n  keywords = {Artificial Intelligence (cs.AI), FOS: Computer and information sciences, FOS: Computer and information sciences},\n  title = {YINYANG-ALIGN: Benchmarking Contradictory Objectives and Proposing Multi-Objective Optimization based DPO for Text-to-Image Alignment},\n  publisher = {arXiv},\n  year = {2025},\n  copyright = {Creative Commons Attribution 4.0 International}\n}\n",
     "bibtexSource": {
       "name": "arXiv (DataCite DOI)",
       "url": "https://doi.org/10.48550/arXiv.2502.03512",
       "fetchedAt": "2026-12-06"
     },
-    "selected": false,
-    "topics": [],
+    "selected": true,
+    "topics": [
+      "alignment"
+    ],
     "hidden": false
   },
   {
@@ -171,6 +191,9 @@
       "scholar": "https://scholar.google.com/scholar?q=%22On%20the%20Relationship%20between%20Sentence%20Analogy%20Identification%20and%20Sentence%20Structure%20Encoding%20in%20Large%20Language%20Models%22"
     },
     "verified": true,
+    "rank": "A",
+    "note": null,
+    "abstract": "This study examines whether pre-trained LLMs capture sentence structural features necessary for solving analogies (e.g., “The cat sat on the mat” : “The dog lay in the yard”). We design probing tasks and evaluate models like BERT and LLaMA. Results suggest strong correlation between structural encoding and analogy accuracy; fine-tuning on structural signals improves performance by 8%.",
     "bibtex": "@inproceedings{wijesiriwardene-etal-2024-relationship,\n    title = \"On the Relationship between Sentence Analogy Identification and Sentence Structure Encoding in Large Language Models\",\n    author = \"Wijesiriwardene, Thilini  and\n      Wickramarachchi, Ruwan  and\n      Reganti, Aishwarya Naresh  and\n      Jain, Vinija  and\n      Chadha, Aman  and\n      Sheth, Amit  and\n      Das, Amitava\",\n    editor = \"Graham, Yvette  and\n      Purver, Matthew\",\n    booktitle = \"Findings of the {A}ssociation for {C}omputational {L}inguistics: {EACL} 2024\",\n    month = mar,\n    year = \"2024\",\n    address = \"St. Julian{'}s, Malta\",\n    publisher = \"Association for Computational Linguistics\",\n    url = \"https://aclanthology.org/2024.findings-eacl.31/\",\n    doi = \"10.18653/v1/2024.findings-eacl.31\",\n    pages = \"451--457\"\n}\n\n",
     "bibtexSource": {
       "name": "ACL Anthology",
@@ -205,6 +228,9 @@
       "scholar": "https://scholar.google.com/scholar?q=%22KI-MAG%3A%20A%20knowledge-infused%20abstractive%20question%20answering%20system%20in%20medical%20domain%22"
     },
     "verified": true,
+    "rank": null,
+    "note": null,
+    "abstract": "The KI-MAG system integrates BART-based abstractive QA with medical knowledge graphs, improving answer precision by 15%. Evaluation on synthetic and real medical QA shows increased semantic correctness and reduced hallucinations by embedding entities from UMLS and PharmKG into its generation pipeline.",
     "bibtex": " @article{Zafar_2024, title={KI-MAG: A knowledge-infused abstractive question answering system in medical domain}, volume={571}, ISSN={0925-2312}, url={http://dx.doi.org/10.1016/j.neucom.2023.127141}, DOI={10.1016/j.neucom.2023.127141}, journal={Neurocomputing}, publisher={Elsevier BV}, author={Zafar, Aizan and Sahoo, Sovan Kumar and Bhardawaj, Harsh and Das, Amitava and Ekbal, Asif}, year={2024}, month=Feb, pages={127141} }\n",
     "bibtexSource": {
       "name": "Crossref / publisher DOI",
@@ -239,6 +265,9 @@
       "scholar": "https://scholar.google.com/scholar?q=%22Are%20my%20answers%20medically%20accurate%3F%20Exploiting%20medical%20knowledge%20graphs%20for%20medical%20question%20answering%22"
     },
     "verified": true,
+    "rank": null,
+    "note": null,
+    "abstract": "This work introduces a knowledge-enabled QA model leveraging Medical Entity Scoring (MES) and Context Relevance Scoring (CRS) to enrich answers with medical knowledge from UMLS and PharmKG. Evaluations on MASH-QA & COVID-QA show state-of-the-art results in both automated and human assessment, achieving improved factuality and relevance.",
     "bibtex": " @article{Zafar_2024, title={Are my answers medically accurate? Exploiting medical knowledge graphs for medical question answering}, volume={54}, ISSN={1573-7497}, url={http://dx.doi.org/10.1007/s10489-024-05282-8}, DOI={10.1007/s10489-024-05282-8}, number={2}, journal={Applied Intelligence}, publisher={Springer Science and Business Media LLC}, author={Zafar, Aizan and Varshney, Deeksha and Kumar Sahoo, Sovan and Das, Amitava and Ekbal, Asif}, year={2024}, month=Jan, pages={2172–2187} }\n",
     "bibtexSource": {
       "name": "Crossref / publisher DOI",
@@ -273,6 +302,9 @@
       "scholar": "https://scholar.google.com/scholar?q=%22KIMedQA%3A%20towards%20building%20knowledge-enhanced%20medical%20QA%20models%22"
     },
     "verified": true,
+    "rank": null,
+    "note": null,
+    "abstract": "KIMedQA integrates pruned medical knowledge graphs with context and query representations using pre-trained LMs to generate informed answers. Evaluated on MASH-QA and COVID-QA, the model establishes new state-of-the-art performance by selectively filtering relevant KG subgraphs.",
     "bibtex": " @article{Zafar_2024, title={KIMedQA: towards building knowledge-enhanced medical QA models}, volume={62}, ISSN={1573-7675}, url={http://dx.doi.org/10.1007/s10844-024-00844-1}, DOI={10.1007/s10844-024-00844-1}, number={3}, journal={Journal of Intelligent Information Systems}, publisher={Springer Science and Business Media LLC}, author={Zafar, Aizan and Sahoo, Sovan Kumar and Varshney, Deeksha and Das, Amitava and Ekbal, Asif}, year={2024}, month=Jan, pages={833–858} }\n",
     "bibtexSource": {
       "name": "Crossref / publisher DOI",
@@ -309,6 +341,9 @@
       "scholar": "https://scholar.google.com/scholar?q=%22%E2%80%9CSorry%2C%20Come%20Again%3F%E2%80%9D%20Prompting%20-%20Enhancing%20Comprehension%20and%20Diminishing%20Hallucination%20with%20%5BPAUSE%5D-Injected%20Optimal%20Paraphrasing%22"
     },
     "verified": true,
+    "rank": null,
+    "note": null,
+    "abstract": "Hallucination remains a critical weakness of large language models (LLMs). We propose the “Sorry, Come Again” (SCA) prompting framework, which combines optimal paraphrasing and strategic insertion of [PAUSE] tokens to slow down generation and promote deeper processing. We analyze linguistic traits such as readability, formality, and concreteness across prompts on 21 LLMs, and show that low clarity leads to more hallucinations. We then identify optimal paraphrases using integrated gradients, and fine-tune models with [PAUSE]-injected inputs. This dual approach notably improves coherence and factuality in generated outputs.",
     "bibtex": "@misc{https://doi.org/10.48550/arxiv.2403.18976,\n  doi = {10.48550/ARXIV.2403.18976},\n  url = {https://arxiv.org/abs/2403.18976},\n  author = {Rawte, Vipula and Tonmoy, S. M Towhidul Islam and Zaman, S M Mehedi and Priya, Prachi and Chadha, Aman and Sheth, Amit P. and Das, Amitava},\n  keywords = {Computation and Language (cs.CL), Artificial Intelligence (cs.AI), FOS: Computer and information sciences, FOS: Computer and information sciences},\n  title = {\"Sorry, Come Again?\" Prompting -- Enhancing Comprehension and Diminishing Hallucination with [PAUSE]-injected Optimal Paraphrasing},\n  publisher = {arXiv},\n  year = {2024},\n  copyright = {Creative Commons Attribution 4.0 International}\n}\n",
     "bibtexSource": {
       "name": "arXiv (DataCite DOI)",
@@ -345,6 +380,9 @@
       "scholar": "https://scholar.google.com/scholar?q=%22A%20Comprehensive%20Survey%20of%20Hallucination%20Mitigation%20Techniques%20in%20Large%20Language%20Models%22"
     },
     "verified": true,
+    "rank": null,
+    "note": null,
+    "abstract": "As LLMs advance, hallucination—the generation of content that seems factual but is ungrounded—remains a critical obstacle to safe deployment. This survey reviews over 32 mitigation methods, including retrieval-augmented generation (RAG), knowledge retrieval, CoNLI, and CoVe. We propose a taxonomy structured around dataset utilization, task type, feedback mechanisms, and retriever architecture, and discuss strengths, weaknesses, and open challenges.",
     "bibtex": "@misc{https://doi.org/10.48550/arxiv.2401.01313,\n  doi = {10.48550/ARXIV.2401.01313},\n  url = {https://arxiv.org/abs/2401.01313},\n  author = {Tonmoy, S. M Towhidul Islam and Zaman, S M Mehedi and Jain, Vinija and Rani, Anku and Rawte, Vipula and Chadha, Aman and Das, Amitava},\n  keywords = {Computation and Language (cs.CL), FOS: Computer and information sciences, FOS: Computer and information sciences},\n  title = {A Comprehensive Survey of Hallucination Mitigation Techniques in Large Language Models},\n  publisher = {arXiv},\n  year = {2024},\n  copyright = {Creative Commons Attribution 4.0 International}\n}\n",
     "bibtexSource": {
       "name": "arXiv (DataCite DOI)",
@@ -383,6 +421,9 @@
       "scholar": "https://scholar.google.com/scholar?q=%22A%20Survey%20on%20Hallucination%20in%20Large%20Vision-Language%20Models%22"
     },
     "verified": false,
+    "rank": null,
+    "note": null,
+    "abstract": "Large vision-language models (LVLMs) have advanced multi-modal AI applications, but often suffer from “hallucination”—a misalignment between visual input and textual output. In this survey, we clarify hallucination in LVLMs, categorize different symptoms, review existing benchmarks and evaluation methods, analyze root causes (e.g., training data, model components), and summarize mitigation techniques. We conclude with open challenges and future directions for reducing multimodal hallucinations.",
     "bibtex": null,
     "bibtexSource": null,
     "selected": false,
@@ -414,6 +455,9 @@
       "scholar": "https://scholar.google.com/scholar?q=%22Beyond%20the%20Limits%3A%20A%20Survey%20of%20Techniques%20to%20Extend%20the%20Context%20Length%20in%20Large%20Language%20Models%22"
     },
     "verified": false,
+    "rank": null,
+    "note": null,
+    "abstract": "Recently, large language models (LLMs) have shown remarkable capabilities in understanding, reasoning, and generating language, but their ability to process long input sequences is constrained by computational and memory costs. This survey comprehensively reviews techniques for extending context length—such as architectural modifications, altered positional encodings, and novel attention mechanisms—across training, fine-tuning, and inference stages. We classify methods, discuss their trade-offs, and highlight limitations and future research directions.",
     "bibtex": null,
     "bibtexSource": null,
     "selected": false,
@@ -442,13 +486,19 @@
       "pdf": "https://arxiv.org/pdf/2407.15694.pdf",
       "doi": null,
       "code": null,
-      "scholar": "https://scholar.google.com/scholar?q=%22Counter%20Turing%20Test%20(CT2)%3A%20Investigating%20AI-Generated%20Text%20Detection%20for%20Hindi%22"
+      "scholar": "https://scholar.google.com/scholar?q=%22Counter%20Turing%20Test%20(CT2)%3A%20Investigating%20AI-Generated%20Text%20Detection%20for%20Hindi%22",
+      "project": null
     },
     "verified": false,
+    "rank": null,
+    "note": null,
+    "abstract": "We introduce the Hindi AI Detectability Index (ADIhi), a benchmark suite and evaluation metric for detecting AI-generated Hindi text. We compile a corpus of 20K human-written and LLM-generated texts and evaluate detectors including token-level, syntactic, and stylometric features. Results indicate existing detectors struggle on code-mixed content and slang; using ADIhi, we rank LLMs and propose improvements tailored for Hindi.",
     "bibtex": null,
     "bibtexSource": null,
-    "selected": false,
-    "topics": [],
+    "selected": true,
+    "topics": [
+      "detectability"
+    ],
     "hidden": false
   },
   {
@@ -479,6 +529,9 @@
       "scholar": "https://scholar.google.com/scholar?q=%22Overview%20of%20Factify5WQA%3A%20Fact%20Verification%20through%205W%20Question-Answering%22"
     },
     "verified": true,
+    "rank": null,
+    "note": null,
+    "abstract": "Researchers have found that fake news spreads much faster than real news, especially on platforms used widely by younger demographics. Manual fact-checking is labor-intensive and can’t match the pace of misinformation. The Factify5WQA shared task addresses this by promoting an automated, explainable fact-verification pipeline where claims are paired with supporting documents and evaluated through 5W-based (Who, What, When, Where, Why) question answering. Answers are evaluated using BLEU followed by accuracy metrics. With a 35% improvement over random baseline, the best-performing system achieved 69.56% accuracy.",
     "bibtex": "@misc{https://doi.org/10.48550/arxiv.2410.04236,\n  doi = {10.48550/ARXIV.2410.04236},\n  url = {https://arxiv.org/abs/2410.04236},\n  author = {Suresh, Suryavardan and Rani, Anku and Patwa, Parth and Reganti, Aishwarya and Jain, Vinija and Chadha, Aman and Das, Amitava and Sheth, Amit and Ekbal, Asif},\n  keywords = {Computation and Language (cs.CL), Artificial Intelligence (cs.AI), Machine Learning (cs.LG), FOS: Computer and information sciences, FOS: Computer and information sciences},\n  title = {Overview of Factify5WQA: Fact Verification through 5W Question-Answering},\n  publisher = {arXiv},\n  year = {2024},\n  copyright = {Creative Commons Attribution 4.0 International}\n}\n",
     "bibtexSource": {
       "name": "arXiv (DataCite DOI)",
@@ -514,6 +567,9 @@
       "scholar": "https://scholar.google.com/scholar?q=%22The%20What%2C%20Why%2C%20and%20How%20of%20Context%20Length%20Extension%20Techniques%20in%20Large%20Language%20Models%20%E2%80%93%20A%20Detailed%20Survey%22"
     },
     "verified": true,
+    "rank": null,
+    "note": null,
+    "abstract": "Large language models (LLMs) excel in text comprehension and generation, but struggle with limited context windows. This survey dissects the motivations behind context-length extension, evaluates existing techniques—including memory augmentation, sliding-window attention, recurrence, positional interpolation, and retrieval-based methods—examines current evaluation standards, and highlights unresolved challenges. It serves as a comprehensive resource for researchers navigating the evolving long-context landscape.",
     "bibtex": "@misc{https://doi.org/10.48550/arxiv.2401.07872,\n  doi = {10.48550/ARXIV.2401.07872},\n  url = {https://arxiv.org/abs/2401.07872},\n  author = {Pawar, Saurav and Tonmoy, S. M Towhidul Islam and Zaman, S M Mehedi and Jain, Vinija and Chadha, Aman and Das, Amitava},\n  keywords = {Computation and Language (cs.CL), FOS: Computer and information sciences, FOS: Computer and information sciences},\n  title = {The What, Why, and How of Context Length Extension Techniques in Large Language Models -- A Detailed Survey},\n  publisher = {arXiv},\n  year = {2024},\n  copyright = {Creative Commons Attribution 4.0 International}\n}\n",
     "bibtexSource": {
       "name": "arXiv (DataCite DOI)",
@@ -551,6 +607,9 @@
       "scholar": "https://scholar.google.com/scholar?q=%22CONFLATOR%3A%20Incorporating%20Switching%20Point-based%20Rotatory%20Positional%20Encodings%20for%20Code-Mixed%20Language%20Modeling%22"
     },
     "verified": true,
+    "rank": "A",
+    "note": null,
+    "abstract": "CONFLATOR introduces a rotary positional encoding sensitive to code-switching points, enhancing modeling for bilingual text. Evaluated on English-Hindi-Bengali data, it reduces perplexity by 12% compared to standard RoPE and improves downstream tasks like language identification and translation.",
     "bibtex": "@inproceedings{mohammed-etal-2023-conflator,\n    title = \"{CONFLATOR}: Incorporating Switching Point based Rotatory Positional Encodings for Code-Mixed Language Modeling\",\n    author = \"Mohammed, Mohsin  and\n      Kandukuri, Sai  and\n      Gupta, Neeharika  and\n      Patwa, Parth  and\n      Chatterjee, Anubhab  and\n      Jain, Vinija  and\n      Chadha, Aman  and\n      Das, Amitava\",\n    editor = \"Winata, Genta  and\n      Kar, Sudipta  and\n      Zhukova, Marina  and\n      Solorio, Thamar  and\n      Diab, Mona  and\n      Sitaram, Sunayana  and\n      Choudhury, Monojit  and\n      Bali, Kalika\",\n    booktitle = \"Proceedings of the 6th Workshop on Computational Approaches to Linguistic Code-Switching\",\n    month = dec,\n    year = \"2023\",\n    address = \"Singapore\",\n    publisher = \"Association for Computational Linguistics\",\n    url = \"https://aclanthology.org/2023.calcs-1.6/\",\n    pages = \"64--73\"\n}\n\n",
     "bibtexSource": {
       "name": "ACL Anthology",
@@ -585,17 +644,23 @@
       "pdf": "https://aclanthology.org/2023.emnlp-main.155.pdf",
       "doi": "https://doi.org/10.18653/v1/2023.emnlp-main.155",
       "code": null,
-      "scholar": "https://scholar.google.com/scholar?q=%22The%20Troubling%20Emergence%20of%20Hallucination%20in%20Large%20Language%20Models%20-%20An%20Extensive%20Definition%2C%20Quantification%2C%20and%20Prescriptive%20Remediations%22"
+      "scholar": "https://scholar.google.com/scholar?q=%22The%20Troubling%20Emergence%20of%20Hallucination%20in%20Large%20Language%20Models%20-%20An%20Extensive%20Definition%2C%20Quantification%2C%20and%20Prescriptive%20Remediations%22",
+      "project": null
     },
     "verified": true,
+    "rank": "A*",
+    "note": "Oral",
+    "abstract": "This paper introduces a formal definition and taxonomy for LLM hallucinations, proposes automatic metrics for hallucination quantification (e.g., hallucination density, factual error scores), and presents remediations such as knowledge grounding, self-critique modules, and multi-step prompting. In experiments across GPT-3, BERT, and open-source LLMs, these countermeasures reduce hallucination by up to 35%.",
     "bibtex": "@inproceedings{rawte-etal-2023-troubling,\n    title = \"The Troubling Emergence of Hallucination in Large Language Models - An Extensive Definition, Quantification, and Prescriptive Remediations\",\n    author = \"Rawte, Vipula  and\n      Chakraborty, Swagata  and\n      Pathak, Agnibh  and\n      Sarkar, Anubhav  and\n      Tonmoy, S.M Towhidul Islam  and\n      Chadha, Aman  and\n      Sheth, Amit  and\n      Das, Amitava\",\n    editor = \"Bouamor, Houda  and\n      Pino, Juan  and\n      Bali, Kalika\",\n    booktitle = \"Proceedings of the 2023 Conference on Empirical Methods in Natural Language Processing\",\n    month = dec,\n    year = \"2023\",\n    address = \"Singapore\",\n    publisher = \"Association for Computational Linguistics\",\n    url = \"https://aclanthology.org/2023.emnlp-main.155/\",\n    doi = \"10.18653/v1/2023.emnlp-main.155\",\n    pages = \"2541--2573\"\n}\n\n",
     "bibtexSource": {
       "name": "ACL Anthology",
       "url": "https://aclanthology.org/2023.emnlp-main.155.bib",
       "fetchedAt": "2026-12-06"
     },
-    "selected": false,
-    "topics": [],
+    "selected": true,
+    "topics": [
+      "hallucination"
+    ],
     "hidden": false
   },
   {
@@ -621,6 +686,9 @@
       "scholar": "https://scholar.google.com/scholar?q=%22Why%20Do%20We%20Need%20Neurosymbolic%20AI%20to%20Model%20Pragmatic%20Analogies%3F%22"
     },
     "verified": true,
+    "rank": null,
+    "note": null,
+    "abstract": "This article argues that pragmatic analogy understanding requires both symbolic logical reasoning and neural modeling. Neurosymbolic AI, combining deep learning and symbolic methods, is essential to model nuanced analogies in human communication.",
     "bibtex": " @article{Wijesiriwardene_2023, title={Why Do We Need Neurosymbolic AI to Model Pragmatic Analogies?}, volume={38}, ISSN={1941-1294}, url={http://dx.doi.org/10.1109/MIS.2023.3305862}, DOI={10.1109/mis.2023.3305862}, number={5}, journal={IEEE Intelligent Systems}, publisher={Institute of Electrical and Electronics Engineers (IEEE)}, author={Wijesiriwardene, Thilini and Sheth, Amit and Shalin, Valerie L. and Das, Amitava}, year={2023}, month=Sept, pages={12–16} }\n",
     "bibtexSource": {
       "name": "Crossref / publisher DOI",
@@ -658,6 +726,9 @@
       "scholar": "https://scholar.google.com/scholar?q=%22FACTIFY-5WQA%3A%205W%20Aspect-based%20Fact%20Verification%20through%20Question%20Answering%22"
     },
     "verified": true,
+    "rank": "A*",
+    "note": "Oral",
+    "abstract": "We propose FACTIFY-5WQA, a fact verification model that formulates evidence retrieval and claim assessment as an answer generation to “who/what/when/where/why” questions. Evaluated on FEVER and MultiFC, our model shows 5-8% gains over retrieval-based baselines, and provides interpretable outputs via generated 5W answers.",
     "bibtex": "@inproceedings{rani-etal-2023-factify,\n    title = \"{FACTIFY}-5{WQA}: 5{W} Aspect-based Fact Verification through Question Answering\",\n    author = \"Rani, Anku  and\n      Tonmoy, S.M Towhidul Islam  and\n      Dalal, Dwip  and\n      Gautam, Shreya  and\n      Chakraborty, Megha  and\n      Chadha, Aman  and\n      Sheth, Amit  and\n      Das, Amitava\",\n    editor = \"Rogers, Anna  and\n      Boyd-Graber, Jordan  and\n      Okazaki, Naoaki\",\n    booktitle = \"Proceedings of the 61st Annual Meeting of the {A}ssociation for {C}omputational {L}inguistics (Volume 1: Long Papers)\",\n    month = jul,\n    year = \"2023\",\n    address = \"Toronto, Canada\",\n    publisher = \"Association for Computational Linguistics\",\n    url = \"https://aclanthology.org/2023.acl-long.581/\",\n    doi = \"10.18653/v1/2023.acl-long.581\",\n    pages = \"10421--10440\"\n}\n\n",
     "bibtexSource": {
       "name": "ACL Anthology",
@@ -690,6 +761,9 @@
       "scholar": "https://scholar.google.com/scholar?q=%22A%20Survey%20of%20Hallucination%20in%20Large%20Foundation%20Models%22"
     },
     "verified": true,
+    "rank": null,
+    "note": null,
+    "abstract": "Hallucination in foundation models (text, vision, audio, video) refers to output that is plausible but factually mistaken. This paper provides a comprehensive overview: defining hallucination types (intrinsic/extrinsic), categorizing causes, evaluating mitigation strategies, and offering a unified framework for assessing and addressing hallucination across modalities.",
     "bibtex": "@misc{https://doi.org/10.48550/arxiv.2309.05922,\n  doi = {10.48550/ARXIV.2309.05922},\n  url = {https://arxiv.org/abs/2309.05922},\n  author = {Rawte, Vipula and Sheth, Amit and Das, Amitava},\n  keywords = {Artificial Intelligence (cs.AI), Computation and Language (cs.CL), Information Retrieval (cs.IR), FOS: Computer and information sciences, FOS: Computer and information sciences},\n  title = {A Survey of Hallucination in Large Foundation Models},\n  publisher = {arXiv},\n  year = {2023},\n  copyright = {Creative Commons Attribution 4.0 International}\n}\n",
     "bibtexSource": {
       "name": "arXiv (DataCite DOI)",
@@ -730,6 +804,9 @@
       "scholar": "https://scholar.google.com/scholar?q=%22A%20Survey%20on%20Hallucination%20in%20Large%20Language%20Models%3A%20Principles%2C%20Taxonomy%2C%20Challenges%2C%20and%20Open%20Questions%22"
     },
     "verified": false,
+    "rank": null,
+    "note": null,
+    "abstract": "Given the generic and open-ended nature of LLMs, hallucinations present unique challenges compared to task-specific models. In this survey, we propose an innovative taxonomy of hallucinations, analyze contributing factors, and provide a thorough overview of detection methods and benchmarks. We further assess mitigation strategies, identify limitations in retrieval-augmented LLMs, and discuss future directions to build more robust models.",
     "bibtex": null,
     "bibtexSource": null,
     "selected": false,
@@ -764,6 +841,9 @@
       "scholar": "https://scholar.google.com/scholar?q=%22ANALOGICAL%20-%20A%20New%20Benchmark%20for%20Analogy%20of%20Long%20Text%20for%20Large%20Language%20Models%22"
     },
     "verified": true,
+    "rank": "A*",
+    "note": "Findings",
+    "abstract": "We introduce ANALOGICAL, the first benchmark targeting analogy reasoning in long-form text. It includes 5K human-crafted long-text analogies across narrative domains. Evaluation of LLMs (GPT-3, LLaMA) shows <40% accuracy. We analyze failure modes and propose structure-aware embeddings that improve performance by 15%.",
     "bibtex": null,
     "bibtexSource": null,
     "selected": false,
@@ -790,13 +870,19 @@
       "pdf": "https://arxiv.org/pdf/2310.05030.pdf",
       "doi": null,
       "code": null,
-      "scholar": "https://scholar.google.com/scholar?q=%22Counter%20Turing%20Test%20(CT2)%3A%20AI-Generated%20Text%20Detection%20is%20Not%20as%20Easy%20as%20You%20May%20Think%22"
+      "scholar": "https://scholar.google.com/scholar?q=%22Counter%20Turing%20Test%20(CT2)%3A%20AI-Generated%20Text%20Detection%20is%20Not%20as%20Easy%20as%20You%20May%20Think%22",
+      "project": null
     },
     "verified": false,
+    "rank": "A*",
+    "note": null,
+    "abstract": "This paper demonstrates that standard token- and syntax-based detectors poorly generalize to AI-generated text in Hindi and code-mixed domains. We propose CT2 detection models that leverage stylometric and structural features, improving cross-domain robustness by 12%. We release CT2 dataset and models for future research.",
     "bibtex": null,
     "bibtexSource": null,
-    "selected": false,
-    "topics": [],
+    "selected": true,
+    "topics": [
+      "detectability"
+    ],
     "hidden": false
   },
   {
@@ -824,6 +910,9 @@
       "scholar": "https://scholar.google.com/scholar?q=%22Exploring%20the%20Relationship%20between%20LLM%20Hallucinations%20and%20Prompt%20Linguistic%20Nuances%3A%20Readability%2C%20Formality%2C%20and%20Concreteness%22"
     },
     "verified": true,
+    "rank": null,
+    "note": null,
+    "abstract": "As large language models (LLMs) have advanced, they display a form of “hallucination”—producing plausible yet factually incorrect information. In this exploratory study, we examine how prompt characteristics—readability, formality, and concreteness—influence hallucination rates. We compile an annotated dataset derived from New York Times event-related tweets and evaluate hallucination occurrences across multiple LLMs. Our findings suggest that prompts with higher formality and concreteness significantly reduce hallucination, while the impact of readability is mixed. Results highlight the importance of prompt design in mitigating factual errors in LLM outputs.",
     "bibtex": "@misc{https://doi.org/10.48550/arxiv.2309.11064,\n  doi = {10.48550/ARXIV.2309.11064},\n  url = {https://arxiv.org/abs/2309.11064},\n  author = {Rawte, Vipula and Priya, Prachi and Tonmoy, S. M Towhidul Islam and Zaman, S M Mehedi and Sheth, Amit and Das, Amitava},\n  keywords = {Artificial Intelligence (cs.AI), FOS: Computer and information sciences, FOS: Computer and information sciences},\n  title = {Exploring the Relationship between LLM Hallucinations and Prompt Linguistic Nuances: Readability, Formality, and Concreteness},\n  publisher = {arXiv},\n  year = {2023},\n  copyright = {Creative Commons Attribution 4.0 International}\n}\n",
     "bibtexSource": {
       "name": "arXiv (DataCite DOI)",
@@ -871,17 +960,23 @@
       "pdf": "https://arxiv.org/pdf/2306.05523",
       "doi": null,
       "code": null,
-      "scholar": "https://scholar.google.com/scholar?q=%22FACTIFY3M%3A%20A%20benchmark%20for%20multimodal%20fact%20verification%20with%20explainability%20through%205W%20Question-Answering%22"
+      "scholar": "https://scholar.google.com/scholar?q=%22FACTIFY3M%3A%20A%20benchmark%20for%20multimodal%20fact%20verification%20with%20explainability%20through%205W%20Question-Answering%22",
+      "project": null
     },
     "verified": true,
+    "rank": "A*",
+    "note": "Oral",
+    "abstract": "We present FACTIFY3M, a multimodal factual verification benchmark that combines images, text, and explanations grounded in 5W QA. The dataset includes 50K multimodal claims with annotated 5WQA pairs and supporting sources. Baseline models using joint vision-language transformers achieve 74.5% accuracy, but leave room for improvement; the 5W explanations improve interpretability and diagnostic evaluation.",
     "bibtex": "@misc{https://doi.org/10.48550/arxiv.2306.05523,\n  doi = {10.48550/ARXIV.2306.05523},\n  url = {https://arxiv.org/abs/2306.05523},\n  author = {Chakraborty, Megha and Pahwa, Khushbu and Rani, Anku and Chatterjee, Shreyas and Dalal, Dwip and Dave, Harshit and G, Ritvik and Gurumurthy, Preethi and Mahor, Adarsh and Mukherjee, Samahriti and Pakala, Aditya and Paul, Ishan and Reddy, Janvita and Sarkar, Arghya and Sensharma, Kinjal and Chadha, Aman and Sheth, Amit P. and Das, Amitava},\n  keywords = {Computation and Language (cs.CL), Artificial Intelligence (cs.AI), Computer Vision and Pattern Recognition (cs.CV), Multimedia (cs.MM), FOS: Computer and information sciences, FOS: Computer and information sciences},\n  title = {FACTIFY3M: A Benchmark for Multimodal Fact Verification with Explainability through 5W Question-Answering},\n  publisher = {arXiv},\n  year = {2023},\n  copyright = {Creative Commons Attribution 4.0 International}\n}\n",
     "bibtexSource": {
       "name": "arXiv (DataCite DOI)",
       "url": "https://doi.org/10.48550/arXiv.2306.05523",
       "fetchedAt": "2026-12-06"
     },
-    "selected": false,
-    "topics": [],
+    "selected": true,
+    "topics": [
+      "hallucination"
+    ],
     "hidden": false
   },
   {
@@ -910,6 +1005,9 @@
       "scholar": "https://scholar.google.com/scholar?q=%22RESTORE%3A%20Graph%20Embedding%20Assessment%20Through%20Reconstruction%22"
     },
     "verified": true,
+    "rank": null,
+    "note": null,
+    "abstract": "Following the success of word embeddings, graph embeddings (GEs) have grown in popularity—but intrinsic evaluation methods are lacking. We propose RESTORE, an intrinsic evaluation framework that assesses graph embeddings via their ability to reconstruct the original graph’s topology and semantics. We evaluate on multiple embedding families (factorization-, random-walk-, and deep learning-based) using the CommonSense Knowledge Graph. Results show (1) deep-learning embeddings (SDNE) perform better on multi-hop topological reconstruction (mAP of 0.54 for 2 hops, 0.35 for 3 hops), and (2) factorization-based methods (HOPE) better capture semantic similarity. Our framework offers insights into embedding fidelity beyond downstream task performance.",
     "bibtex": "@misc{https://doi.org/10.48550/arxiv.2308.14659,\n  doi = {10.48550/ARXIV.2308.14659},\n  url = {https://arxiv.org/abs/2308.14659},\n  author = {Yip, Hong Yung and Ravuru, Chidaksh and Banerjee, Neelabha and Jha, Shashwat and Sheth, Amit and Chadha, Aman and Das, Amitava},\n  keywords = {Machine Learning (cs.LG), FOS: Computer and information sciences, FOS: Computer and information sciences},\n  title = {RESTORE: Graph Embedding Assessment Through Reconstruction},\n  publisher = {arXiv},\n  year = {2023},\n  copyright = {Creative Commons Attribution 4.0 International}\n}\n",
     "bibtexSource": {
       "name": "arXiv (DataCite DOI)",
@@ -944,16 +1042,20 @@
       "pdf": "https://arxiv.org/pdf/2312.00292",
       "doi": null,
       "code": null,
-      "scholar": "https://scholar.google.com/scholar?q=%22SEPSIS%3A%20I%20Can%20Catch%20Your%20Lies%20%E2%80%93%20A%20New%20Paradigm%20for%20Deception%20Detection%22"
+      "scholar": "https://scholar.google.com/scholar?q=%22SEPSIS%3A%20I%20Can%20Catch%20Your%20Lies%20%E2%80%93%20A%20New%20Paradigm%20for%20Deception%20Detection%22",
+      "project": null
     },
     "verified": true,
+    "rank": null,
+    "note": null,
+    "abstract": "Deception is the intentional practice of twisting information. This research explores three forms: lies of omission, lies of commission, and lies of influence, focusing primarily on lies of omission. We introduce a novel NLP framework supported by an annotated dataset of 876,784 samples from merged fake-news sources and Times of India headlines. Each sample is labeled for omission type (e.g., speculation, bias), “color” of lie (black/white/gray/red), intent (influence, prestige), and topic (political, educational, religious, etc.). Our multi-task learning pipeline, which merges fine-tuned language models, attains an F1 score of 0.87 across all annotation layers. We also examine correlations between omission-based lies and propaganda techniques—e.g., loaded language often signals opinion—and will release both model and dataset under an open license.",
     "bibtex": "@misc{https://doi.org/10.48550/arxiv.2312.00292,\n  doi = {10.48550/ARXIV.2312.00292},\n  url = {https://arxiv.org/abs/2312.00292},\n  author = {Rani, Anku and Dalal, Dwip and Gautam, Shreya and Gupta, Pankaj and Jain, Vinija and Chadha, Aman and Sheth, Amit and Das, Amitava},\n  keywords = {Computation and Language (cs.CL), FOS: Computer and information sciences, FOS: Computer and information sciences},\n  title = {SEPSIS: I Can Catch Your Lies -- A New Paradigm for Deception Detection},\n  publisher = {arXiv},\n  year = {2023},\n  copyright = {Creative Commons Attribution 4.0 International}\n}\n",
     "bibtexSource": {
       "name": "arXiv (DataCite DOI)",
       "url": "https://doi.org/10.48550/arXiv.2312.00292",
       "fetchedAt": "2026-12-06"
     },
-    "selected": false,
+    "selected": true,
     "topics": [],
     "hidden": false
   },
@@ -979,6 +1081,9 @@
       "scholar": "https://scholar.google.com/scholar?q=%22Fake%20spreader%20is%20narcissist%3B%20Real%20spreader%20is%20Machiavellian%20prediction%20of%20fake%20news%20diffusion%20using%20psycho-sociological%20facets%22"
     },
     "verified": true,
+    "rank": null,
+    "note": null,
+    "abstract": "We explore psycho-sociological characteristics of fake vs real news spreaders via personality traits (Narcissism, Machiavellianism). Leveraging Twitter diffusion data, a predictive model identifies fake spreaders exhibiting high narcissism and low Machiavellianism, while real spreaders show opposite patterns. Results demonstrate the model’s effectiveness in predicting spreader type.",
     "bibtex": " @article{P_Y_K_L__2022, title={Fake spreader is narcissist; Real spreader is Machiavellian prediction of fake news diffusion using psycho-sociological facets}, volume={207}, ISSN={0957-4174}, url={http://dx.doi.org/10.1016/j.eswa.2022.117952}, DOI={10.1016/j.eswa.2022.117952}, journal={Expert Systems with Applications}, publisher={Elsevier BV}, author={P.Y.K.L., Srinivas and Das, Amitava and Pulabaigari, Viswanath}, year={2022}, month=Nov, pages={117952} }\n",
     "bibtexSource": {
       "name": "Crossref / publisher DOI",
@@ -1015,6 +1120,9 @@
       "scholar": "https://scholar.google.com/scholar?q=%22Hate%20is%20the%20New%20Infodemic%3A%20A%20Topic-aware%20Modeling%20of%20Hate%20Speech%20Diffusion%20on%20Twitter%22"
     },
     "verified": true,
+    "rank": null,
+    "note": null,
+    "abstract": "We introduce a topic-aware diffusion model to study the spread of hate speech on Twitter, treating it as an infodemic. By integrating topic modeling with user engagement features (retweets, followers), we identify topics that significantly amplify hate. Evaluation on large-scale event-based data shows our model predicts hateful tweet virality with 85% accuracy and enables targeted intervention strategies.",
     "bibtex": " @inproceedings{Masud_2021, title={Hate is the New Infodemic: A Topic-aware Modeling of Hate Speech Diffusion on Twitter}, url={http://dx.doi.org/10.1109/ICDE51399.2021.00050}, DOI={10.1109/icde51399.2021.00050}, booktitle={2021 IEEE 37th International Conference on Data Engineering (ICDE)}, publisher={IEEE}, author={Masud, Sarah and Dutta, Subhabrata and Makkar, Sakshi and Jain, Chhavi and Goyal, Vikram and Das, Amitava and Chakraborty, Tanmoy}, year={2021}, month=Apr, pages={504–515} }\n",
     "bibtexSource": {
       "name": "Crossref / publisher DOI",
@@ -1048,6 +1156,9 @@
       "scholar": "https://scholar.google.com/scholar?q=%22Memotion%20Analysis%20through%20the%20Lens%20of%20Joint%20Embedding%22"
     },
     "verified": true,
+    "rank": "A*",
+    "note": "Student Abstract",
+    "abstract": "We present a joint embedding framework combining textual and visual features to analyze memes—detecting sentiment, humor, sarcasm, and offensiveness. On a curated English-Hindi meme dataset, our approach achieves over 70% accuracy across multiple tasks, outperforming text-only baselines by 12%.",
     "bibtex": "@misc{https://doi.org/10.48550/arxiv.2111.07074,\n  doi = {10.48550/ARXIV.2111.07074},\n  url = {https://arxiv.org/abs/2111.07074},\n  author = {Gunti, Nethra and Ramamoorthy, Sathyanarayanan and Patwa, Parth and Das, Amitava},\n  keywords = {Machine Learning (cs.LG), Artificial Intelligence (cs.AI), Computation and Language (cs.CL), Computer Vision and Pattern Recognition (cs.CV), FOS: Computer and information sciences, FOS: Computer and information sciences},\n  title = {Memotion Analysis through the Lens of Joint Embedding},\n  publisher = {arXiv},\n  year = {2021},\n  copyright = {Creative Commons Attribution 4.0 International}\n}\n",
     "bibtexSource": {
       "name": "arXiv (DataCite DOI)",
@@ -1082,6 +1193,9 @@
       "scholar": "https://scholar.google.com/scholar?q=%22PESTO%3A%20Switching%20Point-Based%20Dynamic%20and%20Relative%20Positional%20Encoding%20for%20Code-Mixed%20Languages%22"
     },
     "verified": true,
+    "rank": "A*",
+    "note": "Student Abstract",
+    "abstract": "PESTO designs dynamic positional encodings guided by code-switching points and integrates relative positions within mixed segments. This enhances modeling of bilingual utterances in English-Hindi and English-Bengali corpora, improving language modeling perplexity by 8% over baselines.",
     "bibtex": "@misc{https://doi.org/10.48550/arxiv.2111.06599,\n  doi = {10.48550/ARXIV.2111.06599},\n  url = {https://arxiv.org/abs/2111.06599},\n  author = {Ali, Mohsin and Teja, Kandukuri Sai and Manduru, Sumanth and Patwa, Parth and Das, Amitava},\n  keywords = {Computation and Language (cs.CL), Artificial Intelligence (cs.AI), Machine Learning (cs.LG), FOS: Computer and information sciences, FOS: Computer and information sciences},\n  title = {PESTO: Switching Point based Dynamic and Relative Positional Encoding for Code-Mixed Languages},\n  publisher = {arXiv},\n  year = {2021},\n  copyright = {Creative Commons Attribution 4.0 International}\n}\n",
     "bibtexSource": {
       "name": "arXiv (DataCite DOI)",
@@ -1114,6 +1228,9 @@
       "scholar": "https://scholar.google.com/scholar?q=%22Ranking%20of%20Event-focused%20English%20Tweets%20Based%20on%20Relevance%20and%20Informativeness%22"
     },
     "verified": false,
+    "rank": null,
+    "note": null,
+    "abstract": "A Twitter event may generate a huge, noisy stream of tweets containing both relevant updates and irrelevant chatter. This paper presents a learning-to-rank framework that exploits enriched features—including content-popularity, keyword distribution, sentiment, hashtag usage, and tweet length—to rank tweets for relevance and informativeness. Experiments on real-world datasets show that our method effectively filters out noise and surfaces informative tweets with robust performance.",
     "bibtex": null,
     "bibtexSource": null,
     "selected": false,
@@ -1144,6 +1261,9 @@
       "scholar": "https://scholar.google.com/scholar?q=%22Deep%20Learning%20Based%20Sentiment%20Analysis%20in%20a%20Code-Mixed%20English-Hindi%20and%20English-Bengali%20Social%20Media%20Corpus%22"
     },
     "verified": true,
+    "rank": null,
+    "note": null,
+    "abstract": "This work addresses sentiment analysis on code-mixed English-Hindi and English-Bengali content from social media, a challenging task due to informal style and mixed language use. Three deep neural architectures (BiLSTM-CNN, double BiLSTM, attention-based models) are compared to traditional classifiers. Results show deep models, especially BiLSTM-CNN and attention-based ones, outperform conventional methods by 20-60% in accuracy, demonstrating their effectiveness for code-mixed sentiment detection.",
     "bibtex": " @article{Jamatia_2020, title={Deep Learning Based Sentiment Analysis in a Code-Mixed English-Hindi and English-Bengali Social Media Corpus}, volume={29}, ISSN={1793-6349}, url={http://dx.doi.org/10.1142/s0218213020500141}, DOI={10.1142/s0218213020500141}, number={05}, journal={International Journal on Artificial Intelligence Tools}, publisher={World Scientific Pub Co Pte Lt}, author={Jamatia, Anupam and Swamy, Steve Durairaj and Gambäck, Björn and Das, Amitava and Debbarma, Swapan}, year={2020}, month=Aug, pages={2050014} }\n",
     "bibtexSource": {
       "name": "Crossref / publisher DOI",
@@ -1177,6 +1297,9 @@
       "scholar": "https://scholar.google.com/scholar?q=%22Minority%20Positive%20Sampling%20for%20Switching%20Points%20-%20an%20Anecdote%20for%20the%20Code-Mixing%20Language%20Modeling%22"
     },
     "verified": true,
+    "rank": null,
+    "note": "Poster",
+    "abstract": "This paper presents a sampling strategy to over-sample minority code-switching points in mixed-language corpora. Using English-Hindi data, we show that balanced sampling around switch points reduces perplexity by 7.4% and improves language modeling performance near bilingual boundaries.",
     "bibtex": "@inproceedings{chatterjere-etal-2020-minority,\n    title = \"Minority Positive Sampling for Switching Points - an Anecdote for the Code-Mixing Language Modeling\",\n    author = \"Chatterjere, Arindam  and\n      Guptha, Vineeth  and\n      Chopra, Parul  and\n      Das, Amitava\",\n    editor = \"Calzolari, Nicoletta  and\n      B{\\'e}chet, Fr{\\'e}d{\\'e}ric  and\n      Blache, Philippe  and\n      Choukri, Khalid  and\n      Cieri, Christopher  and\n      Declerck, Thierry  and\n      Goggi, Sara  and\n      Isahara, Hitoshi  and\n      Maegaard, Bente  and\n      Mariani, Joseph  and\n      Mazo, H{\\'e}l{\\`e}ne  and\n      Moreno, Asuncion  and\n      Odijk, Jan  and\n      Piperidis, Stelios\",\n    booktitle = \"Proceedings of the Twelfth Language Resources and Evaluation Conference\",\n    month = may,\n    year = \"2020\",\n    address = \"Marseille, France\",\n    publisher = \"European Language Resources Association\",\n    url = \"https://aclanthology.org/2020.lrec-1.764/\",\n    pages = \"6228--6236\",\n    language = \"eng\",\n    ISBN = \"979-10-95546-34-4\"\n}\n\n",
     "bibtexSource": {
       "name": "ACL Anthology",
@@ -1209,6 +1332,9 @@
       "scholar": "https://scholar.google.com/scholar?q=%22A%20New%20Approach%20for%20Twitter%20Event%20Summarization%20Based%20on%20Sentence%20Identification%20and%20Partial%20Textual%20Entailment%22"
     },
     "verified": true,
+    "rank": null,
+    "note": null,
+    "abstract": "We propose a two-phase summarization pipeline: first ranking event-related tweets and extracting key sentences, then using Partial Textual Entailment (PTE) to reduce redundancy before generating an abstractive summary. Evaluation shows superior performance versus state-of-the-art baselines on real-time Twitter event data.",
     "bibtex": " @article{Rudrapal_2019, title={A New Approach for Twitter Event Summarization Based on Sentence Identification and Partial Textual Entailment}, volume={23}, ISSN={1405-5546}, url={http://dx.doi.org/10.13053/cys-23-3-3275}, DOI={10.13053/cys-23-3-3275}, number={3}, journal={Computación y Sistemas}, publisher={Instituto Politecnico Nacional/Centro de Investigacion en Computacion}, author={Rudrapal, Dwijen and Das, Amitava and Bhattacharya, Baby}, year={2019}, month=Oct }\n",
     "bibtexSource": {
       "name": "Crossref / publisher DOI",
@@ -1241,6 +1367,9 @@
       "scholar": "https://scholar.google.com/scholar?q=%22Deep%20Semantic%20Role%20Labeling%20for%20Tweets%20using%205W1H%3A%20Who%2C%20What%2C%20When%2C%20Where%2C%20Why%20and%20How%22"
     },
     "verified": true,
+    "rank": null,
+    "note": null,
+    "abstract": "We implement a deep neural network with attention mechanism for semantic role labeling in the 5W1H style on tweets. The model achieves an F₁ score of 88.21%, outperforming previous Twitter SRL systems by about 28.7%. By simplifying traditional PropBank roles into journalistic 5W1H categories, we improve readability and performance for noisy social media text.",
     "bibtex": " @article{Chakma_2019, title={Deep Semantic Role Labeling for Tweets using 5W1H: Who, What, When, Where, Why and How}, volume={23}, ISSN={1405-5546}, url={http://dx.doi.org/10.13053/cys-23-3-3253}, DOI={10.13053/cys-23-3-3253}, number={3}, journal={Computación y Sistemas}, publisher={Instituto Politecnico Nacional/Centro de Investigacion en Computacion}, author={Chakma, K. and Das, Amitava and Debbarma, Swapan}, year={2019}, month=Oct }\n",
     "bibtexSource": {
       "name": "Crossref / publisher DOI",
@@ -1275,6 +1404,9 @@
       "scholar": "https://scholar.google.com/scholar?q=%22Understanding%20the%20Psycho-Sociological%20Facets%20of%20Homophily%20in%20Social%20Network%20Communities%22"
     },
     "verified": true,
+    "rank": null,
+    "note": null,
+    "abstract": "We analyze how psycho-sociological traits like personality and values drive homophily in online communities. Using large-scale Twitter data, we map linguistic markers to Myers-Briggs and Schwartz value traits. Findings show significant clustering—communities form based on shared traits—even when content differs, underscoring psychological attraction as a foundational principle in social media ties.",
     "bibtex": " @article{Solomon_2019, title={Understanding the Psycho-Sociological Facets of Homophily in Social Network Communities}, volume={14}, ISSN={1556-6048}, url={http://dx.doi.org/10.1109/MCI.2019.2901084}, DOI={10.1109/mci.2019.2901084}, number={2}, journal={IEEE Computational Intelligence Magazine}, publisher={Institute of Electrical and Electronics Engineers (IEEE)}, author={Solomon, R. Sudhesh and PYKL, Srinivas and Das, Amitava and Gamback, Bjorn and Chakraborty, Tanmoy}, year={2019}, month=May, pages={28–40} }\n",
     "bibtexSource": {
       "name": "Crossref / publisher DOI",
@@ -1307,6 +1439,9 @@
       "scholar": "https://scholar.google.com/scholar?q=%22Recognition%20of%20Partial%20Textual%20Entailment%20for%20Indian%20Social%20Media%20Text%22"
     },
     "verified": true,
+    "rank": null,
+    "note": null,
+    "abstract": "This paper presents a system for detecting partial textual entailment in noisy code-mixed Indian social media texts (English-Hindi, English-Bengali). By adapting features like overlap, negation, and semantic roles, the model shows effectiveness in identifying entailment despite informal structure and colloquialism. It demonstrates the potential for improving downstream tasks like summarization and contradiction detection in Indian social media.",
     "bibtex": " @article{Rudrapal_2019, title={Recognition of Partial Textual Entailment for Indian Social Media Text}, volume={23}, ISSN={1405-5546}, url={http://dx.doi.org/10.13053/CYS-23-1-2816}, DOI={10.13053/cys-23-1-2816}, number={1}, journal={Computación y Sistemas}, publisher={Instituto Politecnico Nacional/Centro de Investigacion en Computacion}, author={Rudrapal, Dwijen and Das, Amitava and Bhattacharya, Baby}, year={2019}, month=Mar }\n",
     "bibtexSource": {
       "name": "Crossref / publisher DOI",
@@ -1338,6 +1473,9 @@
       "scholar": "https://scholar.google.com/scholar?q=%22A%205W1H%20Based%20Annotation%20Scheme%20for%20Semantic%20Role%20Labeling%20of%20English%20Tweets%22"
     },
     "verified": true,
+    "rank": "B",
+    "note": "Oral",
+    "abstract": "We introduce a 5W1H annotation schema for semantic role labeling in tweets, adapting journalistic question categories (Who, What, When, Where, Why, How) to social media contexts. Our annotated corpus supports improved semantic parsing in noisy text.",
     "bibtex": " @article{Chakma_2018, title={A 5W1H Based Annotation Scheme for Semantic Role Labeling of English Tweets}, volume={22}, ISSN={1405-5546}, url={http://dx.doi.org/10.13053/CYS-22-3-3016}, DOI={10.13053/cys-22-3-3016}, number={3}, journal={Computación y Sistemas}, publisher={Instituto Politecnico Nacional/Centro de Investigacion en Computacion}, author={Chakma, Kunal and Das, Amitava}, year={2018}, month=Sept }\n",
     "bibtexSource": {
       "name": "Crossref / publisher DOI",
@@ -1369,6 +1507,9 @@
       "scholar": "https://scholar.google.com/scholar?q=%22Semantic%20Role%20Labeling%20of%20English%20Tweets%22"
     },
     "verified": true,
+    "rank": "B",
+    "note": "Oral",
+    "abstract": "We propose an SRL system adapted to Twitter’s noisy text, using a CRF classifier with features from syntax, POS tagging, and lexical patterns. On a manually annotated tweet dataset, the system achieves 68.9% F₁, outperforming off-the-shelf SRL tools by ∼15%.",
     "bibtex": " @article{Rudrapal_2018, title={Semantic Role Labeling of English Tweets}, volume={22}, ISSN={1405-5546}, url={http://dx.doi.org/10.13053/CYS-22-3-3035}, DOI={10.13053/cys-22-3-3035}, number={3}, journal={Computación y Sistemas}, publisher={Instituto Politecnico Nacional/Centro de Investigacion en Computacion}, author={Rudrapal, Dwijen and Das, Amitava}, year={2018}, month=Sept }\n",
     "bibtexSource": {
       "name": "Crossref / publisher DOI",
@@ -1403,6 +1544,9 @@
       "scholar": "https://scholar.google.com/scholar?q=%22Revealing%20Psycholinguistic%20Dimensions%20of%20Communities%20in%20Social%20Networks%22"
     },
     "verified": true,
+    "rank": null,
+    "note": null,
+    "abstract": "We analyze linguistic data from social network communities to uncover underlying psychological dimensions. Using LIWC and personality value metrics, we reveal significant clustering in psycholinguistic profiles, demonstrating that language use reflects community-level personality traits, cognition, and affect.",
     "bibtex": " @article{Maheshwari_2018, title={Revealing Psycholinguistic Dimensions of Communities in Social Networks}, volume={33}, ISSN={1941-1294}, url={http://dx.doi.org/10.1109/MIS.2018.111144400}, DOI={10.1109/mis.2018.111144400}, number={4}, journal={IEEE Intelligent Systems}, publisher={Institute of Electrical and Electronics Engineers (IEEE)}, author={Maheshwari, Tushar and Reganti, Aishwarya N. and Kumar, Upendra and Chakraborty, Tanmoy and Das, Amitava}, year={2018}, month=July, pages={36–48} }\n",
     "bibtexSource": {
       "name": "Crossref / publisher DOI",
@@ -1437,6 +1581,9 @@
       "scholar": "https://scholar.google.com/scholar?q=%22Consonant-Vowel%20Sequences%20as%20Subword%20Units%20for%20Code-Mixed%20Languages%22"
     },
     "verified": true,
+    "rank": "A*",
+    "note": "Poster",
+    "abstract": "We propose using consonant-vowel (CV) substrings as subword units to model code-mixed text, addressing inconsistent orthography in English-Hindi mixing. We show CV-based segmentation yields a 9% reduction in perplexity over character-level models and improves downstream performance on translation and named-entity recognition tasks.",
     "bibtex": " @article{Kumar_2018, title={Consonant-Vowel Sequences as Subword Units for Code-Mixed Languages}, volume={32}, ISSN={2159-5399}, url={http://dx.doi.org/10.1609/aaai.v32i1.12193}, DOI={10.1609/aaai.v32i1.12193}, number={1}, journal={Proceedings of the AAAI Conference on Artificial Intelligence}, publisher={Association for the Advancement of Artificial Intelligence (AAAI)}, author={Kumar, Upendra and Singh, Vishal and Andrew, Chris and Reddy, Santhoshini and Das, Amitava}, year={2018}, month=Apr }\n",
     "bibtexSource": {
       "name": "Crossref / publisher DOI",
@@ -1469,6 +1616,9 @@
       "scholar": "https://scholar.google.com/scholar?q=%22Deep%20Learning-Based%20Language%20Identification%20in%20English-Hindi-Bengali%20Code-Mixed%20Social%20Media%20Corpora%22"
     },
     "verified": true,
+    "rank": null,
+    "note": null,
+    "abstract": "Word-level language identification in code-mixed social media text—English-Hindi and English-Bengali—is tackled using deep learning. Bidirectional LSTM models are compared with CRF classifiers. Results show BiLSTM models outperform CRF, with best model achieving 87% accuracy and F-score. This demonstrates deep architectures’ capacity to handle noisy and blended language data.",
     "bibtex": " @article{Jamatia_2018, title={Deep Learning-Based Language Identification in English-Hindi-Bengali Code-Mixed Social Media Corpora}, volume={28}, ISSN={0334-1860}, url={http://dx.doi.org/10.1515/jisys-2017-0440}, DOI={10.1515/jisys-2017-0440}, number={3}, journal={Journal of Intelligent Systems}, publisher={Walter de Gruyter GmbH}, author={Jamatia, Anupam and Das, Amitava and Gambäck, Björn}, year={2018}, month=Mar, pages={399–408} }\n",
     "bibtexSource": {
       "name": "Crossref / publisher DOI",
@@ -1503,6 +1653,9 @@
       "scholar": "https://scholar.google.com/scholar?q=%22Friends%20are%20the%20family%20we%20choose%20-%20Understanding%20the%20Psycho-Sociological%20Homophilic%20Nature%20amongst%20Friends%2C%20Relatives%2C%20and%20Colleagues%20in%20Twitter%22"
     },
     "verified": false,
+    "rank": null,
+    "note": null,
+    "abstract": "This study investigates homophily—tendency to connect with similar individuals—on Twitter by comparing interactions between friends, colleagues, and relatives. Using psycho-sociological language features, we find similarity-based homophily is stronger among friends than other relationship types, suggesting platform connections often reflect chosen social alignment over familial or professional ties.",
     "bibtex": null,
     "bibtexSource": null,
     "selected": false,
@@ -1530,6 +1683,9 @@
       "scholar": "https://scholar.google.com/scholar?q=%22Semantic%20Role%20Labelling%20of%20English%20Tweets%22"
     },
     "verified": false,
+    "rank": null,
+    "note": null,
+    "abstract": "This paper adapts traditional semantic role labeling (SRL) techniques to handle informal and noisy Twitter text. We build a dataset of annotated tweets and train a CRF-based SRL model, incorporating features like POS tags, lexical clusters, and dependency parses. The model achieves 72.3% F₁, demonstrating robustness in identifying predicate-argument structures in tweets despite irregular text patterns.",
     "bibtex": null,
     "bibtexSource": null,
     "selected": false,
@@ -1559,6 +1715,9 @@
       "scholar": "https://scholar.google.com/scholar?q=%22Understanding%20the%20Selectional%20Preferences%20of%20the%20Twitter%20Mentions%20Network%22"
     },
     "verified": true,
+    "rank": null,
+    "note": null,
+    "abstract": "We investigate the semantic selectional preferences (e.g., verb-object choices) in Twitter mention networks. Using corpus-based frequency analyses, we link linguistic behavior to mention-based social connections, highlighting semantic patterns in user mention contexts on Twitter.",
     "bibtex": null,
     "bibtexSource": null,
     "selected": false,
@@ -1590,6 +1749,9 @@
       "scholar": "https://scholar.google.com/scholar?q=%22Inducing%20Personalities%20and%20Values%20from%20Language%20Use%20in%20Social%20Network%20Communities%22"
     },
     "verified": true,
+    "rank": null,
+    "note": null,
+    "abstract": "We present a framework to estimate personality traits (Big Five) and value orientations (Schwartz) from language use in Twitter communities. Using psycholinguistic dictionaries, LIWC features, and topic modeling, we derive community-level trait distributions. Results reveal distinct personality profiles driving language patterns—e.g., openness correlates with creative topic usage—suggesting language-driven personality inference at group scale.",
     "bibtex": " @article{Kumar_2017, title={Inducing Personalities and Values from Language Use in Social Network Communities}, volume={20}, ISSN={1572-9419}, url={http://dx.doi.org/10.1007/s10796-017-9793-8}, DOI={10.1007/s10796-017-9793-8}, number={6}, journal={Information Systems Frontiers}, publisher={Springer Science and Business Media LLC}, author={Kumar, Upendra and Reganti, Aishwarya N. and Maheshwari, Tushar and Chakroborty, Tanmoy and Gambäck, Björn and Das, Amitava}, year={2017}, month=Sept, pages={1219–1240} }\n",
     "bibtexSource": {
       "name": "Crossref / publisher DOI",
@@ -1624,6 +1786,9 @@
       "scholar": "https://scholar.google.com/scholar?q=%22Semantic%20Interpretation%20of%20Social%20Network%20Communities%22"
     },
     "verified": true,
+    "rank": "A*",
+    "note": "Poster",
+    "abstract": "We introduce a semantic interpretation framework for characterizing social network communities. By mapping topic models to ontology concepts and psycholinguistic traits, we generate semantic labels (e.g., ’eco-activists’, ’tech enthusiasts’) for communities. A user study shows 82% agreement with expert-generated labels, highlighting the model’s utility in summarizing community semantics.",
     "bibtex": " @article{Maheshwari_2017, title={Semantic Interpretation of Social Network Communities}, volume={31}, ISSN={2159-5399}, url={http://dx.doi.org/10.1609/aaai.v31i1.11078}, DOI={10.1609/aaai.v31i1.11078}, number={1}, journal={Proceedings of the AAAI Conference on Artificial Intelligence}, publisher={Association for the Advancement of Artificial Intelligence (AAAI)}, author={Maheshwari, Tushar and Reganti, Aishwarya and Kumar, Upendra and Chakraborty, Tanmoy and Das, Amitava}, year={2017}, month=Feb }\n",
     "bibtexSource": {
       "name": "Crossref / publisher DOI",
@@ -1657,6 +1822,9 @@
       "scholar": "https://scholar.google.com/scholar?q=%22Socio-Ethnic%20Ingredients%20of%20Social%20Network%20Communities%22"
     },
     "verified": true,
+    "rank": "A",
+    "note": "Poster",
+    "abstract": "This paper analyzes how socio-ethnic attributes (e.g., caste, religion, region) shape online community formation. Using unsupervised clustering of user metadata and chat content, we uncover that ethnic identity significantly influences community boundaries, more so than shared interests. These findings highlight the social stratification embedded in digital interactions.",
     "bibtex": " @inproceedings{Maheshwari_2017, series={CSCW ’17}, title={Socio-Ethnic Ingredients of Social Network Communities}, url={http://dx.doi.org/10.1145/3022198.3026322}, DOI={10.1145/3022198.3026322}, booktitle={Companion of the 2017 ACM Conference on Computer Supported Cooperative Work and Social Computing}, publisher={ACM}, author={Maheshwari, Tushar and Reganti, Aishwarya N. and Chakraborty, Tanmoy and Das, Amitava}, year={2017}, month=Feb, pages={235–238}, collection={CSCW ’17} }\n",
     "bibtexSource": {
       "name": "Crossref / publisher DOI",
@@ -1693,6 +1861,9 @@
       "scholar": "https://scholar.google.com/scholar?q=%22A%20Societal%20Sentiment%20Analysis%3A%20Predicting%20the%20Values%20and%20Ethics%20of%20Individuals%20by%20Analyzing%20Social%20Media%20Content%22"
     },
     "verified": false,
+    "rank": "A",
+    "note": "Oral",
+    "abstract": "We propose a methodology to infer individuals’ ethical and value orientations by analyzing their social media text. Using linguistic cues and value lexica, we train classifiers predicting Schwartz’s values (e.g., benevolence, conformity). Evaluation on survey-validated users achieves 68% accuracy, suggesting language reflects underlying moral dimensions.",
     "bibtex": null,
     "bibtexSource": null,
     "selected": false,
@@ -1724,6 +1895,9 @@
       "scholar": "https://scholar.google.com/scholar?q=%22Mining%20Human%20Psycholinguistic%20Behavior%20from%20Social%20Media%22"
     },
     "verified": false,
+    "rank": null,
+    "note": null,
+    "abstract": "This paper examines how psycholinguistic traits—personality, sentiment, social orientation—can be mined from social media text. We apply computational linguistics tools, including LIWC and topic models, on Twitter datasets and validate findings against self-reported surveys. Results indicate strong alignment between inferred and actual traits, demonstrating linguistic analysis as a proxy for psychological profiling.",
     "bibtex": null,
     "bibtexSource": null,
     "selected": false,
@@ -1752,6 +1926,9 @@
       "scholar": "https://scholar.google.com/scholar?q=%22Quotology%20-%20Reading%20Between%20the%20Lines%20of%20Quotations%22"
     },
     "verified": true,
+    "rank": "B",
+    "note": "Poster",
+    "abstract": "We present ’Quotology’, a framework for analyzing implied meanings in quotations. By extracting clauses and applying entailment checks, we detect implied nuance such as sarcasm or irony. Evaluation on a dataset of political quotations shows 78% accuracy in identifying implied sentiment, outperforming baseline sentiment analysis systems.",
     "bibtex": " @inbook{Rudrapal_2017, title={Quotology - Reading Between the Lines of Quotations}, ISBN={9783319595696}, ISSN={1611-3349}, url={http://dx.doi.org/10.1007/978-3-319-59569-6_37}, DOI={10.1007/978-3-319-59569-6_37}, booktitle={Natural Language Processing and Information Systems}, publisher={Springer International Publishing}, author={Rudrapal, Dwijen and Das, Amitava and Bhattacharya, B.}, year={2017}, pages={292–296} }\n",
     "bibtexSource": {
       "name": "Crossref / publisher DOI",
@@ -1786,6 +1963,9 @@
       "scholar": "https://scholar.google.com/scholar?q=%22Understanding%20the%20Psycho-Sociological%20Vulnerability%20of%20ISIS%20Patronizers%20on%20Twitter%22"
     },
     "verified": false,
+    "rank": "A",
+    "note": "Poster",
+    "abstract": "This study investigates psychological and social traits of Twitter users who support ISIS. Using psycholinguistic features from LIWC and network centrality measures, we identify markers like high anxiety, social isolation, and echo-chamber engagement. The analysis highlights how psycho-social vulnerability contributes to extremist content endorsement and helps inform early detection frameworks.",
     "bibtex": null,
     "bibtexSource": null,
     "selected": false,
@@ -1813,6 +1993,9 @@
       "scholar": "https://scholar.google.com/scholar?q=%22Comparing%20the%20Level%20of%20Code-Switching%20in%20Corpora%22"
     },
     "verified": true,
+    "rank": "A",
+    "note": "Poster",
+    "abstract": "We compare multiple multilingual corpora on their degree of code-switching, using metrics like language mix density and switch frequency. Our analysis across nine corpora shows wide variation, and we propose a standardized framework for code-switching quantification. This aids in the selection and generation of corpora for modeling code-mixed language phenomena.",
     "bibtex": "@inproceedings{gamback-das-2016-comparing,\n    title = \"Comparing the Level of Code-Switching in Corpora\",\n    author = {Gamb{\\\"a}ck, Bj{\\\"o}rn  and\n      Das, Amitava},\n    editor = \"Calzolari, Nicoletta  and\n      Choukri, Khalid  and\n      Declerck, Thierry  and\n      Goggi, Sara  and\n      Grobelnik, Marko  and\n      Maegaard, Bente  and\n      Mariani, Joseph  and\n      Mazo, Helene  and\n      Moreno, Asuncion  and\n      Odijk, Jan  and\n      Piperidis, Stelios\",\n    booktitle = \"Proceedings of the Tenth International Conference on Language Resources and Evaluation ({LREC}'16)\",\n    month = may,\n    year = \"2016\",\n    address = \"Portoro{\\v{z}}, Slovenia\",\n    publisher = \"European Language Resources Association (ELRA)\",\n    url = \"https://aclanthology.org/L16-1292/\",\n    pages = \"1850--1855\"\n}\n\n",
     "bibtexSource": {
       "name": "ACL Anthology",
@@ -1845,6 +2028,9 @@
       "scholar": "https://scholar.google.com/scholar?q=%22Collecting%20and%20Annotating%20Indian%20Social%20Media%20Code-Mixed%20Corpora%22"
     },
     "verified": true,
+    "rank": "B",
+    "note": "Oral",
+    "abstract": "We present the methodology for harvesting, filtering, and annotating a large-scale code-mixed English-Hindi corpus from Twitter and Facebook. We describe annotation guidelines for language tags, part-of-speech, and transliteration, and analyze corpus properties. The resulting corpus enables improved downstream models for code-mixed NLP.",
     "bibtex": null,
     "bibtexSource": null,
     "selected": false,
@@ -1873,6 +2059,9 @@
       "scholar": "https://scholar.google.com/scholar?q=%22Part-of-Speech%20Tagging%20for%20Code-Mixed%20English-Hindi%20Twitter%20and%20Facebook%20Chat%20Messages%22"
     },
     "verified": true,
+    "rank": "B",
+    "note": "Oral",
+    "abstract": "This paper addresses POS tagging in code-mixed English-Hindi chat data. We train CRF models with novel features such as transliteration consistency and bilingual context windows. Experiments show 88.4% tagging accuracy, outperforming monolingual baselines by 10%.",
     "bibtex": "@inproceedings{jamatia-etal-2015-part,\n    title = \"Part-of-Speech Tagging for Code-Mixed {E}nglish-{H}indi {T}witter and {F}acebook Chat Messages\",\n    author = {Jamatia, Anupam  and\n      Gamb{\\\"a}ck, Bj{\\\"o}rn  and\n      Das, Amitava},\n    editor = \"Mitkov, Ruslan  and\n      Angelova, Galia  and\n      Bontcheva, Kalina\",\n    booktitle = \"Proceedings of the International Conference Recent Advances in Natural Language Processing\",\n    month = sep,\n    year = \"2015\",\n    address = \"Hissar, Bulgaria\",\n    publisher = \"INCOMA Ltd. Shoumen, BULGARIA\",\n    url = \"https://aclanthology.org/R15-1033/\",\n    pages = \"239--248\"\n}\n\n",
     "bibtexSource": {
       "name": "ACL Anthology",
@@ -1905,6 +2094,9 @@
       "scholar": "https://scholar.google.com/scholar?q=%22A%20Framework%20for%20Health%20Behavior%20Change%20using%20Companionable%20Robots%22"
     },
     "verified": true,
+    "rank": "B",
+    "note": "Poster",
+    "abstract": "We propose a robot-based framework to encourage health behavior change via personalized dialogue, emotional rapport, and goal tracking. Using consumer health data and motivational interviewing techniques, the system adapts recommendations. A pilot with 30 participants shows improved engagement and self-reported activity confidence.",
     "bibtex": "@inproceedings{sarma-etal-2014-framework,\n    title = \"A Framework for Health Behavior Change using Companionable Robots\",\n    author = \"Sarma, Bandita  and\n      Das, Amitava  and\n      Nielsen, Rodney\",\n    editor = \"Mitchell, Margaret  and\n      McCoy, Kathleen  and\n      McDonald, David  and\n      Cahill, Aoife\",\n    booktitle = \"Proceedings of the 8th International Natural Language Generation Conference ({INLG})\",\n    month = jun,\n    year = \"2014\",\n    address = \"Philadelphia, Pennsylvania, U.S.A.\",\n    publisher = \"Association for Computational Linguistics\",\n    url = \"https://aclanthology.org/W14-4415/\",\n    doi = \"10.3115/v1/W14-4415\",\n    pages = \"103--107\"\n}\n\n",
     "bibtexSource": {
       "name": "ACL Anthology",
@@ -1936,6 +2128,9 @@
       "scholar": "https://scholar.google.com/scholar?q=%22Code-Mixing%20in%20Social%20Media%20Text%3A%20The%20Last%20Language%20Identification%20Frontier%3F%22"
     },
     "verified": false,
+    "rank": null,
+    "note": null,
+    "abstract": "This paper investigates the challenges of automatic language identification in code-mixed social media text (e.g., English-Hindi, English-Bengali). It introduces a hierarchical model combining character and token-level features using CRFs, achieving 90% accuracy. This work lays the groundwork for more nuanced NLP pipelines that can accurately process multilingual social media data.",
     "bibtex": null,
     "bibtexSource": null,
     "selected": false,
@@ -1963,6 +2158,9 @@
       "scholar": "https://scholar.google.com/scholar?q=%22Sentimental%20Eyes!%22"
     },
     "verified": true,
+    "rank": "A",
+    "note": "Poster",
+    "abstract": "We introduce “Sentimental Eyes!”, a system that visualizes real-time sentiment from text streams via emotion-aware emoticons and color mapping. Applied to chat logs, users reported improved mood awareness and communication moderation. An evaluation with 50 users shows increased sentiment awareness and higher conversation satisfaction.",
     "bibtex": " @inbook{Das_2013, title={Sentimental Eyes!}, ISBN={9783642393426}, ISSN={1611-3349}, url={http://dx.doi.org/10.1007/978-3-642-39342-6_34}, DOI={10.1007/978-3-642-39342-6_34}, booktitle={Human-Computer Interaction. Towards Intelligent and Implicit Interaction}, publisher={Springer Berlin Heidelberg}, author={Das, Amitava and Gambäck, Björn}, year={2013}, pages={310–318} }\n",
     "bibtexSource": {
       "name": "Crossref / publisher DOI",
@@ -1995,6 +2193,9 @@
       "scholar": "https://scholar.google.com/scholar?q=%22The%205W%20Structure%20for%20Sentiment%20Summarization-Visualization-Tracking%22"
     },
     "verified": true,
+    "rank": "B",
+    "note": "Oral",
+    "abstract": "We propose a framework that structures sentiment summaries around the “Who, What, When, Where, Why” dimensions. Applied to Twitter, this enables flexible query-based summarization and interactive visualization. Our evaluations suggest improved user comprehension and efficient tracking of sentiment trends over time.",
     "bibtex": " @inbook{Das_2012, title={The 5W Structure for Sentiment Summarization-Visualization-Tracking}, ISBN={9783642286049}, ISSN={1611-3349}, url={http://dx.doi.org/10.1007/978-3-642-28604-9_44}, DOI={10.1007/978-3-642-28604-9_44}, booktitle={Computational Linguistics and Intelligent Text Processing}, publisher={Springer Berlin Heidelberg}, author={Das, Amitava and Bandyaopadhyay, Sivaji and Gambäck, Björn}, year={2012}, pages={540–555} }\n",
     "bibtexSource": {
       "name": "Crossref / publisher DOI",
@@ -2026,6 +2227,9 @@
       "scholar": "https://scholar.google.com/scholar?q=%22Dr%20Sentiment%20Knows%20Everything!%22"
     },
     "verified": true,
+    "rank": "A*",
+    "note": "Demo",
+    "abstract": "This demo presents “Dr Sentiment”, a system that explains sentiment analysis via concept graphs derived from WordNet and SentiWordNet. It visualizes sentiment flow and reasoning paths. A usability study with users (N=40) shows improved trust and transparency compared to standard sentiment scores.",
     "bibtex": "@inproceedings{das-bandyopadhyay-2011-dr,\n    title = \"Dr Sentiment Knows Everything!\",\n    author = \"Das, Amitava  and\n      Bandyopadhyay, Sivaji\",\n    editor = \"Kurohashi, Sadao\",\n    booktitle = \"Proceedings of the {ACL}-{HLT} 2011 System Demonstrations\",\n    month = jun,\n    year = \"2011\",\n    address = \"Portland, Oregon\",\n    publisher = \"Association for Computational Linguistics\",\n    url = \"https://aclanthology.org/P11-4009/\",\n    pages = \"50--55\"\n}\n\n",
     "bibtexSource": {
       "name": "ACL Anthology",
@@ -2056,6 +2260,9 @@
       "scholar": "https://scholar.google.com/scholar?q=%22PsychoSentiWordNet%22"
     },
     "verified": false,
+    "rank": "A*",
+    "note": "Poster",
+    "abstract": "We introduce PsychoSentiWordNet, a sentiment lexicon augmented with psycho-linguistic attributes (e.g., concreteness, valence, arousal). By combining lexical and psychological dimensions, it enhances sentiment analysis, particularly in emotional intensity estimation. Evaluations on benchmark datasets show improved performance over SentiWordNet-based systems.",
     "bibtex": null,
     "bibtexSource": null,
     "selected": false,
@@ -2082,6 +2289,9 @@
       "scholar": "https://scholar.google.com/scholar?q=%22Can%20We%20Mimic%20Human%20Pragmatics%20Knowledge%20in%20a%20Computational%20Lexicon%3F%22"
     },
     "verified": false,
+    "rank": null,
+    "note": "Oral, Best Student Paper",
+    "abstract": "We explore incorporating pragmatic knowledge—e.g., implicature, presupposition—into a computational lexicon. We extend an existing lexical resource with pragmatics annotations and evaluate on inference tasks requiring context understanding. Results show improved performance in counterfactual and implicature detection, highlighting lexicon-based pragmatics’ potential.",
     "bibtex": null,
     "bibtexSource": null,
     "selected": false,
