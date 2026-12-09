@@ -186,36 +186,27 @@
   --rank-text: #f5e1b0;
 }
 
-/* ---------- 4. Light theme (warm, default) ---------- */
+/* ---------- 4. Light theme (plain white, default) ---------- */
 :root,
 :root[data-theme='light'] {
   color-scheme: light;
-  --bg: var(--brand-paper);
-  --surface: #fff;
-  --surface-2: var(--brand-cream);
-  --border: var(--brand-paper-line);
+  --bg: var(--brand-white);
+  --surface: var(--brand-white);
+  --surface-2: #f4f4f5;
+  --border: #d9d9dd;
   --text: var(--brand-ink);
-  --text-strong: var(--brand-navy);
-  --text-muted: #5b6b78;
-  --accent: var(--brand-orange-deep);
-  --accent-fill: var(--brand-orange);
-  --on-accent: var(--brand-ink);
-  --gyan: var(--brand-navy);
-  --tag-bg: var(--brand-cream);
-  --header-bg: rgb(255 248 238 / 0.85);
-  --overlay: rgb(11 22 32 / 0.5);
-
-  --page-glow:
-    radial-gradient(60rem 42rem at 8% -8%, rgb(209 137 88 / 0.28), transparent 62%),
-    radial-gradient(56rem 46rem at 102% 24%, rgb(27 68 98 / 0.13), transparent 65%),
-    radial-gradient(60rem 44rem at 25% 108%, rgb(254 207 150 / 0.55), transparent 62%);
-  --card-bg: linear-gradient(158deg, rgb(255 255 255 / 0), rgb(254 231 201 / 0.42));
-  --card-line: rgb(154 82 38 / 0.08);
-  --shadow-card:
-    inset 0 1px 0 rgb(255 255 255 / 0.9), 0 2px 4px rgb(87 48 20 / 0.07),
-    0 14px 28px -10px rgb(87 48 20 / 0.2), 0 32px 56px -28px rgb(87 48 20 / 0.3);
-  --shadow-card-hover:
-    inset 0 1px 0 rgb(255 255 255 / 0.9), 0 4px 8px rgb(87 48 20 / 0.08),
-    0 24px 44px -12px rgb(87 48 20 / 0.28), 0 44px 72px -30px rgb(154 82 38 / 0.45);
-  --band-bg: linear-gradient(135deg, var(--brand-cream), #fddcb4 60%, #f6c79a);
+  --text-strong: #0d0d10;
+  --text-muted: #55555c;
+  --accent: var(--brand-plum);
+  --accent-fill: var(--brand-plum);
+  --on-accent: var(--brand-white);
+  --gyan: var(--brand-plum);
+  --tag-bg: #f1eff2;
+  --header-bg: rgb(255 255 255 / 0.94);
+  --overlay: rgb(13 13 16 / 0.5);
+  --badge-bg: var(--brand-plum);
+  --badge-text: var(--brand-white);
+  --rank-bg: #f7e9c6;
+  --rank-border: var(--brand-gold);
+  --rank-text: #4a3200;
 }
