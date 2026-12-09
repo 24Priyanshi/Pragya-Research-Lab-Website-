@@ -165,35 +165,25 @@
 /* ---------- 3. Dark theme ---------- */
 :root[data-theme='dark'] {
   color-scheme: dark;
-  --bg: var(--brand-ink);
-  --surface: var(--brand-ink-raised);
-  --surface-2: var(--brand-navy);
-  --border: var(--brand-ink-line);
-  --text: #c9d3dc;
-  --text-strong: var(--brand-cream);
-  --text-muted: #8a9baa;
-  --accent: var(--brand-orange);
-  --accent-fill: var(--brand-orange);
-  --on-accent: var(--brand-ink);
-  --gyan: var(--brand-navy-light);
-  --tag-bg: var(--brand-navy);
-  --header-bg: rgb(11 22 32 / 0.8);
-  --overlay: rgb(5 10 15 / 0.72);
-
-  /* Depth: soft light behind the page, cards that sit above it */
-  --page-glow:
-    radial-gradient(60rem 42rem at 8% -8%, rgb(209 137 88 / 0.2), transparent 62%),
-    radial-gradient(56rem 46rem at 100% 22%, rgb(27 68 98 / 0.65), transparent 65%),
-    radial-gradient(52rem 40rem at 30% 108%, rgb(209 137 88 / 0.12), transparent 60%);
-  --card-bg: linear-gradient(158deg, rgb(40 68 92 / 0.55), transparent 55%);
-  --card-line: rgb(254 231 201 / 0.09);
-  --shadow-card:
-    inset 0 1px 0 rgb(254 231 201 / 0.07), 0 2px 4px rgb(0 0 0 / 0.3),
-    0 14px 28px -10px rgb(0 0 0 / 0.55), 0 32px 56px -28px rgb(0 0 0 / 0.65);
-  --shadow-card-hover:
-    inset 0 1px 0 rgb(254 231 201 / 0.12), 0 4px 8px rgb(0 0 0 / 0.3),
-    0 24px 44px -12px rgb(0 0 0 / 0.65), 0 44px 72px -30px rgb(209 137 88 / 0.3);
-  --band-bg: linear-gradient(135deg, var(--brand-navy), rgb(27 68 98 / 0.55) 55%, rgb(154 82 38 / 0.4));
+  --bg: #131115;
+  --surface: #1c191f;
+  --surface-2: #26222b;
+  --border: #38323f;
+  --text: #e7e4ea;
+  --text-strong: #ffffff;
+  --text-muted: #a8a2b0;
+  --accent: var(--brand-plum-soft);
+  --accent-fill: var(--brand-plum-soft);
+  --on-accent: #1a1a1d;
+  --gyan: var(--brand-plum-soft);
+  --tag-bg: #2d2833;
+  --header-bg: rgb(19 17 21 / 0.92);
+  --overlay: rgb(0 0 0 / 0.7);
+  --badge-bg: #5a2a5a;
+  --badge-text: #ffffff;
+  --rank-bg: #3a2f14;
+  --rank-border: var(--brand-gold);
+  --rank-text: #f5e1b0;
 }
 
 /* ---------- 4. Light theme (warm, default) ---------- */
