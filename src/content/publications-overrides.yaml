@@ -6,37 +6,118 @@
 #   hide: true              duplicates, papers not by the lab, unaccepted submissions
 #   status / venue          "accepted" or "submitted" plus the venue name (written by a lab member only)
 #   selected: true          shows on the Home page (the 6 newest selected papers)
-#   topics: [..]            lower-case topic words; filter chips appear once any paper has one
+#   topics: [..]            topic ids from src/content/research.yaml; the first one decides the group
+#   rank: A* | A | B | C    venue rank shown in a box next to the venue
 #   code: <url>             code repository
+#   project: <url>          page that presents the work (adds a "Project" button)
 #   match: { acl | dblp | doi | arxiv: <id> }   fix a wrong or missing match (re-verified by the same rule)
 #   BibTeX can never be typed in here: it only enters through a fetched source URL.
+#
+# TOPICS BELOW WERE ASSIGNED FROM CLEAR WORDS IN THE TITLES. The lab should check them
+# and add topics for the papers that have none yet.
 
-# --- On the current home page ("Selected publications") ---
 legacy:2023-sepsis-catch-lies:
   selected: true
   note: Badged "ACL 25" on the old site but filed under 2023; check the sync report.
 legacy:2025-dpo-kernels-semantically:
   selected: true
-  topics: [alignment]
+  topics:
+    - alignment
 legacy:2025-yinyang-align-benchmarking:
   selected: true
-  topics: [alignment]
+  topics:
+    - alignment
 legacy:2025-exploring-abilities-large:
   selected: true
 legacy:2024-counter-turing-test:
   selected: true
-  topics: [detectability]
+  topics:
+    - ai-generated-text-detection
 legacy:2023-factify3m-benchmark-multimodal:
   selected: true
-  topics: [hallucination]
+  topics:
+    - multimodal-fake-news
 legacy:2023-troubling-emergence-hallucination:
   selected: true
-  topics: [hallucination]
+  topics:
+    - hallucination
 legacy:2023-counter-turing-test:
   selected: true
-  topics: [detectability]
-
-# --- Hidden until the lab confirms ---
+  topics:
+    - ai-generated-text-detection
 legacy:2025-peccavi-visual-paraphrase:
   hide: true
   note: The old site marks this "ICCV 25, submitted". Show it only once acceptance is confirmed.
+  topics:
+    - image-video-watermarking
+    - watermarking
+legacy:2024-sorry-come-again:
+  topics:
+    - hallucination
+legacy:2024-comprehensive-survey-hallucination:
+  topics:
+    - hallucination
+legacy:2024-survey-hallucination-large:
+  topics:
+    - hallucination
+legacy:2023-conflator-incorporating-switching:
+  topics:
+    - code-mixing
+legacy:2023-survey-hallucination-large:
+  topics:
+    - hallucination
+legacy:2023-survey-hallucination-large-2:
+  topics:
+    - hallucination
+legacy:2023-exploring-relationship-between:
+  topics:
+    - hallucination
+legacy:2022-memotion-analysis-through:
+  topics:
+    - memes
+legacy:2022-pesto-switching-point:
+  topics:
+    - code-mixing
+legacy:2021-ranking-event-focused:
+  topics:
+    - information-retrieval
+legacy:2020-deep-learning-based:
+  topics:
+    - sentiment-analysis
+    - code-mixing
+legacy:2020-minority-positive-sampling:
+  topics:
+    - code-mixing
+legacy:2018-consonant-vowel-sequences:
+  topics:
+    - code-mixing
+legacy:2019-deep-learning-based:
+  topics:
+    - code-mixing
+legacy:2017-societal-sentiment-analysis:
+  topics:
+    - sentiment-analysis
+legacy:2016-comparing-level-code:
+  topics:
+    - code-mixing
+legacy:2016-collecting-annotating-indian:
+  topics:
+    - code-mixing
+legacy:2015-part-speech-tagging:
+  topics:
+    - code-mixing
+legacy:2014-code-mixing-social:
+  topics:
+    - code-mixing
+legacy:2013-sentimental-eyes:
+  topics:
+    - sentiment-analysis
+legacy:2012-5w-structure-sentiment:
+  topics:
+    - sentiment-analysis
+legacy:2011-dr-sentiment-knows:
+  topics:
+    - sentiment-analysis
+legacy:2011-psychosentiwordnet:
+  topics:
+    - sentiment-analysis
