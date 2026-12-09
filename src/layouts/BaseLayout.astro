@@ -4,6 +4,8 @@ import '../styles/tokens.css';
 import '../styles/global.css';
 import interFont from '../../node_modules/@fontsource-variable/inter/files/inter-latin-wght-normal.woff2?url';
 import interTightFont from '../../node_modules/@fontsource-variable/inter-tight/files/inter-tight-latin-wght-normal.woff2?url';
+import ralewayFont from '../../node_modules/@fontsource-variable/raleway/files/raleway-latin-wght-normal.woff2?url';
+import openSansFont from '../../node_modules/@fontsource-variable/open-sans/files/open-sans-latin-wght-normal.woff2?url';
 import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
 import SearchOverlay from '../components/SearchOverlay.astro';
@@ -20,10 +22,12 @@ interface Props {
   indexed?: boolean;
   /** keep the page out of search engines (e.g. /search) */
   noindex?: boolean;
+  /** true: the Home page look (Raleway + Open Sans on a paper background) */
+  classic?: boolean;
 }
 
 const site = await getSite();
-const { title, description = site.description, ogImage = '/og-default.png', jsonLd = [], indexed = false, noindex = false } = Astro.props;
+const { title, description = site.description, ogImage = '/og-default.png', jsonLd = [], indexed = false, noindex = false, classic = false } = Astro.props;
 
 const fullTitle = title === site.name ? `${site.name} | ${site.institution}` : `${title} | ${site.name}`;
 const canonical = new URL(Astro.url.pathname, Astro.site ?? site.url).href;
@@ -31,7 +35,7 @@ const imageUrl = new URL(`${import.meta.env.BASE_URL.replace(/\/$/, '')}${ogImag
 ---
 
 <!doctype html>
-<html lang="en" data-theme="light">
+<html lang="en" data-theme="light" class:list={[classic && 'classic']}>
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
@@ -56,8 +60,19 @@ const imageUrl = new URL(`${import.meta.env.BASE_URL.replace(/\/$/, '')}${ogImag
     <meta name="twitter:description" content={description} />
     <meta name="twitter:image" content={imageUrl} />
 
-    <link rel="preload" href={interFont} as="font" type="font/woff2" crossorigin />
-    <link rel="preload" href={interTightFont} as="font" type="font/woff2" crossorigin />
+    {
+      classic ? (
+        <>
+          <link rel="preload" href={ralewayFont} as="font" type="font/woff2" crossorigin />
+          <link rel="preload" href={openSansFont} as="font" type="font/woff2" crossorigin />
+        </>
+      ) : (
+        <>
+          <link rel="preload" href={interFont} as="font" type="font/woff2" crossorigin />
+          <link rel="preload" href={interTightFont} as="font" type="font/woff2" crossorigin />
+        </>
+      )
+    }
 
     <!-- Sets the theme before first paint so a reload never flashes the other theme. -->
     <script is:inline>
