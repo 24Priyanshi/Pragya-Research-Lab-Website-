@@ -43,6 +43,14 @@ function makeId(title: string, year: number, taken: Set<string>): string {
   return id;
 }
 
+/** "Oral, A*" -> rank "A*", note "Oral". Anything that is not A*, A, B or C is the note. */
+function parseTier(text: string): { rank: string | null; note: string | null } {
+  const parts = text.split(',').map((s) => s.replace(/\s+/g, ' ').trim()).filter(Boolean);
+  const rank = parts.find((x) => /^(A\*|A|B|C)$/.test(x)) ?? null;
+  const note = parts.filter((x) => x !== rank && !/^[A-C][0-9]?$/.test(x)).join(', ');
+  return { rank, note: note || null };
+}
+
 function cleanVenue(periodical: string, badge: string, year: number): string | null {
   let venue = periodical.replace(/\s+/g, ' ').trim();
   venue = venue.replace(new RegExp(`,?\\s*${year}\\s*$`), '').replace(/^In\s+/i, '').trim();
@@ -107,8 +115,13 @@ export function parseLegacy(html: string): ListEntry[] {
             hints.pdf = href;
           } else if (label === 'pdf') hints.pdf = href;
         });
+        const tier = parseTier(item.find('.periodical').eq(1).text());
+        const abstract = item.find('.abstract p').first().text().replace(/\s+/g, ' ').trim();
         out.push({
           id: makeId(title, year, taken),
+          rank: tier.rank,
+          note: tier.note,
+          abstract: abstract || null,
           title,
           authors: parseAuthors($, item.find('.author').first()),
           venue: cleanVenue(periodical, badge, year),

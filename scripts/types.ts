@@ -11,6 +11,11 @@ export interface ListEntry {
   year: number;
   /** link to the Scholar entry when known */
   scholarLink: string | null;
+  /** venue rank as the lab lists it: A*, A, B or C */
+  rank?: string | null;
+  /** extra label from the list, e.g. "Oral" or "Poster" */
+  note?: string | null;
+  abstract?: string | null;
   /** identifiers the list source itself exposes (legacy DOI / PDF links) */
   hints: { doi?: string; acl?: string; arxiv?: string; pdf?: string };
   source: 'legacy-site' | 'google-scholar';
