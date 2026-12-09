@@ -5,11 +5,8 @@ import AudioButton from '../components/AudioButton.astro';
 import Logo3D from '../components/Logo3D.astro';
 import Stat from '../components/Stat.astro';
 import NewsItem from '../components/NewsItem.astro';
-import SiteImage from '../components/SiteImage.astro';
-import Placeholder from '../components/Placeholder.astro';
 import PublicationCard from '../components/PublicationCard.astro';
 import CiteDialog from '../components/CiteDialog.astro';
-import { findImage } from '../lib/images';
 import { getNews, getPeople, getPublications, getSite } from '../lib/content';
 import { selectedPublications } from '../lib/publications';
 
@@ -19,7 +16,6 @@ const news = await getNews();
 const people = (await getPeople()).map(({ slug, name, aliases }) => ({ slug, name, aliases }));
 
 const latest = news.slice(0, 3);
-const spotlight = news.find((n) => findImage('news', n.slug, n.image));
 const selected = selectedPublications(pubs, 6);
 
 const jsonLd = [
@@ -69,26 +65,6 @@ const jsonLd = [
         </ul>
         <p class="more"><a href="/news">See more →</a></p>
       </div>
-      <figure class:list={['spot', !spotlight && 'empty']}>
-        <div class="frame">
-          {
-            spotlight ? (
-              <SiteImage
-                kind="news"
-                slug={spotlight.slug}
-                file={spotlight.image}
-                alt={spotlight.imageAlt ?? ''}
-                label=""
-                portrait
-                sizes="(min-width: 1024px) 480px, 100vw"
-              />
-            ) : (
-              <Placeholder kind="image" label="Image: latest news" slot="news/latest" portrait />
-            )
-          }
-        </div>
-        {spotlight && <figcaption>{spotlight.title}</figcaption>}
-      </figure>
     </div>
   </section>
 
