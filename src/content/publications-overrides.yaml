@@ -59,6 +59,7 @@ legacy:2024-comprehensive-survey-hallucination:
     - hallucination
 legacy:2024-survey-hallucination-large:
   topics:
+    - multimodal-hallucination
     - hallucination
 legacy:2023-conflator-incorporating-switching:
   topics:
