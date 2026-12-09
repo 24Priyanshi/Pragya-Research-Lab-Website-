@@ -11,14 +11,13 @@ import Placeholder from '../components/Placeholder.astro';
 import PublicationCard from '../components/PublicationCard.astro';
 import CiteDialog from '../components/CiteDialog.astro';
 import { findImage } from '../lib/images';
-import { getFocusAreas, getMedia, getNews, getPeople, getPublications, getSite } from '../lib/content';
+import { getMedia, getNews, getPeople, getPublications, getSite } from '../lib/content';
 import { selectedPublications } from '../lib/publications';
 import { homeStats } from '../lib/stats';
 
 const site = await getSite();
 const pubs = await getPublications();
 const news = await getNews();
-const focus = await getFocusAreas();
 const media = await getMedia();
 const people = (await getPeople()).map(({ slug, name, aliases }) => ({ slug, name, aliases }));
 
@@ -120,29 +119,6 @@ const jsonLd = [
         </div>
         {spotlight && <figcaption>{spotlight.title}</figcaption>}
       </figure>
-    </div>
-  </section>
-
-  <!-- 4. Civilizing AI band (EleutherAI "Focus Areas") -->
-  <section class="band" id="civilizing-ai">
-    <div class="container-page">
-      <h2>Civilizing AI</h2>
-      <p class="lede">
-        Four indices that turn responsible-AI principles into measurable standards for how
-        detectable, truthful, robust and energy-efficient AI systems are.
-      </p>
-      <ul class="areas">
-        {
-          focus.map((area) => (
-            <li class="area">
-              <p class="code">{area.code}</p>
-              <h3>{area.name}</h3>
-              <p class="measures">{area.measures}</p>
-            </li>
-          ))
-        }
-      </ul>
-      <p class="more"><a href="/projects">Explore projects →</a></p>
     </div>
   </section>
 
