@@ -1,0 +1,27 @@
+name: Anupam Jamatia
+aliases: [A. Jamatia]
+group: alumni
+role: Ph.D. alumni
+affiliation: Assistant Professor, CSE, NIT Agartala
+coAdvisor: null
+photo: null   # drop src/assets/people/anupam-jamatia.jpg to replace the initials placeholder
+photoPosition: 50% 30%
+isPI: false
+order: 1
+# Research student of Prof. Das, matched from public sources (papers with him
+# during the Ph.D. and his note on three Ph.D.s now at NIT); confirm with him.
+alumni:
+  degree: Ph.D., NIT Agartala
+  year: 2021
+  next: Assistant Professor, CSE, NIT Agartala
+tags: []
+bio: >-
+  Code-mixed social-media text: part-of-speech tagging, language identification and sentiment.
+links:
+  scholar:
+  orcid:
+  website: https://anupamjamatia.github.io/
+  github:
+  linkedin:
+  x:
+  email:

@@ -24,6 +24,8 @@ carousel:
   credit: Campus photos by BITS Goa students, via r/BITSPilani, WallpaperAccess and the inImbroglio blog.
   pause: Pause photos
   play: Play photos
+  previous: Previous photo
+  next: Next photo
   alts:
     01-dome-at-dusk.jpg: The main building's dome at dusk
     02-monsoon-lawn.jpg: Monsoon rain on the main lawn

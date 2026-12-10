@@ -153,9 +153,11 @@
   /* Home-page photo strip */
   --carousel-h: clamp(150px, 15vw, 210px);
   --carousel-gap: 10px;
-  --carousel-per-photo: 6s; /* scroll time per photo; the strip moves slowly */
-  --carousel-fade: 5%;
-  --mask-solid: #000; /* opaque stop for CSS masks */
+  --radius-strip: 3px; /* photo corners: just off square */
+
+  /* People page: alumni grid, after the MURGe-Lab alumni list */
+  --alum-avatar: 72px;
+  --alum-col: 260px;
 }
 
 @media (min-width: 768px) {

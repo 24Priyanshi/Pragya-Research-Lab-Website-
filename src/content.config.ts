@@ -90,6 +90,8 @@ const site = defineCollection({
       credit: z.string(),
       pause: z.string(),
       play: z.string(),
+      previous: z.string(),
+      next: z.string(),
       alts: z.record(z.string(), z.string()).default({}),
     }),
     intro: z.object({

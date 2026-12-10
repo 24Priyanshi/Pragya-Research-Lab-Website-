@@ -2,9 +2,10 @@
 /**
  * Photo strip above the home-page heading, after the row of lab photos on the
  * MURGe-Lab site. Every photo in src/assets/campus scrolls slowly to the left
- * in a loop, pauses under the pointer or keyboard focus, and stops for good
- * with the Pause button (WCAG 2.2.2) or under prefers-reduced-motion, where
- * the strip can be scrolled by hand instead.
+ * in a loop. The arrows, the arrow keys and dragging (mouse or touch) move it
+ * by hand, and it carries on by itself afterwards. It waits under the pointer,
+ * stops for good with the Pause button (WCAG 2.2.2), and under
+ * prefers-reduced-motion it only moves when asked.
  */
 import { Image } from 'astro:assets';
 import { campusImages } from '../lib/images';
@@ -14,13 +15,15 @@ interface Props {
   credit: string;
   pause: string;
   play: string;
+  previous: string;
+  next: string;
   alts: Record<string, string>;
 }
 
-const { label, credit, pause, play, alts } = Astro.props;
+const { label, credit, pause, play, previous, next, alts } = Astro.props;
 const photos = campusImages();
 // One half of the track repeats the set until it is wider than any screen;
-// the track holds two halves and slides by exactly one, so the loop is seamless.
+// the track holds two halves, so wrapping by one half is seamless.
 const repeats = Math.max(1, Math.ceil(10 / Math.max(1, photos.length)));
 const half = Array.from({ length: repeats }, () => photos).flat();
 const track = [...half, ...half];
@@ -28,21 +31,30 @@ const track = [...half, ...half];
 
 {
   photos.length > 0 && (
-    <section class="carousel" aria-label={label} data-carousel>
-      <div class="viewport">
-        <ul class="track" style={`--count: ${half.length}`}>
-          {track.map((photo, i) => (
-            <li aria-hidden={i >= photos.length ? 'true' : undefined}>
-              <Image
-                src={photo.image}
-                alt={i < photos.length ? (alts[photo.file] ?? label) : ''}
-                widths={[360, 540, 720]}
-                sizes="(min-width: 1024px) 315px, 225px"
-                loading={i < 6 ? 'eager' : 'lazy'}
-              />
-            </li>
-          ))}
-        </ul>
+    <section class="carousel" aria-label={label} aria-roledescription="carousel" data-carousel data-half={half.length}>
+      <div class="frame">
+        <div class="viewport" tabindex="0" data-viewport>
+          <ul class="track" data-track>
+            {track.map((photo, i) => (
+              <li aria-hidden={i >= photos.length ? 'true' : undefined}>
+                <Image
+                  src={photo.image}
+                  alt={i < photos.length ? (alts[photo.file] ?? label) : ''}
+                  widths={[360, 540, 720]}
+                  sizes="(min-width: 1024px) 315px, 225px"
+                  loading={i < 6 ? 'eager' : 'lazy'}
+                  draggable="false"
+                />
+              </li>
+            ))}
+          </ul>
+        </div>
+        <button type="button" class="arrow prev" data-step="-1" aria-label={previous}>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7" /></svg>
+        </button>
+        <button type="button" class="arrow next" data-step="1" aria-label={next}>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7" /></svg>
+        </button>
       </div>
       <div class="meta">
         <p class="credit">{credit}</p>
@@ -59,15 +71,24 @@ const track = [...half, ...half];
     margin-top: var(--space-6);
   }
 
+  .frame {
+    position: relative;
+  }
+
   .viewport {
     overflow: hidden;
-    mask-image: linear-gradient(
-      to right,
-      transparent,
-      var(--mask-solid) var(--carousel-fade),
-      var(--mask-solid) calc(100% - var(--carousel-fade)),
-      transparent
-    );
+    touch-action: pan-y;
+    cursor: grab;
+    user-select: none;
+  }
+
+  .viewport:global(.dragging) {
+    cursor: grabbing;
+  }
+
+  .viewport:focus-visible {
+    outline: var(--focus-w) solid var(--accent);
+    outline-offset: var(--space-1);
   }
 
   .track {
@@ -77,6 +98,7 @@ const track = [...half, ...half];
     margin: 0;
     padding: 0;
     list-style: none;
+    will-change: transform;
   }
 
   .track :global(img) {
@@ -85,36 +107,53 @@ const track = [...half, ...half];
     width: auto;
     aspect-ratio: 3 / 2;
     object-fit: cover;
-    border-radius: var(--radius-button);
+    border-radius: var(--radius-strip);
+    pointer-events: none;
   }
 
-  @media (prefers-reduced-motion: no-preference) {
-    .track {
-      animation: carousel-scroll calc(var(--count) * var(--carousel-per-photo)) linear infinite;
-    }
-
-    .viewport:hover .track,
-    .viewport:focus-within .track,
-    .carousel:global(.paused) .track {
-      animation-play-state: paused;
-    }
+  .arrow {
+    position: absolute;
+    top: 50%;
+    display: grid;
+    place-items: center;
+    width: var(--hit-area);
+    height: var(--hit-area);
+    padding: 0;
+    border: var(--border-w) solid var(--border);
+    border-radius: var(--radius-photo);
+    background: var(--header-bg);
+    color: var(--text-strong);
+    box-shadow: var(--shadow-soft);
+    cursor: pointer;
+    transform: translateY(-50%);
+    transition: color var(--hover-transition) var(--ease-hover);
   }
 
-  @media (prefers-reduced-motion: reduce) {
-    .viewport {
-      overflow-x: auto;
-      mask-image: none;
-    }
-
-    .toggle {
-      display: none;
-    }
+  .arrow.prev {
+    left: var(--space-2);
   }
 
-  @keyframes carousel-scroll {
-    to {
-      transform: translateX(calc(-50% - var(--carousel-gap) / 2));
-    }
+  .arrow.next {
+    right: var(--space-2);
+  }
+
+  .arrow:hover {
+    color: var(--accent);
+  }
+
+  .arrow:focus-visible {
+    outline: var(--focus-w) solid var(--accent);
+    outline-offset: var(--space-1);
+  }
+
+  .arrow svg {
+    width: var(--icon-size);
+    height: var(--icon-size);
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 2;
+    stroke-linecap: round;
+    stroke-linejoin: round;
   }
 
   .meta {
@@ -151,14 +190,132 @@ const track = [...half, ...half];
     outline: var(--focus-w) solid var(--accent);
     outline-offset: var(--space-1);
   }
+
+  @media (prefers-reduced-motion: reduce) {
+    .toggle {
+      display: none;
+    }
+  }
 </style>
 
 <script>
+  const SECONDS_PER_PHOTO = 6; // automatic speed: one photo every six seconds
+  const STEP_MS = 450; // length of one arrow or snap move
+
   document.querySelectorAll<HTMLElement>('[data-carousel]').forEach((carousel) => {
-    const button = carousel.querySelector<HTMLButtonElement>('[data-carousel-toggle]');
-    button?.addEventListener('click', () => {
-      const paused = carousel.classList.toggle('paused');
-      button.textContent = (paused ? button.dataset.labelPlay : button.dataset.labelPause) ?? '';
+    const viewport = carousel.querySelector<HTMLElement>('[data-viewport]');
+    const track = carousel.querySelector<HTMLElement>('[data-track]');
+    const toggle = carousel.querySelector<HTMLButtonElement>('[data-carousel-toggle]');
+    const items = track ? [...track.children].filter((n): n is HTMLElement => n instanceof HTMLElement) : [];
+    const half = Number(carousel.dataset.half) || 0;
+    if (!viewport || !track || items.length < 2 || half < 1) return;
+
+    const reduce = window.matchMedia('(prefers-reduced-motion: reduce)');
+    let x = 0; // how far the track has moved left, in px
+    let step = 0; // one photo plus the gap
+    let loop = 0; // width of one half of the track
+    let paused = false;
+    let hovering = false;
+    let tween: { from: number; to: number; start: number } | null = null;
+    let drag: { id: number; startX: number; startPos: number; moved: boolean } | null = null;
+
+    const measure = () => {
+      step = items[1].offsetLeft - items[0].offsetLeft;
+      loop = items[half].offsetLeft - items[0].offsetLeft;
+    };
+    const wrap = (v: number) => (loop > 0 ? ((v % loop) + loop) % loop : v);
+    const paint = () => {
+      track.style.transform = `translate3d(${-wrap(x)}px, 0, 0)`;
+    };
+    const ease = (t: number) => 1 - (1 - t) ** 3;
+
+    const moveTo = (target: number) => {
+      if (reduce.matches) {
+        x = target;
+        tween = null;
+        paint();
+        return;
+      }
+      tween = { from: x, to: target, start: performance.now() };
+    };
+    // Next or previous photo: about one photo along, landing on a photo's edge.
+    const go = (dir: number) => {
+      const base = (tween ? tween.to : x) / step;
+      const edge = dir > 0 ? Math.floor(base + 0.5) + 1 : Math.ceil(base - 0.5) - 1;
+      moveTo(edge * step);
+    };
+
+    carousel.querySelectorAll<HTMLButtonElement>('[data-step]').forEach((button) => {
+      button.addEventListener('click', () => go(Number(button.dataset.step)));
     });
+    viewport.addEventListener('keydown', (e) => {
+      if (e.key === 'ArrowRight' || e.key === 'ArrowLeft') {
+        e.preventDefault();
+        go(e.key === 'ArrowRight' ? 1 : -1);
+      }
+    });
+
+    viewport.addEventListener('pointerenter', () => (hovering = true));
+    viewport.addEventListener('pointerleave', () => (hovering = false));
+    viewport.addEventListener('pointerdown', (e) => {
+      if (e.button !== 0) return;
+      drag = { id: e.pointerId, startX: e.clientX, startPos: tween ? tween.to : x, moved: false };
+      tween = null;
+      viewport.setPointerCapture(e.pointerId);
+      viewport.classList.add('dragging');
+    });
+    viewport.addEventListener('pointermove', (e) => {
+      if (!drag || e.pointerId !== drag.id) return;
+      const dx = e.clientX - drag.startX;
+      if (Math.abs(dx) > 3) drag.moved = true;
+      x = drag.startPos - dx;
+      paint();
+    });
+    const endDrag = (e: PointerEvent) => {
+      if (!drag || e.pointerId !== drag.id) return;
+      drag = null;
+      viewport.classList.remove('dragging');
+      moveTo(Math.round(x / step) * step); // settle on the nearest photo
+    };
+    viewport.addEventListener('pointerup', endDrag);
+    viewport.addEventListener('pointercancel', endDrag);
+
+    const label = () => {
+      if (toggle) toggle.textContent = (paused ? toggle.dataset.labelPlay : toggle.dataset.labelPause) ?? '';
+    };
+    toggle?.addEventListener('click', () => {
+      paused = !paused;
+      label();
+    });
+
+    let last = performance.now();
+    const frame = (now: number) => {
+      const dt = Math.min(0.05, (now - last) / 1000);
+      last = now;
+      if (tween) {
+        const t = Math.min(1, (now - tween.start) / STEP_MS);
+        x = tween.from + (tween.to - tween.from) * ease(t);
+        if (t >= 1) tween = null;
+      } else if (!drag && !paused && !hovering && !reduce.matches && step > 0) {
+        x += (step / SECONDS_PER_PHOTO) * dt;
+      }
+      paint();
+      requestAnimationFrame(frame);
+    };
+
+    const start = () => {
+      measure();
+      paint();
+    };
+    window.addEventListener('resize', () => {
+      const photo = step > 0 ? x / step : 0;
+      measure();
+      x = photo * step;
+      paint();
+    });
+    if (document.readyState === 'complete') start();
+    else window.addEventListener('load', start);
+    measure();
+    requestAnimationFrame(frame);
   });
 </script>

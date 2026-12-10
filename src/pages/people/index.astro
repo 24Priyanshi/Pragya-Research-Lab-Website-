@@ -1,6 +1,7 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import PersonCard from '../../components/PersonCard.astro';
+import AlumniCard from '../../components/AlumniCard.astro';
 import { GROUPS, getPeople } from '../../lib/content';
 
 const people = await getPeople();
@@ -13,8 +14,6 @@ const groups = GROUPS.map((g) => ({
 const alumni = people.filter((p) => p.group === 'alumni');
 const phd = alumni.filter((p) => /ph\.?\s?d/i.test(p.alumni?.degree ?? ''));
 const other = alumni.filter((p) => !phd.includes(p));
-const alumniLine = (p: (typeof people)[number]) =>
-  [p.name, p.alumni?.degree, p.alumni?.year].filter(Boolean).join(', ') + (p.alumni?.next ? ` → ${p.alumni.next}` : '');
 ---
 
 <BaseLayout title="People" description="The people of Pragya Lab: faculty, mentors, collaborators and students.">
@@ -51,13 +50,25 @@ const alumniLine = (p: (typeof people)[number]) =>
           {phd.length > 0 && (
             <>
               <h3 class="alumni-sub">Ph.D.</h3>
-              <ul class="alumni">{phd.map((p) => <li>{alumniLine(p)}</li>)}</ul>
+              <ul class="alumni">
+                {phd.map((p) => (
+                  <li>
+                    <AlumniCard person={p} />
+                  </li>
+                ))}
+              </ul>
             </>
           )}
           {other.length > 0 && (
             <>
-              <h3 class="alumni-sub">Undergraduate and Master's</h3>
-              <ul class="alumni">{other.map((p) => <li>{alumniLine(p)}</li>)}</ul>
+              <h3 class="alumni-sub">Master's and undergraduate</h3>
+              <ul class="alumni">
+                {other.map((p) => (
+                  <li>
+                    <AlumniCard person={p} />
+                  </li>
+                ))}
+              </ul>
             </>
           )}
         </section>
@@ -175,7 +186,8 @@ const alumniLine = (p: (typeof people)[number]) =>
     padding: 0;
     list-style: none;
     display: grid;
-    gap: var(--space-2);
+    grid-template-columns: repeat(auto-fill, minmax(var(--alum-col), 1fr));
+    gap: var(--space-8) var(--space-6);
   }
 
   @media (min-width: 480px) {
