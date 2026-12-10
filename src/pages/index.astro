@@ -1,12 +1,14 @@
 ---
 /**
- * Home page, laid out after the MURGe-Lab site: a welcome paragraph, a plain
- * news list and selected papers in the main column; the floating 3D logo and
+ * Home page, laid out after the MURGe-Lab site: a strip of campus photos, then
+ * a welcome paragraph, a plain news list and selected papers in the main
+ * column; the floating 3D logo and
  * the research areas in a narrow column on the right that stays in view.
  */
 import BaseLayout from '../layouts/BaseLayout.astro';
 import AudioButton from '../components/AudioButton.astro';
 import Logo3D from '../components/Logo3D.astro';
+import CampusCarousel from '../components/CampusCarousel.astro';
 import PublicationCard from '../components/PublicationCard.astro';
 import CiteDialog from '../components/CiteDialog.astro';
 import { getNews, getPeople, getPublications, getResearch, getSite, monthYear } from '../lib/content';
@@ -43,6 +45,9 @@ const jsonLd = [
 ---
 
 <BaseLayout title={site.name} description={site.description} jsonLd={jsonLd}>
+  <div class="container-page">
+    <CampusCarousel {...site.carousel} />
+  </div>
   <div class="home container-page">
     <div class="primary">
       <section class="head" id="about">
@@ -224,7 +229,7 @@ const jsonLd = [
       display: grid;
       grid-template-columns: minmax(0, 1fr) var(--aside-w);
       gap: var(--space-16);
-      padding-top: var(--space-12);
+      padding-top: var(--space-10);
     }
 
     .side {

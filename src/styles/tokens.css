@@ -149,6 +149,13 @@
   --anim-muted: var(--text-muted);
   --anim-line: var(--border);
   --anim-dim-phone: 0.55;
+
+  /* Home-page photo strip */
+  --carousel-h: clamp(150px, 15vw, 210px);
+  --carousel-gap: 10px;
+  --carousel-per-photo: 6s; /* scroll time per photo; the strip moves slowly */
+  --carousel-fade: 5%;
+  --mask-solid: #000; /* opaque stop for CSS masks */
 }
 
 @media (min-width: 768px) {

@@ -17,6 +17,19 @@ about: >-
   machine translation, hallucination, AI-generated text detection, watermarking,
   code-mixing, memes, anthropomorphism and physical AI.
 
+# Photo strip above the home-page heading. Drop more photos (3:2, about
+# 1200x800) into src/assets/campus/; they show in file-name order.
+carousel:
+  label: Photos of BITS Pilani K K Birla Goa Campus
+  credit: Campus photos by BITS Goa students, via r/BITSPilani, WallpaperAccess and the inImbroglio blog.
+  pause: Pause photos
+  play: Play photos
+  alts:
+    01-dome-at-dusk.jpg: The main building's dome at dusk
+    02-monsoon-lawn.jpg: Monsoon rain on the main lawn
+    03-aerial-view.jpg: Aerial view of the campus
+    04-lightning-night.jpg: Lightning over the hostels at night
+
 # Pronunciation button next to the home-page heading.
 ipa: /praːgjaː/
 audio: /audio/pragya.mp3

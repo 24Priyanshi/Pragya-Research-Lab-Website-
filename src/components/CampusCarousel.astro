@@ -1,0 +1,164 @@
+---
+/**
+ * Photo strip above the home-page heading, after the row of lab photos on the
+ * MURGe-Lab site. Every photo in src/assets/campus scrolls slowly to the left
+ * in a loop, pauses under the pointer or keyboard focus, and stops for good
+ * with the Pause button (WCAG 2.2.2) or under prefers-reduced-motion, where
+ * the strip can be scrolled by hand instead.
+ */
+import { Image } from 'astro:assets';
+import { campusImages } from '../lib/images';
+
+interface Props {
+  label: string;
+  credit: string;
+  pause: string;
+  play: string;
+  alts: Record<string, string>;
+}
+
+const { label, credit, pause, play, alts } = Astro.props;
+const photos = campusImages();
+// One half of the track repeats the set until it is wider than any screen;
+// the track holds two halves and slides by exactly one, so the loop is seamless.
+const repeats = Math.max(1, Math.ceil(10 / Math.max(1, photos.length)));
+const half = Array.from({ length: repeats }, () => photos).flat();
+const track = [...half, ...half];
+---
+
+{
+  photos.length > 0 && (
+    <section class="carousel" aria-label={label} data-carousel>
+      <div class="viewport">
+        <ul class="track" style={`--count: ${half.length}`}>
+          {track.map((photo, i) => (
+            <li aria-hidden={i >= photos.length ? 'true' : undefined}>
+              <Image
+                src={photo.image}
+                alt={i < photos.length ? (alts[photo.file] ?? label) : ''}
+                widths={[360, 540, 720]}
+                sizes="(min-width: 1024px) 315px, 225px"
+                loading={i < 6 ? 'eager' : 'lazy'}
+              />
+            </li>
+          ))}
+        </ul>
+      </div>
+      <div class="meta">
+        <p class="credit">{credit}</p>
+        <button type="button" class="toggle" data-carousel-toggle data-label-pause={pause} data-label-play={play}>
+          {pause}
+        </button>
+      </div>
+    </section>
+  )
+}
+
+<style>
+  .carousel {
+    margin-top: var(--space-6);
+  }
+
+  .viewport {
+    overflow: hidden;
+    mask-image: linear-gradient(
+      to right,
+      transparent,
+      var(--mask-solid) var(--carousel-fade),
+      var(--mask-solid) calc(100% - var(--carousel-fade)),
+      transparent
+    );
+  }
+
+  .track {
+    display: flex;
+    gap: var(--carousel-gap);
+    width: max-content;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .track :global(img) {
+    display: block;
+    height: var(--carousel-h);
+    width: auto;
+    aspect-ratio: 3 / 2;
+    object-fit: cover;
+    border-radius: var(--radius-button);
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .track {
+      animation: carousel-scroll calc(var(--count) * var(--carousel-per-photo)) linear infinite;
+    }
+
+    .viewport:hover .track,
+    .viewport:focus-within .track,
+    .carousel:global(.paused) .track {
+      animation-play-state: paused;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .viewport {
+      overflow-x: auto;
+      mask-image: none;
+    }
+
+    .toggle {
+      display: none;
+    }
+  }
+
+  @keyframes carousel-scroll {
+    to {
+      transform: translateX(calc(-50% - var(--carousel-gap) / 2));
+    }
+  }
+
+  .meta {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space-2) var(--space-4);
+    margin-top: var(--space-2);
+  }
+
+  .credit {
+    color: var(--text-muted);
+    font-size: var(--fs-tag);
+  }
+
+  .toggle {
+    min-height: var(--hit-area);
+    padding-inline: var(--space-2);
+    border: 0;
+    background: transparent;
+    color: var(--text-muted);
+    font-size: var(--fs-tag);
+    text-decoration: underline dotted;
+    text-underline-offset: var(--space-1);
+    cursor: pointer;
+  }
+
+  .toggle:hover {
+    color: var(--accent);
+  }
+
+  .toggle:focus-visible {
+    outline: var(--focus-w) solid var(--accent);
+    outline-offset: var(--space-1);
+  }
+</style>
+
+<script>
+  document.querySelectorAll<HTMLElement>('[data-carousel]').forEach((carousel) => {
+    const button = carousel.querySelector<HTMLButtonElement>('[data-carousel-toggle]');
+    button?.addEventListener('click', () => {
+      const paused = carousel.classList.toggle('paused');
+      button.textContent = (paused ? button.dataset.labelPlay : button.dataset.labelPause) ?? '';
+    });
+  });
+</script>

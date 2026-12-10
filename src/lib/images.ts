@@ -6,7 +6,7 @@ import type { ImageMetadata } from 'astro';
  * null and the caller renders <Placeholder>. No code or data change is needed
  * to swap a placeholder for a real file.
  */
-export type ImageKind = 'people' | 'news' | 'media' | 'brand';
+export type ImageKind = 'people' | 'news' | 'media' | 'brand' | 'campus';
 
 type Module = { default: ImageMetadata };
 
@@ -15,6 +15,7 @@ const registry: Record<ImageKind, Record<string, Module>> = {
   news: import.meta.glob<Module>('/src/assets/news/*.{jpg,jpeg,png,webp}', { eager: true }),
   media: import.meta.glob<Module>('/src/assets/media/*.{svg,png,webp,jpg}', { eager: true }),
   brand: import.meta.glob<Module>('/src/assets/brand/*.{svg,png,webp,jpg}', { eager: true }),
+  campus: import.meta.glob<Module>('/src/assets/campus/*.{jpg,jpeg,png,webp}', { eager: true }),
 };
 
 /**
@@ -36,4 +37,11 @@ export function findImage(kind: ImageKind, slug: string, file?: string | null): 
 /** Paths of every placeholder slot that has no real file yet (used by the check script). */
 export function listAssetFiles(kind: ImageKind): string[] {
   return Object.keys(registry[kind]);
+}
+
+/** Home-page carousel: every photo in src/assets/campus, in file-name order. */
+export function campusImages(): Array<{ file: string; image: ImageMetadata }> {
+  return Object.entries(registry.campus)
+    .map(([path, mod]) => ({ file: path.split('/').pop()!, image: mod.default }))
+    .sort((a, b) => a.file.localeCompare(b.file));
 }

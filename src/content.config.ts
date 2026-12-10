@@ -85,6 +85,13 @@ const site = defineCollection({
     about: z.string(),
     ipa: z.string(),
     audio: z.string(),
+    carousel: z.object({
+      label: z.string(),
+      credit: z.string(),
+      pause: z.string(),
+      play: z.string(),
+      alts: z.record(z.string(), z.string()).default({}),
+    }),
     intro: z.object({
       welcome: z.string(),
       team: z.string(),
