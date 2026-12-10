@@ -24,6 +24,9 @@ const latest = news.slice(0, 8);
 const selected = selectedPublications(pubs, 6).map((pub) => pubs.find((p) => p.id === pub.id)!);
 
 const pi = people.find((p) => p.isPI);
+const alumniLine = (p: (typeof people)[number]) =>
+  `, ${[p.alumni?.degree, p.alumni?.year].filter(Boolean).join(', ')}.` + (p.alumni?.next ? ` Now ${p.alumni.next}.` : '');
+const phdAlumni = people.filter((p) => p.group === 'alumni' && /ph\.?\s?d/i.test(p.alumni?.degree ?? ''));
 const authorLinks = people.map(({ slug, name, aliases }) => ({ slug, name, aliases }));
 const [teamBefore, teamAfter = ''] = site.intro.team.split('{pi}');
 
@@ -85,6 +88,22 @@ const jsonLd = [
         </ul>
         <p class="more"><a href="/news">All news</a></p>
       </section>
+
+      {
+        phdAlumni.length > 0 && (
+          <section id="alumni">
+            <h2>Ph.D. alumni</h2>
+            <ul class="bullets">
+              {phdAlumni.map((p) => (
+                <li>
+                  <a href={p.links.website ?? `/people/${p.slug}`}>{p.name}</a>{alumniLine(p)}
+                </li>
+              ))}
+            </ul>
+            <p class="more"><a href="/people#alumni">All people</a></p>
+          </section>
+        )
+      }
 
       {
         selected.length > 0 && (
@@ -217,6 +236,16 @@ const jsonLd = [
   .pub-list {
     display: grid;
     gap: var(--space-4);
+  }
+
+  .bullets {
+    margin: 0;
+    padding-left: var(--space-6);
+    list-style: disc;
+  }
+
+  .bullets li {
+    padding-block: var(--space-1);
   }
 
   .more {
