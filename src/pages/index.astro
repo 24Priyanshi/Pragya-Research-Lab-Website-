@@ -7,8 +7,10 @@
 import BaseLayout from '../layouts/BaseLayout.astro';
 import AudioButton from '../components/AudioButton.astro';
 import Logo3D from '../components/Logo3D.astro';
+import PublicationCard from '../components/PublicationCard.astro';
+import CiteDialog from '../components/CiteDialog.astro';
 import { getNews, getPeople, getPublications, getResearch, getSite, monthYear } from '../lib/content';
-import { selectedPublications, venueBadge } from '../lib/publications';
+import { selectedPublications } from '../lib/publications';
 
 const site = await getSite();
 const pubs = await getPublications();
@@ -20,6 +22,7 @@ const latest = news.slice(0, 8);
 const selected = selectedPublications(pubs, 6).map((pub) => pubs.find((p) => p.id === pub.id)!);
 
 const pi = people.find((p) => p.isPI);
+const authorLinks = people.map(({ slug, name, aliases }) => ({ slug, name, aliases }));
 const [teamBefore, teamAfter = ''] = site.intro.team.split('{pi}');
 
 function newsHref(item: (typeof news)[number]): string | null {
@@ -82,14 +85,11 @@ const jsonLd = [
         selected.length > 0 && (
           <section id="selected">
             <h2>Selected publications</h2>
-            <ul class="lists">
+            <div class="pub-list">
               {selected.map((pub) => (
-                <li>
-                  <b>{venueBadge(pub)}</b> <a href={`/publications#${pub.anchor}`}>{pub.title}</a>
-                  <span class="authors">{pub.authors.join(', ')}</span>
-                </li>
+                <PublicationCard pub={pub} people={authorLinks} />
               ))}
-            </ul>
+            </div>
             <p class="more"><a href="/publications">All publications</a></p>
           </section>
         )
@@ -109,6 +109,7 @@ const jsonLd = [
       </nav>
     </aside>
   </div>
+  <CiteDialog />
 </BaseLayout>
 
 <style>
@@ -201,21 +202,16 @@ const jsonLd = [
     padding-block: var(--space-1);
   }
 
-  .lists time,
-  .lists b {
+  .lists time {
     font-weight: var(--fw-bold);
     color: var(--text-strong);
     margin-right: var(--space-1);
   }
 
-  .authors {
-    display: block;
-    color: var(--text-muted);
-    font-size: var(--fs-small);
-  }
 
-  #selected li + li {
-    margin-top: var(--space-2);
+  .pub-list {
+    display: grid;
+    gap: var(--space-4);
   }
 
   .more {
