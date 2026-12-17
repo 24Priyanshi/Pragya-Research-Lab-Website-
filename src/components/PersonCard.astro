@@ -16,7 +16,7 @@ const photo = findImage('people', person.slug, person.photo);
 const links = personLinks(person.links);
 ---
 
-<article class:list={['card', person.isPI && 'pi']} data-person-card={person.slug}>
+<article class="card" data-person-card={person.slug}>
   <div class="photo" data-photo>
     {
       photo ? (
@@ -94,12 +94,6 @@ const links = personLinks(person.links);
 
   .card:hover {
     transform: translateY(var(--lift));
-    box-shadow: var(--shadow-lift);
-  }
-
-  /* The PI card is always raised. */
-  .pi {
-    background-color: var(--surface);
     box-shadow: var(--shadow-lift);
   }
 
