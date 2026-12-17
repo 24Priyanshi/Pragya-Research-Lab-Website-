@@ -2,19 +2,22 @@ name: Vaiebhav Shreevarshan R
 aliases: []
 group: undergraduate
 role: Undergraduate Student Researcher
-affiliation:
+affiliation: BITS Pilani, Goa
 coAdvisor: null
 photo: null   # drop src/assets/people/vaiebhav-shreevarshan-r.jpg to replace the initials placeholder
 photoPosition: 50% 30%
 isPI: false
 order: 1
-tags: []   # to fill in
-bio: ''
+tags: [Efficient AI, Alignment]
+bio: >-
+  I am an undergraduate student researcher at BITS Pilani, K K Birla Goa Campus, where I study Electronics and Communication Engineering. I am currently a Research Intern at RAAPID Inc., in collaboration with Pragya Lab.
+
+  My research areas are Efficient AI and alignment. Together, they serve one goal: models that are cheaper to run and safer to use.
 links:
   scholar:
   orcid:
   website:
-  github:
-  linkedin:
+  github: https://github.com/BlazingFire27
+  linkedin: https://www.linkedin.com/in/vaiebhav-shreevarshan-r-47b400326/
   x:
   email:

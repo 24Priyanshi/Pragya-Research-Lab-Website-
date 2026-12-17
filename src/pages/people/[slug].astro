@@ -87,7 +87,7 @@ const jsonLd = [
         <p class="role">{person.role}</p>
         {person.affiliation && <p class="aff">{person.affiliation}</p>}
         {person.coAdvisor && <p class="aff">(Co-advised with {person.coAdvisor})</p>}
-        {person.bio && <p class="lede bio">{person.bio}</p>}
+        {person.bio && person.bio.split(/\n+/).map((para) => <p class="lede bio">{para}</p>)}
         {
           person.tags.length > 0 && (
             <ul class="tags" aria-label="Research interests">
