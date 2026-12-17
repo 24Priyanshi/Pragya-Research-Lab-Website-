@@ -13,7 +13,7 @@ const people = defineCollection({
     .object({
       name: z.string().min(1),
       aliases: z.array(z.string()).default([]),
-      group: z.enum(['faculty', 'mentor', 'collaborator', 'student', 'undergraduate', 'alumni']),
+      group: z.enum(['faculty', 'mentor', 'collaborator', 'phd', 'predoc', 'intern', 'undergraduate', 'alumni']),
       role: z.string().min(1),
       affiliation: z.string().nullish(),
       coAdvisor: z.string().nullish(),

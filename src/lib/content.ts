@@ -47,8 +47,10 @@ export const GROUPS = [
   { key: 'faculty', label: 'Faculty', chip: 'Faculty' },
   { key: 'mentor', label: 'Fellows & Mentors', chip: 'Mentors' },
   { key: 'collaborator', label: 'Collaborators', chip: 'Collaborators' },
-  { key: 'student', label: 'Students', chip: 'Students' },
-  { key: 'undergraduate', label: 'Undergraduate Student Researchers', chip: 'Undergraduates' },
+  { key: 'phd', label: 'Ph.D. Students', chip: 'Ph.D.' },
+  { key: 'predoc', label: "Master's & Pre-doctoral Researchers", chip: "Master's & Pre-doc" },
+  { key: 'intern', label: 'Research Interns & JRFs', chip: 'Interns & JRFs' },
+  { key: 'undergraduate', label: 'Undergraduate Researchers', chip: 'Undergraduates' },
   { key: 'alumni', label: 'Alumni', chip: 'Alumni' },
 ] as const;
 
