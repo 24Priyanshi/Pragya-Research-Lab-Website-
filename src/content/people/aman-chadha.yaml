@@ -2,7 +2,7 @@ name: Aman Chadha
 aliases: [A. Chadha]
 group: mentor
 role: Mentor
-affiliation: AWS · Stanford AI
+affiliation: Google DeepMind
 coAdvisor: null
 photo: null   # drop src/assets/people/aman-chadha.jpg to replace the initials placeholder
 photoPosition: 50% 30%
@@ -10,12 +10,12 @@ isPI: false
 order: 1
 tags: [Generative AI, Hallucination]   # inferred from bio, to confirm with the lab
 bio: >-
-  GenAI Leadership at AWS. Stanford AI. Formerly at Amazon Alexa, Nvidia and Qualcomm. EB-1 "Einstein Visa" recipient and mentor. EMNLP 2023 Outstanding Paper Award.
+  GenAI at Google DeepMind. Formerly at Apple, Amazon, Nvidia and Qualcomm. Stanford AI. EB-1 "Einstein Visa" recipient and mentor. EMNLP 2023 Outstanding Paper Award.
 links:
-  scholar:
+  scholar: https://scholar.google.com/citations?user=gPGQuBQAAAAJ
   orcid:
-  website:
-  github:
-  linkedin:
-  x:
+  website: https://aman.ai/
+  github: https://github.com/amanchadha
+  linkedin: https://www.linkedin.com/in/amanc
+  x: https://x.com/i_amanchadha
   email:
