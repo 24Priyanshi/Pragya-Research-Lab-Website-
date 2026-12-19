@@ -1,7 +1,7 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
 import { getResearch } from '../lib/content';
-import { topicsOf } from '../lib/research';
+import { topicHref, topicsOf } from '../lib/research';
 
 const areas = await getResearch();
 ---
@@ -29,7 +29,7 @@ const areas = await getResearch();
                 <ul>
                   {topicsOf(area).map((topic) => (
                     <li>
-                      <a href={`/publications?topic=${topic.id}`}>{topic.name}</a>
+                      <a href={topicHref(topic)}>{topic.name}</a>
                     </li>
                   ))}
                 </ul>

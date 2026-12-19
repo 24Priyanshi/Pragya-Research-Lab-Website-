@@ -2,6 +2,13 @@
 export interface Topic {
   id: string;
   name: string;
+  /** a topic with its own page (a project) links there instead of to its publications */
+  href?: string;
+}
+
+/** Where a topic's link on the Research page and in menus goes. */
+export function topicHref(topic: Topic): string {
+  return topic.href ?? `/publications?topic=${topic.id}`;
 }
 
 export interface Area {

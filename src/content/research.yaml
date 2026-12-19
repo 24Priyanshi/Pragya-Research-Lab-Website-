@@ -1,6 +1,7 @@
 # Research areas and their topics, as given by Prof. Das. This list drives the
 # Research page, the menus and the groups on the Publications page.
 # A paper joins a topic through `topics: [topic-id]` in publications-overrides.yaml.
+# A topic with `href` (a project with its own page) links there instead.
 # `background` picks the section's animation on the Research page:
 # attn, morph, ripple, lego, needles, boids or arm (see src/lib/research-bg.ts).
 # An area with no topics of its own (Alignment, ...) is itself the topic id.
@@ -34,6 +35,7 @@
   topics:
     - { id: fruit-fly-brain, name: Fruit fly brain }
     - { id: language-lego, name: Language Lego }
+    - { id: qira, name: 'QIRA: halting tokens early', href: /research/qira }   # project page, not a publication filter
 - id: alignment
   name: Alignment
   background: needles

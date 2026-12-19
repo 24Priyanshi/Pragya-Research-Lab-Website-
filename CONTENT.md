@@ -54,6 +54,8 @@ Image (optional): `src/assets/news/<slug>.jpg` (slug without the date).
 
 `src/content/research.yaml` lists the areas and topics shown on the Research page, in the menus and as groups on the Publications page. Add a topic there, then give papers that topic (below).
 
+A topic that is a project with its own page gets `href`, e.g. `{ id: qira, name: 'QIRA: halting tokens early', href: /research/qira }`: its link then opens that page (`src/pages/research/qira.astro`) instead of the filtered publications.
+
 ## Publications
 
 Never edit `src/data/publications.json` by hand. It is written by:

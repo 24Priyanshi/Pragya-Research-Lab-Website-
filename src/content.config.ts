@@ -129,7 +129,8 @@ const research = defineCollection({
   schema: z.object({
     name: z.string(),
     background: z.enum(SCENES).optional(),
-    topics: z.array(z.object({ id: z.string(), name: z.string() })).default([]),
+    // `href`: a topic with its own page (a project) links there instead of to its publications
+    topics: z.array(z.object({ id: z.string(), name: z.string(), href: z.string().optional() })).default([]),
   }),
 });
 

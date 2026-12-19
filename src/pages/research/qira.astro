@@ -1,0 +1,408 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+---
+
+<BaseLayout
+  title="QIRA"
+  description="QIRA halts most prompt tokens partway through a language model and predicts their later-layer keys and values in closed form, so later layers do not lose them."
+  indexed
+>
+  <article class="container-page page">
+    <p class="crumb"><a href="/research#foundation-models">← Research</a></p>
+
+    <p class="eyebrow">Foundation models · Efficient inference</p>
+    <h1 class="page-title">QIRA: halting tokens without forgetting them</h1>
+    <p class="lede">
+      Before a language model writes its first word, it runs the whole prompt through every layer. QIRA lets most prompt
+      tokens stop partway, at a decision layer, and keeps them visible to the layers above by predicting their keys and
+      values in closed form. The model itself is not retrained or changed.
+    </p>
+
+    <section class="block" aria-labelledby="why">
+      <h2 id="why">Why halted tokens need care</h2>
+      <div class="prose">
+        <p>
+          On long prompts, this first pass (prefill) is most of the wait. Many prompt tokens matter little to the answer,
+          so token-halting methods stop computing them at an intermediate layer. But the layers above still attend to
+          every token. If a halted token is dropped, or keeps the keys and values of the layer where it stopped, those
+          layers see a hole or a stale copy. The answer suffers most when it lies in the text that was halted.
+        </p>
+      </div>
+    </section>
+
+    <section class="block" aria-labelledby="how">
+      <h2 id="how">How it works</h2>
+      <figure class="fig" data-qira-diagram>
+        <div class="controls">
+          <div class="modes" role="group" aria-label="What happens to halted tokens">
+            <button type="button" data-mode="drop" aria-pressed="false">Drop halted tokens</button>
+            <button type="button" data-mode="qira" aria-pressed="true">QIRA: predict their keys and values</button>
+          </div>
+          <button type="button" class="pause" data-pause data-label-pause="Pause motion" data-label-play="Play motion"
+            >Pause motion</button
+          >
+        </div>
+        <canvas
+          class="canvas"
+          role="img"
+          aria-label="Grid of prompt tokens (columns) by layers (rows). All tokens are computed up to the decision layer. Above it only the question and a few selected tokens are computed; the other tokens either disappear (dropping) or keep predicted keys and values (QIRA), which the last token can still attend to."
+        ></canvas>
+        <ul class="legend" aria-hidden="true">
+          <li><span class="sw computed"></span>computed</li>
+          <li><span class="sw predicted"></span>predicted keys and values (no computation)</li>
+          <li><span class="sw answer"></span>token holding the answer</li>
+        </ul>
+        <figcaption data-caption aria-live="polite"></figcaption>
+      </figure>
+
+      <ol class="steps">
+        <li>
+          <h3>Compute every token up to the decision layer</h3>
+          <p>All prompt tokens pass through the first layers as usual.</p>
+        </li>
+        <li>
+          <h3>Halt most of the context</h3>
+          <p>
+            A selector keeps the tokens that matter: the whole question and a few context tokens chosen by attention. The
+            rest stop computing.
+          </p>
+        </li>
+        <li>
+          <h3>Transport their keys and values</h3>
+          <p>
+            For each later layer, a halted token's keys and values are predicted from its frozen state at the decision
+            layer. The layers above attend to them as if they had been computed.
+          </p>
+        </li>
+      </ol>
+    </section>
+
+    <section class="block" aria-labelledby="transport">
+      <h2 id="transport">The transport map</h2>
+      <figure class="eq" aria-labelledby="eq-cap">
+        <div class="term">
+          <span class="math">h<sub>d</sub></span>
+          <span class="note">the halted token's hidden state at decision layer d (frozen)</span>
+        </div>
+        <span class="arrow" aria-hidden="true">→</span>
+        <div class="term">
+          <span class="math">(W<sub>ℓ</sub> + ΔW<sub>ℓ</sub>) h<sub>d</sub></span>
+          <span class="note">layer ℓ's own key and value projection, plus a small linear correction</span>
+        </div>
+        <span class="arrow" aria-hidden="true">→</span>
+        <div class="term">
+          <span class="math">K̂<sub>ℓ</sub>, V̂<sub>ℓ</sub></span>
+          <span class="note">keys and values that layer ℓ attends to</span>
+        </div>
+        <figcaption id="eq-cap">
+          One map per layer above the decision layer. The correction ΔW<sub>ℓ</sub> is a ridge regression solved in closed
+          form on a small set of unlabelled calibration prompts: no gradient training, and the model's weights stay as they
+          are.
+        </figcaption>
+      </figure>
+    </section>
+
+    <section class="block" aria-labelledby="props">
+      <h2 id="props">What it brings</h2>
+      <ul class="cards">
+        <li>
+          <h3>Training-free</h3>
+          <p>The backbone is frozen; calibration is a closed-form fit that takes minutes on one GPU.</p>
+        </li>
+        <li>
+          <h3>Works with any selector</h3>
+          <p>
+            The transport plugs into the rule that decides which tokens halt. Our default uses FastKV's attention-based
+            selector; we have also tested LazyLLM's and SlimInfer's.
+          </p>
+        </li>
+        <li>
+          <h3>Nothing is forgotten</h3>
+          <p>Halted tokens stay in attention at every layer, so answers that live in skipped text survive.</p>
+        </li>
+      </ul>
+    </section>
+
+    <section class="block" aria-labelledby="findings">
+      <h2 id="findings">What we see so far</h2>
+      <div class="prose">
+        <p>
+          On Qwen2.5-7B-Instruct and Llama-3.1-8B-Instruct, across LongBench, SQuAD, MMLU, SST-2 and a long-context
+          retrieval test, predicting the keys and values of halted tokens instead of dropping them recovers most of the
+          quality that halting loses, for every selector we tried. The gains are largest on extractive question answering
+          and long documents. With about a third of the prefill computation skipped, QIRA stays close to the full model.
+        </p>
+        <p>
+          The speed-up is bounded by where halting starts: when tokens halt at the middle layer, prefill can be at most
+          about twice as fast. Earlier halting is the next question we are studying.
+        </p>
+        <p class="status">Paper in preparation. Numbers and code will be posted with the preprint.</p>
+      </div>
+    </section>
+
+    <section class="block" aria-labelledby="people">
+      <h2 id="people">People</h2>
+      <p class="people">
+        <a href="/people/vinay-r-jumani">Vinay R Jumani</a> · <a href="/people/amitava-das">Amitava Das</a>
+      </p>
+      <p class="aff">Developed at RAAPID in collaboration with Pragya Lab.</p>
+    </section>
+  </article>
+</BaseLayout>
+
+<style>
+  .page {
+    padding-block: var(--space-8) var(--space-12);
+  }
+
+  .crumb {
+    margin-bottom: var(--space-8);
+    font-size: var(--fs-small);
+  }
+
+  .page-title {
+    margin-top: var(--space-2);
+  }
+
+  .lede {
+    margin-top: var(--space-4);
+  }
+
+  .block {
+    margin-top: var(--space-12);
+    padding-top: var(--space-6);
+    border-top: var(--rule-w) solid var(--text-strong);
+  }
+
+  .block h2 {
+    font-size: var(--fs-h3);
+    letter-spacing: 0;
+  }
+
+  .block .prose {
+    margin-top: var(--space-4);
+    max-width: var(--reading-max);
+  }
+
+  .status {
+    color: var(--text-muted);
+    font-size: var(--fs-small);
+  }
+
+  /* animated diagram */
+  .fig {
+    margin: var(--space-6) 0 0;
+  }
+
+  .controls {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: var(--space-3);
+  }
+
+  .modes {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-2);
+  }
+
+  .controls button {
+    min-height: var(--hit-area);
+    padding-inline: var(--space-4);
+    border: var(--border-w) solid var(--border);
+    border-radius: var(--radius-button);
+    background: transparent;
+    color: var(--text-strong);
+    font-size: var(--fs-small);
+    font-weight: var(--fw-semibold);
+    cursor: pointer;
+  }
+
+  .controls button:hover {
+    border-color: var(--accent);
+    color: var(--accent);
+  }
+
+  .controls button:focus-visible {
+    outline: var(--focus-w) solid var(--accent);
+    outline-offset: var(--space-1);
+  }
+
+  .modes button[aria-pressed='true'] {
+    border-color: var(--accent-fill);
+    background: var(--accent-fill);
+    color: var(--on-accent);
+  }
+
+  .canvas {
+    display: block;
+    width: 100%;
+    height: var(--qira-fig-h);
+    margin-top: var(--space-4);
+  }
+
+  .legend {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-2) var(--space-6);
+    margin: var(--space-3) 0 0;
+    padding: 0;
+    list-style: none;
+    color: var(--text-muted);
+    font-size: var(--fs-small);
+  }
+
+  .legend li {
+    display: flex;
+    align-items: center;
+    gap: var(--space-2);
+  }
+
+  .sw {
+    display: inline-block;
+    width: var(--space-4);
+    height: var(--space-3);
+  }
+
+  .sw.computed {
+    background: var(--anim-ink);
+  }
+
+  .sw.predicted {
+    border: var(--border-w) dashed var(--anim-accent);
+  }
+
+  .sw.answer {
+    width: var(--space-2);
+    height: var(--space-2);
+    border-radius: var(--radius-photo);
+    background: var(--anim-accent);
+  }
+
+  .fig figcaption {
+    margin-top: var(--space-3);
+    max-width: var(--reading-max);
+    color: var(--text);
+  }
+
+  /* numbered steps and cards */
+  .steps,
+  .cards {
+    display: grid;
+    gap: var(--space-6);
+    margin: var(--space-8) 0 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .steps {
+    counter-reset: step;
+  }
+
+  .steps li {
+    counter-increment: step;
+  }
+
+  .steps h3::before {
+    content: counter(step) '. ';
+    color: var(--accent);
+  }
+
+  .steps h3,
+  .cards h3 {
+    font-size: var(--fs-title);
+    font-weight: var(--fw-semibold);
+  }
+
+  .steps p,
+  .cards p {
+    margin-top: var(--space-2);
+    color: var(--text-muted);
+  }
+
+  .cards li {
+    padding: var(--space-5);
+    border: var(--border-w) solid var(--border);
+    border-radius: var(--radius-card);
+  }
+
+  /* transport figure */
+  .eq {
+    display: grid;
+    gap: var(--space-3);
+    margin: var(--space-6) 0 0;
+    align-items: center;
+  }
+
+  .term {
+    display: grid;
+    gap: var(--space-2);
+    padding: var(--space-4);
+    border: var(--border-w) solid var(--border);
+    border-radius: var(--radius-card);
+    background: var(--surface-2);
+  }
+
+  .math {
+    color: var(--accent);
+    font-family: var(--font-mono);
+    font-size: var(--fs-name);
+  }
+
+  .note {
+    color: var(--text-muted);
+    font-size: var(--fs-small);
+  }
+
+  .arrow {
+    justify-self: center;
+    color: var(--anim-accent);
+    font-size: var(--fs-name);
+    rotate: 90deg;
+  }
+
+  .eq figcaption {
+    margin-top: var(--space-2);
+    max-width: var(--reading-max);
+    color: var(--text-muted);
+    font-size: var(--fs-small);
+  }
+
+  .people {
+    margin-top: var(--space-4);
+    font-size: var(--fs-label);
+  }
+
+  .aff {
+    margin-top: var(--space-2);
+    color: var(--text-muted);
+    font-size: var(--fs-small);
+  }
+
+  @media (min-width: 768px) {
+    .steps,
+    .cards {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+
+    .eq {
+      grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr) auto minmax(0, 1fr);
+    }
+
+    .eq figcaption {
+      grid-column: 1 / -1;
+    }
+
+    .arrow {
+      rotate: none;
+    }
+  }
+</style>
+
+<script>
+  import { mountQiraDiagram } from '../../lib/qira-anim';
+
+  const root = document.querySelector<HTMLElement>('[data-qira-diagram]');
+  if (root) mountQiraDiagram(root);
+</script>

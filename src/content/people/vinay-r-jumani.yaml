@@ -1,0 +1,23 @@
+name: Vinay R Jumani
+aliases: [V. R. Jumani, Vinay Jumani]
+group: undergraduate
+role: Undergraduate Student Researcher
+affiliation: BITS Pilani, Goa
+coAdvisor: null
+photo: null   # uses src/assets/people/vinay-r-jumani.jpg
+photoPosition: 50% 30%
+isPI: false
+order: 2
+tags: [Efficient AI, LLM Inference, GPU Systems]
+bio: >-
+  I am an undergraduate student researcher at BITS Pilani, K K Birla Goa Campus, where I study Electronics and Instrumentation Engineering. I am a Research Intern at RAAPID with Prof. Amitava Das, in collaboration with Pragya Lab, where I develop QIRA, a training-free method that halts prompt tokens partway through a language model and predicts their later-layer keys and values in closed form.
+
+  My research is on efficient LLM inference and the systems under it: token halting and KV-cache reuse, mixture-of-experts serving, and GPU kernel optimisation.
+links:
+  scholar:
+  orcid: 0009-0009-5791-2549
+  website: https://vinayjumani.github.io/
+  github: https://github.com/Vinay12345-neutron
+  linkedin: https://www.linkedin.com/in/vinay-r-jumani-39489a210
+  x:
+  email:

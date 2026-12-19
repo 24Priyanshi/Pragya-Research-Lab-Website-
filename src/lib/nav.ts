@@ -1,5 +1,5 @@
 import { getNews, getPublications, getResearch } from './content';
-import { topicsOf } from './research';
+import { topicHref, topicsOf } from './research';
 
 /**
  * Dropdown contents for the header, built from the content files so they never go stale.
@@ -49,10 +49,10 @@ async function build(): Promise<Record<string, MenuColumn[]>> {
     ],
     '/research': [
       ...(nlp
-        ? [{ title: nlp.name, links: topicsOf(nlp).map((t) => ({ label: t.name, href: `/publications?topic=${t.id}` })) }]
+        ? [{ title: nlp.name, links: topicsOf(nlp).map((t) => ({ label: t.name, href: topicHref(t) })) }]
         : []),
       ...(multimodal
-        ? [{ title: multimodal.name, links: topicsOf(multimodal).map((t) => ({ label: t.name, href: `/publications?topic=${t.id}` })) }]
+        ? [{ title: multimodal.name, links: topicsOf(multimodal).map((t) => ({ label: t.name, href: topicHref(t) })) }]
         : []),
       {
         title: 'More areas',
