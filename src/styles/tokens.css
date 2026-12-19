@@ -150,6 +150,9 @@
   --anim-line: var(--border);
   --anim-dim-phone: 0.55;
 
+  /* QIRA project page: the animated diagram and the transport figure */
+  --qira-fig-h: clamp(260px, 34vw, 380px);
+
   /* Home-page photo strip */
   --carousel-h: clamp(150px, 15vw, 210px);
   --carousel-gap: 10px;
